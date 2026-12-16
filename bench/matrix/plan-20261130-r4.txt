@@ -1,0 +1,14 @@
+# Round 4 matrix (stage module-native-r4). label backend[@branch] durability workloads
+# Server CPUs 0-7, xvbench CPUs 16-31 (16 cores, as the 2026-11-20 follow-up matrix), serial.
+# Every Valkey backend runs the patched Valkey (6c11c7f + madolson/valkey PRs 240, 241;
+# XV_VALKEY_SERVER, recorded in meta.json). PostgreSQL and SQLite: ExtendDB 5252eda (XV_DEPS).
+# D0: Valkey everysec, PostgreSQL synchronous_commit=off, SQLite WAL NORMAL. D1: Valkey always, PostgreSQL on.
+everysec      module-native@option/module-native-r4           everysec    all
+everysec      postgres                                        everysec    all
+everysec      hash-functions-eval@option/hash-functions-eval  everysec    all
+everysec      rust-module@option/rust-module                  everysec    all
+everysec      sqlite                                          default     all
+always        module-native@option/module-native-r4           always      all
+always        postgres                                        always      all
+always        hash-functions-eval@option/hash-functions-eval  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset,gsi/query
+always        rust-module@option/rust-module                  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset,gsi/query

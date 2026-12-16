@@ -1,0 +1,9 @@
+{
+  "label": "recheck-quiesce",
+  "spec": "pathhash@option/pathhash",
+  "durability": "everysec",
+  "workloads": "query/pk-range",
+  "start": 1795220383,
+  "end": 1795220644,
+  "rc": 0
+}

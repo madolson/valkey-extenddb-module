@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "json@option/json",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset",
+  "start": 1795177076,
+  "end": 1795177611,
+  "rc": 0
+}

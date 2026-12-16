@@ -1,0 +1,11 @@
+# deps/LOCK.module-native-r4: inputs the module-native-r4 stage adds (2026-11-30).
+# name|url|sha
+valkey-patched-r4|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046
+#
+# valkey-patched-r4: 6c11c7f plus results/options/module-native-r4/durability/valkey-patched.patch
+#   = the src/ diffs of madolson/valkey PR 240 (branch fix-waitaof-everysec-unfsynced, head
+#   f30a6645a93a4f84d796c091e135892d3ddc2f1d) and PR 241 (branch fix-waitaof-replica-ack-after-fsync,
+#   head 0694eeea8d69c3b48a63242c91904ca015d74a86), both based on valkey-io/valkey unstable bb94c2ebd.
+#   cd ~/ext-valkey/deps-module-native-r4/valkey-patched && make -j12 BUILD_TLS=no
+#   -> ~/ext-valkey/deps-module-native-r4/valkey-patched/src/valkey-server (every Valkey backend in the r4 matrix)
+# ExtendDB for module-native, PostgreSQL and SQLite: 5252eda (deps/LOCK.module-native), XV_DEPS=~/ext-valkey/deps-module-native.

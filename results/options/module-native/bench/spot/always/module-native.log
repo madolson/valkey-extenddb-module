@@ -1,0 +1,5 @@
+>>> [05:19:42] backend module-native: starting stores
+>>> [05:19:42] extenddb init (module-native) in /home/matolson/ext-valkey/state/bench-module-native/run-HLPb4d
+>>> [05:19:42] serving on 127.0.0.1:21070 (cpus 16-23)
+Account ID: 200000000001
+>>> [05:19:45] loadgen kv/putitem-1kb 3500/s x 30s

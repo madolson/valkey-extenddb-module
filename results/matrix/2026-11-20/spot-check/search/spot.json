@@ -1,0 +1,7 @@
+{
+  "backend": "search",
+  "rate": 3500,
+  "secs": 30,
+  "durability": "everysec",
+  "binary_sha256_prefix": "45e532788da40a58"
+}

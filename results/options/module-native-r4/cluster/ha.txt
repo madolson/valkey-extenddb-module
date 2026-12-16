@@ -1,0 +1,13 @@
+table xv_ha id 3cf65ea6-5386-4204-96ed-c6308f3a6663 slot 10915; owner ('f83347ad58e01d9791a715d0958a568d01748aaf', 21162)
+MIGRATESLOTS 10915 from 21162 to 21161: b'OK'
+owner after: ('474f03033ccb241429fabc275f45f6e8ee2ba89b', 21161)
+## migrate: took 0.16 s; acknowledged {'before-migrate': 3768, 'during-migrate': 102, 'after-migrate': 3764}; errors {}; error span none
+   acknowledged 7634, missing 0 {}; scan 7634; GSI entries 7634; ItemCount 7634
+   stream records 7634 (duplicate sequence numbers 0); every after-migrate record sorts after the earlier ones in its shard: True
+   epoch of the table's tag on the owner: b'2'
+kill -9 primary 21161 pid 27870
+owner after: ('161efb19a30deaa730e88900cdb9889cc77716a5', 21165)
+## failover: took 5.29 s; acknowledged {'before-failover': 3793, 'during-failover': 39, 'after-failover': 2730}; errors {'during-failover/ServiceUnavailable': 40, 'after-failover/ServiceUnavailable': 8}; error span 5.05 s
+   acknowledged 14196, missing 0 {}; scan 14196; GSI entries 14196; ItemCount 14196
+   stream records 14196 (duplicate sequence numbers 0); every after-failover record sorts after the earlier ones in its shard: True
+   epoch of the table's tag on the owner: b'3'

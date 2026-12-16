@@ -1,0 +1,11 @@
+>>> [14:47:27] rust-module: worktree of origin/option/rust-module at /home/matolson/ext-valkey/wt/matrix-rust-module
+>>> [14:47:28] rust-module: building valkey-extenddb at 85154f8f85f64cdabefc21ecc386db4a4221ced5
+>>> [15:00:58] rust-module: done
+# Matrix (full, durability always)
+
+| Workload | rust-module |
+|---|---|
+| gsi/query | 300 |
+| kv/putitem-1kb | 13125 |
+| kv/updateitem-1kb | 11687.5 |
+| txn/twi-hotset | 7200 |

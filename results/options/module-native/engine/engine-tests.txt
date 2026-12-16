@@ -1,0 +1,21 @@
+    Finished `release` profile [optimized] target(s) in 4.33s
+     Running tests/engine.rs (target/release/deps/engine-6fc7ed43ec7d44de)
+running 8 tests
+test counters_are_exact ... 4b: scan 200 items / 28726 bytes; DescribeTable ItemCount 200 TableSizeBytes 28726
+ok
+test create_needs_the_account ... ok
+test delete_table_incremental ... 4e: 3000 items dropped in 6 DDB.DROPSTEP calls of 512; keys left for the table: 0
+ok
+test duplicate_create_is_already_exists ... ok
+test gsi_creating_until_incremental_backfill_done ... 4a: backfill of 1000 items took 4 bounded steps (batch 256); CREATING until the last
+4a: base items with gk 1000, GSI entries 1000
+ok
+test pages_are_byte_bounded ... pages: first Scan page 24 of 40 items (350 KB each), LEK true
+ok
+test streams_lineage_epoch_retention_at_timestamp ... 4c: sequence numbers before failover: ["0000000000000000000100000000000000000001", "0000000000000000000100000000000000000002", "0000000000000000000100000000000000000003"]
+4c: after failover (log lost 2 records, epoch+1): newest 0000000000000000000200000000000000000002 > old max 0000000000000000000100000000000000000003
+4c: retention 1h dropped 0, retention 0h dropped 2
+ok
+test ttl_expiry_index ... 4d: expiry index 602 entries; sweep deleted 201; 402 items left; index now 401
+ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.48s

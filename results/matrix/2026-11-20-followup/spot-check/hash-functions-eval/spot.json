@@ -1,0 +1,7 @@
+{
+  "backend": "hash-functions-eval",
+  "rate": 3500,
+  "secs": 30,
+  "durability": "everysec",
+  "binary_sha256_prefix": "42ce2c7707339d34"
+}

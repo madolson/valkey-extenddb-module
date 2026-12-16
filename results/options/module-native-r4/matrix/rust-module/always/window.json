@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "rust-module@option/rust-module",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset,gsi/query",
+  "start": 1796050047,
+  "end": 1796050859,
+  "rc": 0
+}

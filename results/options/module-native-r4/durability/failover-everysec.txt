@@ -1,0 +1,28 @@
+## stock everysec
+== everysec, valkey valkey
+4b old primary: v1=000001.000000000001 (replicated), stale client read v2=000001.000000000002 (acked, never replicated)
+4b new primary: a writer CAS from v1 mints 000002.000000000002; epoch 2
+4b same sequence part as the lost version: True (without the epoch the versions would be equal: ABA)
+4b stale CAS with v2 rejected: XVCOND 0
+4b promotion: epoch before 1, first write on the promoted replica mints 000002.000000000002
+4c async (catalog_sync none/waitaof): revoke acked [b'000001.000000000002', 1]; after failover the key is BACK: {"status":"Active"}
+4c replica barrier (catalog_sync replica): DDB.CX -> [b'000001.000000000002', 1], WAIT 1 1000 -> 0, WAITAOF 1 0 1000 -> [1, 0] after 1068 ms (WAIT answered 0 < 1: Cat::run returns NotDurable, the revoke is reported failed, ExtendDB answers 503); after failover the key is present (revoke was never acknowledged)
+cost everysec none             n=1000 p50=      61.1us p99=     116.3us
+cost everysec WAIT 1           n=1000 p50=      96.5us p99=     161.0us
+cost everysec WAITAOF 1 0      n=  20 p50=     100.2us p99=     120.1us
+cost everysec WAITAOF 1 1      n=  20 p50= 1006056.4us p99= 1007017.3us
+cost everysec WAIT1+WAITAOF10  n=  20 p50=     115.6us p99=    1465.4us
+## patched everysec
+== everysec, valkey valkey-patched
+4b old primary: v1=000001.000000000001 (replicated), stale client read v2=000001.000000000002 (acked, never replicated)
+4b new primary: a writer CAS from v1 mints 000002.000000000002; epoch 2
+4b same sequence part as the lost version: True (without the epoch the versions would be equal: ABA)
+4b stale CAS with v2 rejected: XVCOND 0
+4b promotion: epoch before 1, first write on the promoted replica mints 000002.000000000002
+4c async (catalog_sync none/waitaof): revoke acked [b'000001.000000000002', 1]; after failover the key is BACK: {"status":"Active"}
+4c replica barrier (catalog_sync replica): DDB.CX -> [b'000001.000000000002', 1], WAIT 1 1000 -> 0, WAITAOF 1 0 1000 -> [1, 0] after 1063 ms (WAIT answered 0 < 1: Cat::run returns NotDurable, the revoke is reported failed, ExtendDB answers 503); after failover the key is present (revoke was never acknowledged)
+cost everysec none             n=1000 p50=      58.1us p99=      77.4us
+cost everysec WAIT 1           n=1000 p50=      95.4us p99=     139.6us
+cost everysec WAITAOF 1 0      n=  20 p50= 1007150.1us p99= 1007666.6us
+cost everysec WAITAOF 1 1      n=  20 p50= 1007298.5us p99= 1007757.7us
+cost everysec WAIT1+WAITAOF10  n=  20 p50= 1006796.7us p99= 1011776.3us

@@ -1,0 +1,9 @@
+scan/full fixed 2.4/s: p50 357.89 p99 422.91 err 0.0000 pass true
+scan/full fixed 4.8/s: p50 587.77 p99 656.38 err 0.0000 pass true
+scan/full fixed 7.1/s: p50 642.56 p99 708.61 err 0.0000 pass true
+scan/full knee 9.5/s: p50 727.04 p99 791.04 err 0.0000 pass true
+scan/full knee 19.0/s: p50 24854.53 p99 30294.01 err 0.3711 pass false
+scan/full knee 14.2/s: p50 17973.25 p99 22413.31 err 0.0035 pass false
+scan/full knee 11.9/s: p50 7352.32 p99 10993.66 err 0.0000 pass false
+scan/full knee 10.7/s: p50 2746.37 p99 4481.02 err 0.0000 pass false
+scan/full knee 10.1/s: p50 1434.62 p99 1811.45 err 0.0000 pass false

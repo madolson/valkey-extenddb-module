@@ -1,0 +1,9 @@
+{
+  "label": "everysec-r3build",
+  "spec": "module-native@option/module-native",
+  "durability": "everysec",
+  "workloads": "kv/getitem-1kb",
+  "start": 1796050866,
+  "end": 1796051145,
+  "rc": 0
+}

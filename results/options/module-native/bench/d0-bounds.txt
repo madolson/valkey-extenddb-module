@@ -1,0 +1,30 @@
+## d0-native/module-native
+  cond-put-contention    fails at 96000.0: driver 7.3/8 cores, send lag p50 89.599 ms, server 6.0 cores, p99 323.327 ms, reasons ['p99 323.3ms > 100ms', 'p50 156.2ms > 20ms', 'error ratio 0.5041 > 0.005', 'achieved 47600.0/s < 95% of 96000.0/s']
+  gsi-query              no failing step
+  kv-getitem-1kb         fails at 64000.0: driver 7.1/8 cores, send lag p50 84.159 ms, server 4.0 cores, p99 343.039 ms, reasons ['p99 343.0ms > 100ms', 'p50 124.1ms > 20ms', 'error ratio 0.6014 > 0.005', 'achieved 25511.5/s < 95% of 64000.0/s']
+  kv-mixed-rw            fails at 56000.0: driver 6.7/8 cores, send lag p50 79.231 ms, server 5.5 cores, p99 335.103 ms, reasons ['p99 335.1ms > 100ms', 'p50 176.6ms > 20ms', 'error ratio 0.1993 > 0.005', 'achieved 44841.3/s < 95% of 56000.0/s']
+  kv-putitem-1kb         fails at 56000.0: driver 6.4/8 cores, send lag p50 69.823 ms, server 5.8 cores, p99 405.759 ms, reasons ['p99 405.8ms > 100ms', 'p50 199.4ms > 20ms', 'error ratio 0.2859 > 0.005', 'achieved 39984.8/s < 95% of 56000.0/s']
+  kv-updateitem-1kb      fails at 68000.0: driver 6.5/8 cores, send lag p50 1.675 ms, server 7.2 cores, p99 351.231 ms, reasons ['p99 351.2ms > 100ms', 'p50 213.8ms > 20ms', 'error ratio 0.4397 > 0.005', 'achieved 38098.5/s < 95% of 68000.0/s']
+  query-pk-range         fails at 5600.0: driver 4.5/8 cores, send lag p50 0.686 ms, server 6.7 cores, p99 2842.623 ms, reasons ['p99 2842.6ms > 100ms', 'p50 2053.1ms > 20ms', 'error ratio 0.2833 > 0.005', 'achieved 4013.6/s < 95% of 5600.0/s']
+  scan-full              fails at 28.5: driver 1.5/8 cores, send lag p50 0.979 ms, server 7.0 cores, p99 17711.103 ms, reasons ['p99 17711.1ms > 2000ms', 'p50 9486.3ms > 1000ms', 'error ratio 0.2655 > 0.005', 'achieved 20.9/s < 95% of 28.5/s']
+  txn-twi-hotset         no failing step
+## d0/postgres
+  cond-put-contention    fails at 4125.0: driver 0.8/8 cores, send lag p50 0.667 ms, server 2.4 cores, p99 472.063 ms, reasons ['p99 472.1ms > 100ms']
+  gsi-query              fails at 800.0: driver 1.4/8 cores, send lag p50 0.536 ms, server 4.3 cores, p99 2725.887 ms, reasons ['p99 2725.9ms > 100ms', 'p50 1721.3ms > 20ms', 'error ratio 0.9971 > 0.005', 'achieved 2.3/s < 95% of 800.0/s']
+  kv-getitem-1kb         fails at 32000.0: driver 4.6/8 cores, send lag p50 0.772 ms, server 5.8 cores, p99 447.231 ms, reasons ['p99 447.2ms > 100ms', 'p50 370.4ms > 20ms', 'error ratio 0.3144 > 0.005', 'achieved 21939.3/s < 95% of 32000.0/s']
+  kv-mixed-rw            fails at 7000.0: driver 1.2/8 cores, send lag p50 0.754 ms, server 2.4 cores, p99 197.247 ms, reasons ['p99 197.2ms > 100ms']
+  kv-putitem-1kb         fails at 14000.0: driver 2.5/8 cores, send lag p50 0.712 ms, server 4.7 cores, p99 871.935 ms, reasons ['p99 871.9ms > 100ms', 'p50 839.2ms > 20ms', 'error ratio 0.3025 > 0.005', 'achieved 9765.0/s < 95% of 14000.0/s']
+  kv-updateitem-1kb      fails at 3187.5: driver 0.6/8 cores, send lag p50 0.597 ms, server 2.3 cores, p99 249.343 ms, reasons ['p99 249.3ms > 100ms']
+  query-pk-range         fails at 1200.0: driver 1.3/8 cores, send lag p50 0.528 ms, server 3.0 cores, p99 343.807 ms, reasons ['p99 343.8ms > 100ms']
+  scan-full              fails at 19.0: driver 0.8/8 cores, send lag p50 0.928 ms, server 7.0 cores, p99 32079.871 ms, reasons ['p99 32079.9ms > 2000ms', 'p50 26132.5ms > 1000ms', 'error ratio 0.3263 > 0.005', 'achieved 12.8/s < 95% of 19.0/s']
+  txn-twi-hotset         fails at 600.0: driver 0.2/8 cores, send lag p50 0.697 ms, server 4.7 cores, p99 4915.199 ms, reasons ['p99 4915.2ms > 100ms', 'error ratio 0.1032 > 0.005', 'achieved 538.0/s < 95% of 600.0/s']
+## d0/sqlite
+  cond-put-contention    fails at 4500.0: driver 0.8/8 cores, send lag p50 0.581 ms, server 2.2 cores, p99 108.287 ms, reasons ['p99 108.3ms > 100ms']
+  gsi-query              no failing step
+  kv-getitem-1kb         no failing step
+  kv-mixed-rw            fails at 12000.0: driver 2.0/8 cores, send lag p50 0.582 ms, server 3.4 cores, p99 1863.679 ms, reasons ['p99 1863.7ms > 100ms', 'error ratio 0.0099 > 0.005']
+  kv-putitem-1kb         fails at 4375.0: driver 1.1/8 cores, send lag p50 0.554 ms, server 2.2 cores, p99 1247.231 ms, reasons ['p99 1247.2ms > 100ms', 'p50 753.7ms > 20ms']
+  kv-updateitem-1kb      fails at 3718.75: driver 1.1/8 cores, send lag p50 0.543 ms, server 2.2 cores, p99 2357.247 ms, reasons ['p99 2357.2ms > 100ms', 'p50 1462.3ms > 20ms']
+  query-pk-range         fails at 3200.0: driver 2.5/8 cores, send lag p50 0.669 ms, server 7.2 cores, p99 4497.407 ms, reasons ['p99 4497.4ms > 100ms', 'p50 4481.0ms > 20ms', 'error ratio 0.4011 > 0.005', 'achieved 1916.4/s < 95% of 3200.0/s']
+  scan-full              fails at 9.5: driver 0.7/8 cores, send lag p50 0.928 ms, server 7.0 cores, p99 1147.903 ms, reasons ['p50 1073.2ms > 1000ms']
+  txn-twi-hotset         fails at 750.0: driver 0.2/8 cores, send lag p50 0.665 ms, server 1.4 cores, p99 39.519 ms, reasons ['p50 24.4ms > 20ms']

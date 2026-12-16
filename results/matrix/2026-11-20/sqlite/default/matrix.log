@@ -1,0 +1,14 @@
+>>> [09:59:54] sqlite: done
+# Matrix (full, durability default)
+
+| Workload | sqlite |
+|---|---|
+| cond/put-contention | 4500 |
+| gsi/query | >= 800 |
+| kv/getitem-1kb | >= 32000 |
+| kv/mixed-rw | 11000 |
+| kv/putitem-1kb | 4375 |
+| kv/updateitem-1kb | 3187.5 |
+| query/pk-range | 1400 |
+| scan/full | 7.1 |
+| txn/twi-hotset | 600 |

@@ -1,0 +1,6 @@
+| Suite | Exit | Passed | Failed | Skipped | Errors | Wall s |
+|---|---|---|---|---|---|---|
+| parity | 1 | 1672 | 241 | 7 | - | 102 |
+| comprehensive | 0 | 668 | 0 | 0 | 0 | 85 |
+| rust-integration | 0 | 570 | 0 | 0 | 0 | 334 |
+| pytest | 1 | 6233 | 1 | 40 | 0 | 2349 |

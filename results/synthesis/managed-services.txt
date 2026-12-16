@@ -1,0 +1,13 @@
+# Fetched 2026-11-20 by stage synthesis via ReadInternalWebsites:
+# https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SupportedCommands.html
+Restricted for Redis OSS / Valkey caches (node-based and serverless): acl setuser, acl load, acl save, acl deluser,
+  bgrewriteaof, bgsave, cluster addslot(srange), cluster bumpepoch, cluster delslot(srange), cluster failover,
+  cluster flushslots, cluster forget, cluster links, cluster meet, cluster setslot, config, debug, migrate, psync,
+  replicaof, save, slaveof, shutdown, sync
+Additionally unavailable on serverless: ... fcall, fcall_ro, function (delete, dump, flush, help, kill, list, load,
+  restore, stats), keys, ... script kill, ... wait
+Supported on serverless (Scripting Commands): EVAL, EVAL_RO, EVALSHA, EVALSHA_RO, SCRIPT EXISTS, SCRIPT FLUSH (no-op), SCRIPT LOAD
+Supported modules: JSON, Bloom, Search (FT.CREATE, FT.SEARCH, FT.AGGREGATE, FT.DROPINDEX, FT.INFO, FT._LIST), BLOB.* (i8ge only)
+No MODULE command listed; no customer module loading path.
+Not listed anywhere: PH* (PATHHash) commands, WAITAOF.
+# MemoryDB (from option/wasm results/options/wasm/managed-services.txt, not re-fetched): module and config restricted.

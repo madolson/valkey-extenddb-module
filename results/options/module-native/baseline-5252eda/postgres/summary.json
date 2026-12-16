@@ -1,0 +1,55 @@
+{
+  "backend": "postgres",
+  "binary": "/home/matolson/ext-valkey/deps-module-native/bin/extenddb-postgres",
+  "binary_sha256": "a345ac99a957f7ba872fab9c9920f399de500dcc61f2e374dc1da5347b9b14f0",
+  "run_tests_backend": "postgres",
+  "backup_store": "none",
+  "finished_utc": "2026-11-26T01:30:13Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "parity",
+      "exit": 1,
+      "wall_secs": 60,
+      "passed": 1621,
+      "failed": 234,
+      "skipped": 65,
+      "total": 1920
+    },
+    {
+      "suite": "pytest",
+      "exit": 0,
+      "wall_secs": 3466,
+      "passed": 6204,
+      "failed": 0,
+      "skipped": 126,
+      "errors": 0,
+      "raw": "== 6164 passed, 110 skipped, 18 xfailed, 6168 warnings in 3379.37s (0:56:19) === ============= 40 passed, 16 skipped, 1 warning in 83.39s (0:01:23) ============= "
+    },
+    {
+      "suite": "comprehensive",
+      "exit": 0,
+      "wall_secs": 645,
+      "passed": 668,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "raw": "============ 668 passed, 4 xfailed, 2 warnings in 642.41s (0:10:42) ============ "
+    },
+    {
+      "suite": "rust-integration",
+      "exit": 0,
+      "wall_secs": 477,
+      "passed": 570,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "suite": "external",
+      "exit": 1,
+      "wall_secs": 2,
+      "raw": ""
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 10000,
+    "item_bytes": 1000,
+    "kv_items": 100000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 50,
+    "seed": 42,
+    "txn_items": 10000
+  },
+  "fixed_secs": 30,
+  "knee_is_lower_bound": false,
+  "knee_max_steps": 2,
+  "knee_ref_rps": 1200.0,
+  "knee_rps": 300.0,
+  "knee_secs": 30,
+  "knee_upper_bound_rps": 375.0,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 300.0,
+      "completed": 9000,
+      "cpu_secs": 12.190934216000016,
+      "cpu_secs_per_1k_ops": 1.354548246222224,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 29.199,
+      "measure_secs": 30.0,
+      "offered_rps": 300.0,
+      "ok": 9000,
+      "p50_ms": 7.915,
+      "p999_ms": 19.631,
+      "p99_ms": 12.855,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 9000
+    },
+    {
+      "achieved_rps": 600.0,
+      "completed": 18000,
+      "cpu_secs": 40.21828371599997,
+      "cpu_secs_per_1k_ops": 2.234349095333332,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 1793.0ms > 100ms",
+        "p50 236.5ms > 20ms"
+      ],
+      "max_ms": 3629.055,
+      "measure_secs": 30.0,
+      "offered_rps": 600.0,
+      "ok": 18000,
+      "p50_ms": 236.543,
+      "p999_ms": 2691.071,
+      "p99_ms": 1793.023,
+      "pass": false,
+      "phase": "fixed",
+      "sent": 18000
+    },
+    {
+      "achieved_rps": 325.6333333333333,
+      "completed": 27000,
+      "cpu_secs": 91.69644023000001,
+      "cpu_secs_per_1k_ops": 9.386471514996417,
+      "error_ratio": 0.6381851851851852,
+      "errors": {
+        "timeout": 14396,
+        "transport": 2835
+      },
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 4943.9ms > 100ms",
+        "p50 2087.9ms > 20ms",
+        "error ratio 0.6382 > 0.005",
+        "achieved 325.6/s < 95% of 900.0/s"
+      ],
+      "max_ms": 5005.311,
+      "measure_secs": 30.0,
+      "offered_rps": 900.0,
+      "ok": 9769,
+      "p50_ms": 2087.935,
+      "p999_ms": 4997.119,
+      "p99_ms": 4943.871,
+      "pass": false,
+      "phase": "fixed",
+      "sent": 27000
+    },
+    {
+      "achieved_rps": 450.0,
+      "completed": 13500,
+      "cpu_secs": 22.837299099999996,
+      "cpu_secs_per_1k_ops": 1.6916517851851849,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 546.8ms > 100ms",
+        "p50 79.2ms > 20ms"
+      ],
+      "max_ms": 1278.975,
+      "measure_secs": 30.0,
+      "offered_rps": 450.0,
+      "ok": 13500,
+      "p50_ms": 79.231,
+      "p999_ms": 803.327,
+      "p99_ms": 546.815,
+      "pass": false,
+      "phase": "knee",
+      "sent": 13500
+    },
+    {
+      "achieved_rps": 375.0,
+      "completed": 11250,
+      "cpu_secs": 17.734424750000073,
+      "cpu_secs_per_1k_ops": 1.5763933111111177,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 163.3ms > 100ms",
+        "p50 30.8ms > 20ms"
+      ],
+      "max_ms": 376.831,
+      "measure_secs": 30.0,
+      "offered_rps": 375.0,
+      "ok": 11250,
+      "p50_ms": 30.847,
+      "p999_ms": 270.335,
+      "p99_ms": 163.327,
+      "pass": false,
+      "phase": "knee",
+      "sent": 11250
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "txn/twi-hotset"
+}

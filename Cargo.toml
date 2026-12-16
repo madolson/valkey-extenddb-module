@@ -1,0 +1,34 @@
+# valkey-extenddb-storage workspace: the shared Valkey crate and the
+# valkey-extenddb binary. ExtendDB crates come from git at the SHA in deps/LOCK
+# (see crates/valkey-extenddb-storage/README.md for why not a path or crates.io).
+[workspace]
+resolver = "3"
+members = ["crates/storage-valkey", "crates/valkey-extenddb-storage", "crates/valkey-extenddb", "crates/xv-ddb-proto", "crates/xv-ddb-module"]
+exclude = ["bench/driver"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91.1"
+license = "Apache-2.0"
+repository = "https://github.com/madolson/valkey-extenddb-storage"
+
+[workspace.dependencies]
+valkey-extenddb-storage = { path = "crates/valkey-extenddb-storage" }
+extenddb-storage-valkey = { path = "crates/storage-valkey" }
+xv-ddb-proto = { path = "crates/xv-ddb-proto" }
+extenddb-app = { git = "https://github.com/ExtendDB/extenddb", rev = "5252eda31124c878e2b44d167cdfcb3e8bd0d1df" }
+extenddb-auth = { git = "https://github.com/ExtendDB/extenddb", rev = "5252eda31124c878e2b44d167cdfcb3e8bd0d1df" }
+extenddb-core = { git = "https://github.com/ExtendDB/extenddb", rev = "5252eda31124c878e2b44d167cdfcb3e8bd0d1df" }
+extenddb-storage = { git = "https://github.com/ExtendDB/extenddb", rev = "5252eda31124c878e2b44d167cdfcb3e8bd0d1df" }
+extenddb-storage-sqlite = { git = "https://github.com/ExtendDB/extenddb", rev = "5252eda31124c878e2b44d167cdfcb3e8bd0d1df" }
+anyhow = "1"
+async-trait = "0.1"
+bigdecimal = "0.4"
+futures = "0.3"
+proptest = "1.11"
+redis = { version = "1.8", default-features = false, features = ["tokio-comp", "cluster-async", "connection-manager", "script", "streams"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+tracing = "0.1"

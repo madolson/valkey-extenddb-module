@@ -1,0 +1,9 @@
+{
+  "label": "everysec",
+  "spec": "json@option/json",
+  "durability": "everysec",
+  "workloads": "all",
+  "start": 1795168856,
+  "end": 1795170318,
+  "rc": 0
+}

@@ -1,0 +1,9 @@
+{
+  "label": "everysec-stock",
+  "spec": "hash-functions-eval@option/hash-functions-eval",
+  "durability": "everysec",
+  "workloads": "kv/mixed-rw,txn/twi-hotset",
+  "start": 1796051833,
+  "end": 1796052172,
+  "rc": 0
+}

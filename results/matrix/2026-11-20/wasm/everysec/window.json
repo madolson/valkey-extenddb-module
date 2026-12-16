@@ -1,0 +1,9 @@
+{
+  "label": "everysec",
+  "spec": "wasm@option/wasm",
+  "durability": "everysec",
+  "workloads": "kv/putitem-1kb,kv/getitem-1kb,kv/updateitem-1kb,kv/mixed-rw,cond/put-contention",
+  "start": 1795176255,
+  "end": 1795177068,
+  "rc": 0
+}

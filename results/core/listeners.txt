@@ -1,0 +1,9 @@
+## postgres: ss -ltnp (ports 20030, 20031)
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      128             127.0.0.1:20030      0.0.0.0:*    users:(("extenddb-postgr",pid=6365,fd=3))
+LISTEN 0      4096            127.0.0.1:20031      0.0.0.0:*                                             
+## valkey-unsupported: ss -ltnp (ports 20030, 20031)
+State  Recv-Q Send-Q      Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      128             127.0.0.1:20030      0.0.0.0:*    users:(("valkey-extenddb",pid=6601,fd=3))
+LISTEN 0      511             127.0.0.1:20031      0.0.0.0:*    users:(("valkey-server",pid=6573,fd=9))  
+LISTEN 0      511                 [::1]:20031         [::]:*    users:(("valkey-server",pid=6573,fd=10)) 

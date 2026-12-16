@@ -1,0 +1,33 @@
+[package]
+name = "xvbench"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Open-loop DynamoDB API driver for the valkey-extenddb-storage evaluation workloads"
+publish = false
+
+# Standalone: not a member of the backend workspace, so its AWS SDK versions
+# never constrain the ExtendDB crates. Cargo.lock started from
+# extenddb-bench@55943d4 loadgen/Cargo.lock so both drivers resolve the same SDK.
+[workspace]
+
+[dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+aws-config = { version = "1.5", features = ["behavior-version-latest"] }
+aws-credential-types = "1.2"
+aws-sdk-dynamodb = "1.55"
+aws-smithy-runtime = { version = "1.7", features = ["connector-hyper-0-14-x"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+fastrand = "2.1"
+hdrhistogram = "7.5"
+hyper = { version = "0.14", features = ["client", "http1", "http2", "tcp", "runtime"] }
+hyper-rustls = { version = "0.25", default-features = false, features = ["http1", "http2", "native-tokio"] }
+rustls = { version = "0.22", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.40", features = ["full"] }
+
+[profile.release]
+debug = false

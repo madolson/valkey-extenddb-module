@@ -1,0 +1,13 @@
+## newly failing: 0
+## newly skipped: 58
+  18  tier2/vectorSearch/consumedCapacity.test.ts
+   9  tier3/error-messages/searchVectors.test.ts
+   7  tier2/vectorSearch/search.test.ts
+   5  tier3/error-messages/vectorIndexes.test.ts
+   4  tier2/vectorSearch/lifecycle.test.ts
+   4  tier2/vectorSearch/validation.test.ts
+   4  tier3/error-messages/vectorWrites.test.ts
+   3  tier2/vectorSearch/updateLifecycle.test.ts
+   2  tier2/vectorSearch/partiql.test.ts
+   2  tier2/vectorSearch/writeValidation.test.ts
+## passing here, failing in baseline: 0

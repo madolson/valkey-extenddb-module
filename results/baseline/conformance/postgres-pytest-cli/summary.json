@@ -1,0 +1,21 @@
+{
+  "backend": "postgres",
+  "binary": "/home/matolson/ext-valkey/deps/bin/extenddb-postgres",
+  "binary_sha256": "56a4e972acc083c554d4cc3bd0d83c9f25e711a2896c585ce5e1cc28a8cb9c7b",
+  "run_tests_backend": "postgres",
+  "backup_store": "none",
+  "finished_utc": "2026-11-20T05:02:59Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "pytest",
+      "exit": 0,
+      "wall_secs": 116,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 18,
+      "errors": 0,
+      "raw": "================= 11 passed, 2 skipped, 11 warnings in 31.36s ================== ============= 40 passed, 16 skipped, 1 warning in 80.90s (0:01:20) ============= "
+    }
+  ]
+}

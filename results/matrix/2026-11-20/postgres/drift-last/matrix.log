@@ -1,0 +1,9 @@
+>>> [13:19:49] postgres: done
+# Matrix (full, durability default)
+
+| Workload | postgres |
+|---|---|
+| kv/getitem-1kb | 16000 |
+| kv/putitem-1kb | 7000 |
+| query/pk-range | 1600 |
+| txn/twi-hotset | 900 |

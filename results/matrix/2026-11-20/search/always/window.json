@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "search@option/search",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset",
+  "start": 1795178157,
+  "end": 1795178717,
+  "rc": 0
+}

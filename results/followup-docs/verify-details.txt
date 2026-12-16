@@ -1,0 +1,189 @@
+hash-functions everysec query-pk-range knee 1600.0
+    fixed 400.0 pass p50 5.231 cpu/1k 2.75 err  srv 
+    fixed 800.0 pass p50 5.143 cpu/1k 2.9 err  srv 
+    fixed 1200.0 pass p50 5.139 cpu/1k 2.94 err  srv 
+    knee 1600.0 pass p50 5.703 cpu/1k 3.09 err  srv {'cores_available': 16.0, 'cores_busy': 1.67748240941621}
+    knee 3200.0 FAIL p50 4288.511 cpu/1k 3.7 err {'lg_overload': 23710} srv {'cores_available': 16.0, 'cores_busy': 3.0794309837927907}
+    knee 2400.0 FAIL p50 4059.135 cpu/1k 3.66 err {'lg_overload': 7377} srv {'cores_available': 16.0, 'cores_busy': 2.9474382628107745}
+    knee 2000.0 FAIL p50 2527.231 cpu/1k 3.72 err  srv {'cores_available': 16.0, 'cores_busy': 2.5713956723062252}
+    knee 1800.0 FAIL p50 1259.519 cpu/1k 4.12 err  srv {'cores_available': 16.0, 'cores_busy': 2.209507433224907}
+    knee 1700.0 FAIL p50 1022.975 cpu/1k 4.37 err  srv {'cores_available': 16.0, 'cores_busy': 2.0785704599010923}
+hash-functions everysec scan-full knee 2.671875
+    fixed 2.375 pass p50 955.391 cpu/1k 644.79 err  srv 
+    fixed 4.75 FAIL p50 1075.199 cpu/1k 863.73 err  srv 
+    fixed 7.125 FAIL p50 2568.191 cpu/1k 972.58 err  srv 
+    knee 3.5625 FAIL p50 1033.727 cpu/1k 804.65 err  srv 
+    knee 2.96875 FAIL p50 1008.639 cpu/1k 740.33 err  srv 
+    knee 2.671875 pass p50 989.695 cpu/1k 721.51 err  srv 
+    knee 2.8203125 FAIL p50 1005.055 cpu/1k 719.82 err  srv 
+hash-functions everysec kv-getitem-1kb knee 60000.0
+    knee 16000.0 pass p50 1.808 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.739 cpu/1k 0.15 err  srv 
+    knee 64000.0 FAIL p50 135.679 cpu/1k 0.14 err {'lg_overload': 169911} srv 
+    knee 48000.0 pass p50 1.926 cpu/1k 0.15 err  srv 
+    knee 56000.0 pass p50 2.533 cpu/1k 0.13 err  srv 
+    knee 60000.0 pass p50 5.699 cpu/1k 0.12 err  srv 
+hash-functions recheck-quiesce query-pk-range knee 1600.0
+    fixed 400.0 pass p50 4.711 cpu/1k 2.56 err  srv 
+    fixed 800.0 pass p50 4.931 cpu/1k 2.68 err  srv 
+    fixed 1200.0 pass p50 4.923 cpu/1k 2.71 err  srv 
+    knee 1600.0 pass p50 5.135 cpu/1k 2.81 err  srv {'cores_available': 16.0, 'cores_busy': 1.6745119349163653}
+    knee 3200.0 FAIL p50 3866.623 cpu/1k 3.41 err {'lg_overload': 19979} srv {'cores_available': 16.0, 'cores_busy': 3.305373350157835}
+    knee 2400.0 FAIL p50 3688.447 cpu/1k 3.46 err {'lg_overload': 4771} srv {'cores_available': 16.0, 'cores_busy': 3.0630045758225353}
+    knee 2000.0 FAIL p50 1333.247 cpu/1k 3.74 err  srv {'cores_available': 16.0, 'cores_busy': 2.5149069684356786}
+    knee 1800.0 FAIL p50 753.151 cpu/1k 4.14 err  srv {'cores_available': 16.0, 'cores_busy': 2.2060447170779263}
+    knee 1700.0 FAIL p50 658.431 cpu/1k 4.37 err  srv {'cores_available': 16.0, 'cores_busy': 2.035988176711258}
+hash-functions recheck-quiesce scan-full knee 4.15625
+    fixed 2.375 pass p50 914.943 cpu/1k 583.38 err  srv 
+    fixed 4.75 FAIL p50 1018.879 cpu/1k 815.42 err  srv 
+    fixed 7.125 FAIL p50 1632.255 cpu/1k 946.29 err  srv 
+    knee 3.5625 pass p50 956.415 cpu/1k 740.85 err  srv 
+    knee 4.15625 pass p50 999.935 cpu/1k 790.0 err  srv 
+    knee 4.453125 FAIL p50 1038.847 cpu/1k 822.81 err  srv 
+hash-functions-eval everysec query-pk-range knee 1600.0
+    fixed 400.0 pass p50 5.407 cpu/1k 2.79 err  srv 
+    fixed 800.0 pass p50 5.203 cpu/1k 2.94 err  srv 
+    fixed 1200.0 pass p50 5.219 cpu/1k 3.01 err  srv 
+    knee 1600.0 pass p50 5.883 cpu/1k 3.19 err  srv {'cores_available': 16.0, 'cores_busy': 1.6590062060104152}
+    knee 3200.0 FAIL p50 4452.351 cpu/1k 3.88 err {'lg_overload': 25591} srv {'cores_available': 16.0, 'cores_busy': 3.03292368345123}
+    knee 2400.0 FAIL p50 4182.015 cpu/1k 3.81 err {'lg_overload': 9024} srv {'cores_available': 16.0, 'cores_busy': 2.921994806446431}
+    knee 2000.0 FAIL p50 3348.479 cpu/1k 3.84 err {'lg_overload': 1128} srv {'cores_available': 16.0, 'cores_busy': 2.662885225918723}
+    knee 1800.0 FAIL p50 1833.983 cpu/1k 4.13 err  srv {'cores_available': 16.0, 'cores_busy': 2.34100187865401}
+    knee 1700.0 FAIL p50 1393.663 cpu/1k 4.36 err  srv {'cores_available': 16.0, 'cores_busy': 2.1004739711365965}
+hash-functions-eval everysec scan-full knee 2.375
+    fixed 2.375 pass p50 998.399 cpu/1k 677.46 err  srv 
+    fixed 4.75 FAIL p50 1106.943 cpu/1k 895.99 err  srv 
+    fixed 7.125 FAIL p50 3405.823 cpu/1k 982.02 err  srv 
+    knee 3.5625 FAIL p50 1076.223 cpu/1k 840.56 err  srv 
+    knee 2.96875 FAIL p50 1039.359 cpu/1k 761.83 err  srv 
+    knee 2.671875 FAIL p50 1047.039 cpu/1k 751.13 err  srv 
+    knee 2.5234375 FAIL p50 1013.247 cpu/1k 732.4 err  srv 
+hash-functions-eval everysec kv-getitem-1kb knee 60000.0
+    knee 16000.0 pass p50 1.821 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.71 cpu/1k 0.15 err  srv 
+    knee 64000.0 FAIL p50 152.831 cpu/1k 0.14 err {'lg_overload': 224894} srv 
+    knee 48000.0 pass p50 1.939 cpu/1k 0.15 err  srv 
+    knee 56000.0 pass p50 2.417 cpu/1k 0.13 err  srv 
+    knee 60000.0 pass p50 5.579 cpu/1k 0.12 err  srv 
+hash-functions-eval recheck-quiesce query-pk-range knee 1600.0
+    fixed 400.0 pass p50 4.243 cpu/1k 2.4 err  srv 
+    fixed 800.0 pass p50 4.823 cpu/1k 2.59 err  srv 
+    fixed 1200.0 pass p50 4.823 cpu/1k 2.66 err  srv 
+    knee 1600.0 pass p50 5.019 cpu/1k 2.75 err  srv {'cores_available': 16.0, 'cores_busy': 1.6800191577624612}
+    knee 3200.0 FAIL p50 3835.903 cpu/1k 3.39 err {'lg_overload': 19785} srv {'cores_available': 16.0, 'cores_busy': 3.3757824610336393}
+    knee 2400.0 FAIL p50 3651.583 cpu/1k 3.41 err {'lg_overload': 4134} srv {'cores_available': 16.0, 'cores_busy': 3.1184385101616896}
+    knee 2000.0 FAIL p50 1205.247 cpu/1k 3.73 err  srv {'cores_available': 16.0, 'cores_busy': 2.489993517550877}
+    knee 1800.0 FAIL p50 673.791 cpu/1k 4.13 err  srv {'cores_available': 16.0, 'cores_busy': 2.1784936294310793}
+    knee 1700.0 FAIL p50 599.039 cpu/1k 4.38 err  srv {'cores_available': 16.0, 'cores_busy': 2.0444533121486046}
+pathhash everysec query-pk-range knee 1600.0
+    fixed 400.0 pass p50 5.539 cpu/1k 2.98 err  srv 
+    fixed 800.0 pass p50 5.815 cpu/1k 3.26 err  srv 
+    fixed 1200.0 pass p50 5.919 cpu/1k 3.3 err  srv 
+    knee 1600.0 pass p50 8.295 cpu/1k 3.48 err  srv {'cores_available': 16.0, 'cores_busy': 1.6585937836927644}
+    knee 3200.0 FAIL p50 4751.359 cpu/1k 3.69 err {'lg_overload': 27953} srv {'cores_available': 16.0, 'cores_busy': 3.030967519697414}
+    knee 2400.0 FAIL p50 4694.015 cpu/1k 3.52 err {'lg_overload': 9949} srv {'cores_available': 16.0, 'cores_busy': 2.944570042929296}
+    knee 2000.0 FAIL p50 3543.039 cpu/1k 3.51 err {'lg_overload': 1574} srv {'cores_available': 16.0, 'cores_busy': 2.643462818770242}
+    knee 1800.0 FAIL p50 1468.415 cpu/1k 3.84 err  srv {'cores_available': 16.0, 'cores_busy': 2.16151137052249}
+    knee 1700.0 FAIL p50 807.935 cpu/1k 4.33 err  srv {'cores_available': 16.0, 'cores_busy': 1.9795038669608056}
+pathhash everysec scan-full knee 2.5234375
+    fixed 2.375 pass p50 932.863 cpu/1k 623.24 err  srv 
+    fixed 4.75 FAIL p50 1130.495 cpu/1k 854.58 err  srv 
+    fixed 7.125 FAIL p50 3047.423 cpu/1k 950.33 err  srv 
+    knee 3.5625 FAIL p50 1061.887 cpu/1k 790.99 err  srv 
+    knee 2.96875 FAIL p50 1006.591 cpu/1k 725.67 err  srv 
+    knee 2.671875 FAIL p50 1004.543 cpu/1k 700.19 err  srv 
+    knee 2.5234375 pass p50 972.287 cpu/1k 674.8 err  srv 
+pathhash everysec kv-getitem-1kb knee 56000.0
+    knee 16000.0 pass p50 1.79 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.74 cpu/1k 0.15 err  srv 
+    knee 64000.0 FAIL p50 142.591 cpu/1k 0.14 err {'lg_overload': 232208} srv 
+    knee 48000.0 pass p50 1.961 cpu/1k 0.15 err  srv 
+    knee 56000.0 pass p50 2.669 cpu/1k 0.13 err  srv 
+    knee 60000.0 FAIL p50 13.047 cpu/1k 0.13 err {'lg_overload': 47894} srv 
+pathhash recheck-quiesce query-pk-range knee 1600.0
+    fixed 400.0 pass p50 4.307 cpu/1k 2.46 err  srv 
+    fixed 800.0 pass p50 5.239 cpu/1k 2.67 err  srv 
+    fixed 1200.0 pass p50 5.323 cpu/1k 2.78 err  srv 
+    knee 1600.0 pass p50 6.275 cpu/1k 2.9 err  srv {'cores_available': 16.0, 'cores_busy': 1.673998642554501}
+    knee 3200.0 FAIL p50 4681.727 cpu/1k 3.56 err {'lg_overload': 27015} srv {'cores_available': 16.0, 'cores_busy': 3.158312659315482}
+    knee 2400.0 FAIL p50 4370.431 cpu/1k 3.45 err {'lg_overload': 9221} srv {'cores_available': 16.0, 'cores_busy': 3.059068128200375}
+    knee 2000.0 FAIL p50 3190.783 cpu/1k 3.43 err {'lg_overload': 1115} srv {'cores_available': 16.0, 'cores_busy': 2.723271264140546}
+    knee 1800.0 FAIL p50 1067.007 cpu/1k 3.81 err  srv {'cores_available': 16.0, 'cores_busy': 2.171965370292737}
+    knee 1700.0 FAIL p50 695.295 cpu/1k 4.4 err  srv {'cores_available': 16.0, 'cores_busy': 1.9840081030858951}
+pathhash-range everysec query-pk-range knee 1600.0
+    fixed 400.0 pass p50 4.879 cpu/1k 2.66 err  srv 
+    fixed 800.0 pass p50 4.791 cpu/1k 2.75 err  srv 
+    fixed 1200.0 pass p50 4.783 cpu/1k 2.73 err  srv 
+    knee 1600.0 pass p50 4.911 cpu/1k 2.73 err  srv {'cores_available': 16.0, 'cores_busy': 1.662013001429106}
+    knee 3200.0 FAIL p50 5664.767 cpu/1k 3.05 err {'lg_overload': 34317} srv {'cores_available': 16.0, 'cores_busy': 2.664924842723616}
+    knee 2400.0 FAIL p50 5754.879 cpu/1k 6.03 err {'lg_overload': 11764, 'server_5xx': 21849} srv {'cores_available': 16.0, 'cores_busy': 2.2805642702921247}
+    knee 2000.0 FAIL p50 3172.351 cpu/1k 6.11 err {'lg_overload': 2210, 'server_5xx': 23542} srv {'cores_available': 16.0, 'cores_busy': 1.998515307228294}
+    knee 1800.0 FAIL p50 4874.239 cpu/1k 3.63 err {'lg_overload': 5349, 'server_5xx': 4882} srv {'cores_available': 16.0, 'cores_busy': 2.3304523372392287}
+    knee 1700.0 FAIL p50 2598.911 cpu/1k 4.92 err {'server_5xx': 16102} srv {'cores_available': 16.0, 'cores_busy': 1.7325662470094205}
+pathhash-range everysec scan-full knee 2.96875
+    fixed 2.375 pass p50 967.167 cpu/1k 583.94 err  srv 
+    fixed 4.75 FAIL p50 1100.799 cpu/1k 755.14 err  srv 
+    fixed 7.125 FAIL p50 1729.535 cpu/1k 855.82 err  srv 
+    knee 3.5625 FAIL p50 1052.671 cpu/1k 701.27 err  srv 
+    knee 2.96875 pass p50 997.375 cpu/1k 643.17 err  srv 
+    knee 3.265625 FAIL p50 1031.167 cpu/1k 676.92 err  srv 
+    knee 3.1171875 FAIL p50 1006.079 cpu/1k 662.9 err  srv 
+pathhash-range everysec kv-getitem-1kb knee 56000.0
+    knee 16000.0 pass p50 1.796 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.74 cpu/1k 0.15 err  srv 
+    knee 64000.0 FAIL p50 150.143 cpu/1k 0.15 err {'lg_overload': 216722, 'transport': 98223} srv 
+    knee 48000.0 pass p50 2.145 cpu/1k 0.15 err  srv 
+    knee 56000.0 pass p50 3.247 cpu/1k 0.13 err  srv 
+    knee 60000.0 FAIL p50 128.895 cpu/1k 0.14 err {'lg_overload': 137206} srv 
+pathhash-range recheck-quiesce query-pk-range knee 1600.0
+    fixed 400.0 pass p50 4.155 cpu/1k 2.27 err  srv 
+    fixed 800.0 pass p50 4.415 cpu/1k 2.34 err  srv 
+    fixed 1200.0 pass p50 4.363 cpu/1k 2.35 err  srv 
+    knee 1600.0 pass p50 4.547 cpu/1k 2.39 err  srv {'cores_available': 16.0, 'cores_busy': 1.6905098901590607}
+    knee 3200.0 FAIL p50 5554.175 cpu/1k 2.97 err {'lg_overload': 33609} srv {'cores_available': 16.0, 'cores_busy': 2.84454209708963}
+    knee 2400.0 FAIL p50 5427.199 cpu/1k 4.69 err {'lg_overload': 11948, 'server_5xx': 17769} srv {'cores_available': 16.0, 'cores_busy': 2.4255129726135825}
+    knee 2000.0 FAIL p50 4337.663 cpu/1k 3.7 err {'lg_overload': 6941, 'server_5xx': 8749} srv {'cores_available': 16.0, 'cores_busy': 2.3895827774175147}
+    knee 1800.0 FAIL p50 2945.023 cpu/1k 4.44 err {'server_5xx': 15742} srv {'cores_available': 16.0, 'cores_busy': 2.056467820494368}
+    knee 1700.0 FAIL p50 2089.983 cpu/1k 4.29 err {'server_5xx': 12190} srv {'cores_available': 16.0, 'cores_busy': 1.8130362189338933}
+rust-module everysec query-pk-range knee 3000.0
+    fixed 400.0 pass p50 4.931 cpu/1k 2.55 err  srv 
+    fixed 800.0 pass p50 4.835 cpu/1k 2.78 err  srv 
+    fixed 1200.0 pass p50 4.107 cpu/1k 2.26 err  srv 
+    knee 1600.0 pass p50 3.907 cpu/1k 2.05 err  srv {'cores_available': 16.0, 'cores_busy': 1.666498775956649}
+    knee 3200.0 FAIL p50 94.719 cpu/1k 2.26 err  srv {'cores_available': 16.0, 'cores_busy': 3.8114956240218745}
+    knee 2400.0 pass p50 4.191 cpu/1k 2.01 err  srv {'cores_available': 16.0, 'cores_busy': 2.700982239826332}
+    knee 2800.0 pass p50 4.163 cpu/1k 1.89 err  srv {'cores_available': 16.0, 'cores_busy': 3.2364692601767913}
+    knee 3000.0 pass p50 4.203 cpu/1k 1.87 err  srv {'cores_available': 16.0, 'cores_busy': 3.5325193165221256}
+rust-module everysec scan-full knee 14.25
+    fixed 2.375 pass p50 283.647 cpu/1k 224.51 err  srv 
+    fixed 4.75 pass p50 438.783 cpu/1k 259.65 err  srv 
+    fixed 7.125 pass p50 492.543 cpu/1k 341.6 err  srv 
+    knee 9.5 pass p50 526.335 cpu/1k 393.89 err  srv 
+    knee 19.0 FAIL p50 4235.263 cpu/1k 377.21 err  srv 
+    knee 14.25 pass p50 584.703 cpu/1k 448.77 err  srv 
+    knee 16.625 FAIL p50 2008.063 cpu/1k 436.39 err  srv 
+    knee 15.4375 FAIL p50 1024.511 cpu/1k 464.01 err  srv 
+rust-module everysec kv-getitem-1kb knee 48000.0
+    knee 16000.0 pass p50 1.825 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.733 cpu/1k 0.14 err  srv 
+    knee 64000.0 FAIL p50 104.575 cpu/1k 0.14 err {'lg_overload': 81271, 'transport': 173771} srv 
+    knee 48000.0 pass p50 1.996 cpu/1k 0.14 err  srv 
+    knee 56000.0 FAIL p50 5.323 cpu/1k 0.13 err {'lg_overload': 7484} srv 
+    knee 52000.0 FAIL p50 77.375 cpu/1k 0.14 err {'lg_overload': 920, 'transport': 1185} srv 
+rust-module recheck-quiesce query-pk-range knee 3200.0
+    fixed 400.0 pass p50 3.127 cpu/1k 1.43 err  srv 
+    fixed 800.0 pass p50 3.203 cpu/1k 1.43 err  srv 
+    fixed 1200.0 pass p50 3.231 cpu/1k 1.46 err  srv 
+    knee 1600.0 pass p50 3.389 cpu/1k 1.48 err  srv {'cores_available': 16.0, 'cores_busy': 1.7165115203670689}
+    knee 3200.0 pass p50 3.799 cpu/1k 1.54 err  srv {'cores_available': 16.0, 'cores_busy': 3.8134981712369522}
+    knee 6400.0 FAIL p50 1992.703 cpu/1k 1.66 err {'lg_overload': 45478} srv {'cores_available': 16.0, 'cores_busy': 5.926302968797828}
+    knee 4800.0 FAIL p50 2011.135 cpu/1k 1.72 err {'lg_overload': 16162} srv {'cores_available': 16.0, 'cores_busy': 5.632981567476067}
+    knee 4000.0 FAIL p50 1851.391 cpu/1k 1.83 err {'lg_overload': 3738} srv {'cores_available': 16.0, 'cores_busy': 5.2380138288803115}
+    knee 3600.0 FAIL p50 954.367 cpu/1k 2.11 err {'server_5xx': 4219} srv {'cores_available': 16.0, 'cores_busy': 4.624534881248023}
+rust-module recheck-quiesce kv-getitem-1kb knee 56000.0
+    knee 16000.0 pass p50 1.821 cpu/1k 0.15 err  srv 
+    knee 32000.0 pass p50 1.749 cpu/1k 0.14 err  srv 
+    knee 64000.0 FAIL p50 128.127 cpu/1k 0.13 err {'lg_overload': 150990} srv 
+    knee 48000.0 pass p50 1.909 cpu/1k 0.14 err  srv 
+    knee 56000.0 pass p50 2.481 cpu/1k 0.13 err  srv 
+    knee 60000.0 FAIL p50 7.091 cpu/1k 0.13 err {'lg_overload': 32400, 'transport': 493} srv 

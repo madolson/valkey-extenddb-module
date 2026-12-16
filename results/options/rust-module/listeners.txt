@@ -1,0 +1,3 @@
+LISTEN 127.0.0.1:20460 0.0.0.0:* users:(("valkey-extenddb",pid=345,fd=3))
+LISTEN 127.0.0.1:20461 0.0.0.0:* users:(("valkey-server",pid=32744,fd=9))
+LISTEN [::1]:20461 [::]:* users:(("valkey-server",pid=32744,fd=10))

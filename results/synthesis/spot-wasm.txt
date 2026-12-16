@@ -1,0 +1,23 @@
+## wasm binary cd8b62e5b4dc extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ConditionalCheckFailedException': 300, 'ok': 20}
+INFO probe query: ValidationException (HTTP 400): Query is not supported by the Valkey layout 'wasm'
+## keyspace
+db0:keys=71,expires=0,avg_ttl=0,keys_with_volatile_items=0
+$ valkey-cli FUNCTION LIST
+library_name
+xvlayout
+engine
+WASM
+functions
+name
+cput
+description
+
+flags
+
+name
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=20562,fd=3))
+127.0.0.1:20811 users:(("valkey-server",pid=20532,fd=9))
+[::1]:20811 users:(("valkey-server",pid=20532,fd=10))

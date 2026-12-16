@@ -1,0 +1,8 @@
+kv/putitem-1kb fixed 1750.0/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb fixed 3500.0/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb fixed 5250.0/s: p50 1008.64 p99 1761.28 err 0.9984 pass false
+kv/putitem-1kb knee 875.0/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb knee 437.5/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb knee 218.8/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb knee 109.4/s: p50 NaN p99 NaN err 1.0000 pass false
+kv/putitem-1kb knee 54.7/s: p50 NaN p99 NaN err 1.0000 pass false

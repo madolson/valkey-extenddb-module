@@ -1,0 +1,11 @@
+## search binary 45e532788da4 extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ConditionalCheckFailedException': 300, 'ok': 20}
+INFO probe ttl: ValidationException (HTTP 400): TimeToLive is not supported by the Valkey layout 'search'
+## keyspace
+db0:keys=23,expires=0,avg_ttl=0,keys_with_volatile_items=0
+$ valkey-cli FT._LIST
+
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=21630,fd=3))
+127.0.0.1:20811 

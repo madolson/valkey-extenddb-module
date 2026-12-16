@@ -1,0 +1,49 @@
+{
+  "backend": "module-native-cluster",
+  "binary": "/home/matolson/ext-valkey/wt/module-native-r4/bench/backends/lib/valkey-extenddb-native",
+  "binary_sha256": "dce53bff69e25eef14948dea2d5b2ee98d1dee95764f0b515a2570006fa5d044",
+  "run_tests_backend": "sqlite",
+  "backup_store": "filesystem",
+  "finished_utc": "2026-11-30T09:31:44Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "parity",
+      "exit": 1,
+      "wall_secs": 83,
+      "passed": 1615,
+      "failed": 240,
+      "skipped": 65,
+      "total": 1920
+    },
+    {
+      "suite": "comprehensive",
+      "exit": 1,
+      "wall_secs": 87,
+      "passed": 666,
+      "failed": 2,
+      "skipped": 0,
+      "errors": 0,
+      "raw": "======= 2 failed, 666 passed, 4 xfailed, 2 warnings in 84.22s (0:01:24) ======== "
+    },
+    {
+      "suite": "rust-integration",
+      "exit": 1,
+      "wall_secs": 384,
+      "passed": 501,
+      "failed": 69,
+      "skipped": 0,
+      "errors": 0
+    },
+    {
+      "suite": "pytest",
+      "exit": 1,
+      "wall_secs": 2154,
+      "passed": 6062,
+      "failed": 30,
+      "skipped": 111,
+      "errors": 71,
+      "raw": "= 30 failed, 6062 passed, 111 skipped, 18 xfailed, 6109 warnings, 71 errors in 2151.21s (0:35:51) = "
+    }
+  ]
+}

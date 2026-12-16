@@ -1,0 +1,11 @@
+gsi/query fixed 100.0/s: p50 5.06 p99 6.78 err 0.0000 pass true
+gsi/query fixed 200.0/s: p50 5.38 p99 21.21 err 0.4500 pass false
+gsi/query fixed 300.0/s: p50 10.64 p99 38.78 err 0.6333 pass false
+gsi/query fixed 400.0/s: p50 36.32 p99 43.10 err 0.7250 pass false
+appendfsync always; 20 s per rate
+rate | errors | p50 / p99 ms | first Query lag p50 | cmds per op | cycles per op | AOF write+fsync per cycle | event loop per cycle | AOF bytes per op
+100 | {} | 5.06 / 6.78 | 0.471 | {'zrange': 0.02, 'exists': 0.0, 'ddb.write': 1.0, 'incr': 0.0, 'pexpire': 0.0, 'hget': 0.0, 'ddb.cx': 0.0, 'hgetall': 5.0, 'info': 0.0, 'ddb.query': 2.0, 'hincrby': 1.0, 'get': 0.0} | 7.17 | 404 us | 430 us | 301
+200 | {'gsi_stale_old': 1800} | 5.38 / 21.21 | 0.464 | {'zrange': 0.01, 'exists': 0.0, 'ddb.write': 1.0, 'incr': 0.0, 'pexpire': 0.0, 'hget': 0.0, 'ddb.cx': 0.0, 'hgetall': 5.0, 'info': 0.0, 'ddb.query': 2.0, 'hincrby': 0.5, 'get': 0.0} | 7.02 | 413 us | 435 us | 301
+300 | {'gsi_stale_old': 3800} | 10.64 / 38.78 | 3.287 | {'zrange': 0.01, 'exists': 0.0, 'ddb.write': 1.0, 'incr': 0.0, 'pexpire': 0.0, 'hget': 0.0, 'ddb.cx': 0.0, 'hgetall': 5.0, 'info': 0.0, 'ddb.query': 2.0, 'time': 0.0, 'hincrby': 0.33, 'ddb.clist': 0.0, 'get': 0.0} | 5.58 | 508 us | 533 us | 301
+400 | {'gsi_stale_old': 5800} | 36.32 / 43.10 | 16.799 | {'zrange': 0.01, 'exists': 0.0, 'ddb.write': 1.0, 'incr': 0.0, 'pexpire': 0.0, 'hget': 0.0, 'ddb.cx': 0.0, 'hgetall': 5.0, 'info': 0.0, 'ddb.query': 2.0, 'hincrby': 0.25, 'get': 0.0} | 1.30 | 1828 us | 1911 us | 301
+rc=0

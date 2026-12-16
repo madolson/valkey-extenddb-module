@@ -1,0 +1,12 @@
+kv/mixed-rw fixed 4000.0/s: p50 1.39 p99 2.59 err 0.0000 pass true
+kv/mixed-rw fixed 8000.0/s: p50 1.58 p99 2.81 err 0.0000 pass true
+kv/mixed-rw fixed 12000.0/s: p50 1.85 p99 24.93 err 0.0000 pass true
+kv/mixed-rw knee 16000.0/s: p50 1.83 p99 1586.17 err 0.0676 pass false
+kv/mixed-rw knee 14000.0/s: p50 1.78 p99 15.20 err 0.0000 pass true
+kv/mixed-rw knee 15000.0/s: p50 1.78 p99 9.64 err 0.0000 pass true
+txn/twi-hotset fixed 300.0/s: p50 1.81 p99 22.69 err 0.0000 pass true
+txn/twi-hotset fixed 600.0/s: p50 1.83 p99 15.22 err 0.0000 pass true
+txn/twi-hotset fixed 900.0/s: p50 2.08 p99 376.83 err 0.0000 pass false
+txn/twi-hotset knee 750.0/s: p50 1.88 p99 20.21 err 0.0000 pass true
+txn/twi-hotset knee 825.0/s: p50 2.65 p99 388.35 err 0.0000 pass false
+txn/twi-hotset knee 787.5/s: p50 2.12 p99 770.56 err 0.0000 pass false

@@ -1,0 +1,20 @@
+[package]
+name = "valkey-extenddb"
+description = "ExtendDB server binary with the Valkey storage backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "valkey-extenddb"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+extenddb-app.workspace = true
+extenddb-storage.workspace = true
+valkey-extenddb-storage.workspace = true
+extenddb-storage-valkey.workspace = true

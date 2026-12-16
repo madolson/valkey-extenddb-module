@@ -1,0 +1,15 @@
+loaded 1000000 items in 57 s; DescribeTable ItemCount=1000000 TableSizeBytes=169000000; used_memory=503156480
+gsi-backfill took   225.1 s | PING (separate process, every 1 ms) n=202800 p50=0.033 p99=1.530 max=15.944 ms
+             LATENCY LATEST (event, time, latest ms, max ms, ...) [['command', 1796032441, 1, 2, 4257, 4240], ['aof-write-alone', 1796032405, 1, 2, 8, 7], ['aof-write', 1796032405, 1, 2, 8, 7], ['fork', 1796032277, 6, 6, 6, 1]]
+             SLOWLOG entries over 1 ms: 128, max 1764 us, commands ['DDB.BFSTEP']
+             GSI query g=g0007 Count=1000 (expect 1000)
+backup       took     6.1 s | PING (separate process, every 1 ms) n=7000 p50=0.357 p99=0.551 max=0.693 ms
+             LATENCY LATEST (event, time, latest ms, max ms, ...) []
+             SLOWLOG entries over 1 ms: 0, max 0 us, commands []
+delete-table took   103.1 s | PING (separate process, every 1 ms) n=94400 p50=0.033 p99=1.547 max=4.361 ms
+             LATENCY LATEST (event, time, latest ms, max ms, ...) [['command', 1796032556, 2, 4, 2005, 1953]]
+             SLOWLOG entries over 1 ms: 128, max 2131 us, commands ['DDB.DROPSTEP']
+after delete DBSIZE=11031
+gsi-backfill loadgen GetItem 1000/s, 14 steps overlapping: p50 max 0.36 ms, p99 max 1.37 ms, max 16.46 ms, errors 0
+backup       loadgen GetItem 1000/s, 1 steps overlapping: p50 max 0.36 ms, p99 max 1.08 ms, max 2.25 ms, errors 0
+delete-table loadgen GetItem 1000/s, 6 steps overlapping: p50 max 0.34 ms, p99 max 1.40 ms, max 3.55 ms, errors 0

@@ -1,0 +1,8 @@
+>>> [00:37:06] hash-functions: worktree of origin/option/hash-functions at /home/matolson/ext-valkey/wt/matrix-hash-functions
+>>> [00:37:07] hash-functions: building valkey-extenddb at ef53ecd7ec9c1d6227f8f1bfad60b118c7e8a01f
+>>> [00:42:09] hash-functions: done
+# Matrix (full, durability everysec)
+
+| Workload | hash-functions |
+|---|---|
+| scan/full | 9.5 |

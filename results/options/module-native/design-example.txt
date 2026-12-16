@@ -1,0 +1,166 @@
+$ aws dynamodb create-table --table-name demo (pk S HASH, sk N RANGE, GSI by_a on a, stream NEW_AND_OLD_IMAGES) --query TableDescription.TableId
+"a2609eeb-8b2a-48a3-990c-859c22e415a2"
+$ aws dynamodb put-item --table-name demo --item {"pk":{"S":"u#1"},"sk":{"N":"42"},"a":{"S":"x"}}
+127.0.0.1:21011> --scan
+xv:c:{c}:adm:admin
+xv:c:{c}:adms
+xv:c:{c}:ak:AKIAEXTENDDB6V2VNQG1
+xv:c:{c}:tbls:200000000001
+xv:s:{shardId-a2609eeb-8b2a-48a3-990c-859c22e415a2-1795654909870402}
+xvddb:epoch
+xvddb:seq
+xv:c:{c}:srvs
+xv:p:{a2609eeb-8b2a-48a3-990c-859c22e415a2:7dd4900b54042ce8}:u#1
+xv:c:{c}:mig:ledger
+xv:c:{c}:acctname:bench
+xv:d:{__streams}
+xv:c:{c}:srv:abadc479985d4b8688837627b4a23f65
+xv:c:{c}:pol:200000000001:user:bench
+xv:c:{c}:acct:216164982911
+xv:c:{c}:usr:200000000001:bench
+xv:c:{c}:aks
+xv:c:{c}:uak:200000000001:bench
+xv:c:{c}:tst:a2609eeb-8b2a-48a3-990c-859c22e415a2
+xv:c:{c}:tblall
+xv:c:{c}:tblid:a2609eeb-8b2a-48a3-990c-859c22e415a2
+xv:c:{c}:accts
+xv:c:{c}:acct:200000000001
+xv:c:{c}:tbl:200000000001:demo
+xv:p:{a2609eeb-8b2a-48a3-990c-859c22e415a2.a9c44f79-75d5-423c-9286-2d7ef9100581:be5ffa197ecee51f}:x
+xv:c:{c}:set
+xv:c:{c}:pprin:200000000001
+xv:d:{a2609eeb-8b2a-48a3-990c-859c22e415a2.a9c44f79-75d5-423c-9286-2d7ef9100581}
+xv:d:{a2609eeb-8b2a-48a3-990c-859c22e415a2}
+xv:c:{c}:acctname:default
+xv:c:{c}:bk:cid
+xv:c:{c}:usrs:200000000001
+
+## every key, binary-safe (Python repr of the bytes)
+
+key  b'xv:c:{c}:acct:200000000001'
+     TYPE hash   MEMORY USAGE 160   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (114 bytes) b'\x10@ee\x00\x00\x00\x04\x00\x81d\x02\xe0@{"account_name":"bench","created_at":"2026-11-26T01:01:48.677Z"}B\x81v\x02\x93000001.000000000023\x14\xffQ\x00\x1d\x01]\xb0\xf9_E<'
+
+key  b'xv:c:{c}:acct:216164982911'
+     TYPE hash   MEMORY USAGE 320   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (104 bytes) b'\x04\x02\x01d@B{"account_name":"default","created_at":"2026-11-26T01:01:47.613Z"}\x01v\x13000001.000000000016Q\x00\xce\xc1\x9c\xe3\xe3}u\x81'
+
+key  b'xv:c:{c}:acctname:bench'
+     TYPE hash   MEMORY USAGE 96   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (53 bytes) b"\x10\xc3',\x0e,\x00\x00\x00\x04\x00\x81a\x02\xf4\x01\xd0\xed\x90. \r\x05\t\x81v\x02\x930@\x00\x011.@\x05\x80\x00\x0323\x14\xffQ\x00c\xb8\x83\x1a\xf2\xae\xce\x9a"
+
+key  b'xv:c:{c}:acctname:default'
+     TYPE hash   MEMORY USAGE 96   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (53 bytes) b"\x10\xc3',\x0e,\x00\x00\x00\x04\x00\x81a\x02\xf4\x7f\xe0oT2 \r\x05\t\x81v\x02\x930@\x00\x011.@\x05\x80\x00\x0316\x14\xffQ\x00\xc1`\xf0\x1b\x89*\x13\xb2"
+
+key  b'xv:c:{c}:accts'
+     TYPE zset   MEMORY USAGE 72   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (43 bytes) b'\x11\x1f\x1f\x00\x00\x00\x04\x00\xf4\x01\xd0\xed\x90.\x00\x00\x00\t\x00\x01\xf4\x7f\xe0oT2\x00\x00\x00\t\x00\x01\xffQ\x00\xc0\x92A\xcf\xf2\x10\xae\x07'
+
+key  b'xv:c:{c}:adm:admin'
+     TYPE hash   MEMORY USAGE 200   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (155 bytes) b'\x10@\x8e\x8e\x00\x00\x00\x06\x00\x81d\x02\xa9{"created_at":"2026-11-26T01:01:47.845Z"}*\x81p\x02\xbc$2b$12$mOx2SphLaDFCo1WQZA6K/.8OnmYD3uQPjn6gsXkS0eJ4M.M28BOH.=\x81v\x02\x93000001.000000000018\x14\xffQ\x00\n~q\xe3\xa2\xe8\xc6\xd6'
+
+key  b'xv:c:{c}:adms'
+     TYPE zset   MEMORY USAGE 48   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (28 bytes) b'\x11\x10\x10\x00\x00\x00\x02\x00\x85admin\x06\x00\x01\xffQ\x00b\xca\x8d\x87\xdd{\x8b+'
+
+key  b'xv:c:{c}:ak:AKIAEXTENDDB6V2VNQG1'
+     TYPE hash   MEMORY USAGE 528   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (260 bytes) b'\x04\x05\x01d\xc3@d@j\x10{"account_id":"20\xe0\x00\x00\r1","created_at`\x1b\x0b26-11-26T01: \x02\x0649.230Z \'\x18is_active":true,"user_nam \x10\x07"bench"}\x01a\x0c200000000001\x01u\x05bench\x01s@\\O9SinlUDoahei9f3UyfA6Jtz'...
+
+key  b'xv:c:{c}:aks'
+     TYPE zset   MEMORY USAGE 64   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (43 bytes) b'\x11\x1f\x1f\x00\x00\x00\x02\x00\x94AKIAEXTENDDB6V2VNQG1\x15\x00\x01\xffQ\x00[WdT\xadO\x19\n'
+
+key  b'xv:c:{c}:bk:cid'
+     TYPE hash   MEMORY USAGE 96   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (61 bytes) b'\x1011\x00\x00\x00\x02\x00\x82id\x03\xa45f8ee67d-8cbc-46dd-a354-af5a04530612%\xffQ\x00\xb0\xa4\xc1\x1d\x88\xdc}\x17'
+
+key  b'xv:c:{c}:mig:ledger'
+     TYPE hash   MEMORY USAGE 3297   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (2586 bytes) b'\x04\x0c\xc0\x01\xc3@\x97@\xac\x1c{"applied_at":"2026-11-26T01: \x02\x0847.612Z",\xe0\x00\'\x01by \'\x040.1.0 \x14\x07checksum@\x12\x14001_baseline/valkey/1 #\tid":1,"kin \x08\x04"brea \n\x00g \x18\x03name@\x11\xa03@\x11\x03otes \x12 \n\x04outco`\x1f\xa0\xa0\x01"}'...
+
+key  b'xv:c:{c}:pol:200000000001:user:bench'
+     TYPE hash   MEMORY USAGE 760   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (416 bytes) b'\x04\x02\x11SelfServicePolicy\xc3@\xe0A\x0b\x13{"c":"2026-11-26T01: \x02\n48.953Z","d \x1e\x0f{\\"Statement\\":[ \x0f\x05Action@\x0c\x08\\"iam:Cre  \x0bAccessKey\\",\x80\x17\x03Dele\xe0\x0b\x17\x03List\xe0\x00-\x00s\xe0\x00.\x10ChangePassword\\"] F\x04E'...
+
+key  b'xv:c:{c}:pprin:200000000001'
+     TYPE zset   MEMORY USAGE 72   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (33 bytes) b'\x11\x15\x15\x00\x00\x00\x02\x00\x8auser:bench\x0b\x00\x01\xffQ\x00_w\xaf|\x0c|*p'
+
+key  b'xv:c:{c}:set'
+     TYPE hash   MEMORY USAGE 256   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (212 bytes) b'\x10@\xc7\xc7\x00\x00\x00\n\x00\x8fcatalog_version\x10\x0c\x01\x8acatalog_id\x0b\xa49131ad01-7de3-415e-98b6-8231db429ad5%\x8eencryption_key\x0f\xacPYpnKFUR6Xcbx+EJZptsmwWnrPN2h+KemoWXWKYO2Gs=-\x92default_account_id\x13'...
+
+key  b'xv:c:{c}:srv:abadc479985d4b8688837627b4a23f65'
+     TYPE hash   MEMORY USAGE 240   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (167 bytes) b'\x10@\x9a\x9a\x00\x00\x00\n\x00\x87command\x08\x8eextenddb serve\x0f\x84host\x05\xb1jobs-host2\x83pid\x04\xc2\xf2\x02\x87release\x08\x850.1.0\x06\x8dregistered_at\x0e\x982026-11-26T01:01:47.863Z\x19\xffQ\x00\xfc'...
+
+key  b'xv:c:{c}:srvs'
+     TYPE zset   MEMORY USAGE 80   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (55 bytes) b'\x11++\x00\x00\x00\x02\x00\xa0abadc479985d4b8688837627b4a23f65!\x00\x01\xffQ\x00\x0e\xf8\xad\t\xedg\xd4-'
+
+key  b'xv:c:{c}:tbl:200000000001:demo'
+     TYPE hash   MEMORY USAGE 2824   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (958 bytes) b'\x04\x02\x01d\xc3C\x95HS\x10{"account_id":"20\xe0\x00\x00\r1","table_name \x1b\x03demo\xe0\x00\x13`-\x1fa2609eeb-8b2a-48a3-990c-859c22e4\x0315a2 1\x08desc":{"T@M\x00N\xe0\x04L\x15KeySchema":[{"Attribut\xc0$\x01pk = "\x02Typ@\x80\x06HASH"},'...
+
+key  b'xv:c:{c}:tblall'
+     TYPE zset   MEMORY USAGE 72   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (40 bytes) b'\x11\x1c\x1c\x00\x00\x00\x02\x00\x91200000000001:demo\x12\x00\x01\xffQ\x00\x1cSd\xdb\xe8u\xaf\xcb'
+
+key  b'xv:c:{c}:tblid:a2609eeb-8b2a-48a3-990c-859c22e415a2'
+     TYPE hash   MEMORY USAGE 112   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (41 bytes) b'\x10\x1d\x1d\x00\x00\x00\x04\x00\x81a\x02\xf4\x01\xd0\xed\x90.\x00\x00\x00\t\x81n\x02\x84demo\x05\xffQ\x00\x9e\xa0Z\xaeW1\xde\x83'
+
+key  b'xv:c:{c}:tbls:200000000001'
+     TYPE zset   MEMORY USAGE 64   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (27 bytes) b'\x11\x0f\x0f\x00\x00\x00\x02\x00\x84demo\x05\x00\x01\xffQ\x00+\x86\xcfu\xb7\x8fX\xc6'
+
+key  b'xv:c:{c}:tst:a2609eeb-8b2a-48a3-990c-859c22e415a2'
+     TYPE hash   MEMORY USAGE 432   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (212 bytes) b'\x04\x06\x01x\xc0\x01\x01n\xc0\x01\x01b\xc0\x0b\x06g:by_a@U\x00\x04by_aIa2609eeb-8b2a-48a3-990c-859c22e415a2.a9c44f79-75d5-423c-9286-2d7ef9100581\x01\x01a\x00\x00\x02sv\xc0\x03\x02sh\xc3@Q@\xf7\x1fshardId-a2609eeb-8b2a-48a3-990c-\x1e859c2'...
+
+key  b'xv:c:{c}:uak:200000000001:bench'
+     TYPE zset   MEMORY USAGE 88   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (43 bytes) b'\x11\x1f\x1f\x00\x00\x00\x02\x00\x94AKIAEXTENDDB6V2VNQG1\x15\x00\x01\xffQ\x00[WdT\xadO\x19\n'
+
+key  b'xv:c:{c}:usr:200000000001:bench'
+     TYPE hash   MEMORY USAGE 360   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (126 bytes) b'\x04\x02\x01d\xc3@U@[\x1c{"created_at":"2026-11-26T01: \x02\x1148.953Z","user_arn % \x05\x0b:aws:iam::20\xe0\x00\x00\x011:@$\x07/bench"}\x01v\x13000001.000000000024Q\x00\xe6g\xc0J\xb6\xac_\xf9'
+
+key  b'xv:c:{c}:usrs:200000000001'
+     TYPE zset   MEMORY USAGE 64   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (28 bytes) b'\x11\x10\x10\x00\x00\x00\x02\x00\x85bench\x06\x00\x01\xffQ\x00l, \x9d\xb1M\x009'
+
+key  b'xv:d:{__streams}'
+     TYPE xvddbpart   MEMORY USAGE 212   DDB.INFO ['directory', 1]
+     DUMP (96 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05@H\x01\x01\x01Dxv:s:{shardId-a2609eeb-8b2a-48a3-990c-859c22e415a2-1795654909870402}\x00Q\x00\xb5\xfa\x06FS\xbb$#'
+
+key  b'xv:d:{a2609eeb-8b2a-48a3-990c-859c22e415a2.a9c44f79-75d5-423c-9286-2d7ef9100581}'
+     TYPE xvddbpart   MEMORY USAGE 227   DDB.INFO ['directory', 1]
+     DUMP (38 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\x0f\x01\x01\x01\x0b\xbe_\xfa\x19~\xce\xe5\x1fx\x00\x00\x00Q\x00\x19*\xecv\xd3\xf8\xde\\'
+
+key  b'xv:d:{a2609eeb-8b2a-48a3-990c-859c22e415a2}'
+     TYPE xvddbpart   MEMORY USAGE 181   DDB.INFO ['directory', 1]
+     DUMP (40 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\x11\x01\x01\x01\r}\xd4\x90\x0bT\x04,\xe8u#1\x00\x00\x00Q\x00}\x8d\x0cF\xfa\x91\xc5?'
+
+key  b'xv:p:{a2609eeb-8b2a-48a3-990c-859c22e415a2.a9c44f79-75d5-423c-9286-2d7ef9100581:be5ffa197ecee51f}:x\x00\x00'
+     TYPE xvddbpart   MEMORY USAGE 278   DDB.INFO ['partition', 1, 0, 64]
+     DUMP (61 bytes) b"\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05&\x01\x00\x01\nu#1\x00\x00\x03\x83\x05\x03\x00\x16\x00\x03\x01a\x00\x01x\x02pk\x00\x03u#1\x02sk\x01\x0242\x00\x00Q\x00'9~\x1aw\xb35t"
+
+key  b'xv:p:{a2609eeb-8b2a-48a3-990c-859c22e415a2:7dd4900b54042ce8}:u#1\x00\x00'
+     TYPE xvddbpart   MEMORY USAGE 235   DDB.INFO ['partition', 1, 0, 64]
+     DUMP (56 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05!\x01\x00\x01\x05\x03\x83\x05\x03\x00\x16\x00\x03\x01a\x00\x01x\x02pk\x00\x03u#1\x02sk\x01\x0242\x00\x00Q\x00\xb1;;uSx\xa0\xd0'
+
+key  b'xv:s:{shardId-a2609eeb-8b2a-48a3-990c-859c22e415a2-1795654909870402}'
+     TYPE xvddbpart   MEMORY USAGE 728   DDB.INFO ['stream-log', 1, 1]
+     DUMP (362 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\xc3AOA\xad\x02\x01\x03\x01@\x00\x1f\x83\x85\xfe\xaa\xa14\x9e\x03{"eventID":"71973b0c-7c2\x191-44c0-8c07-f92459681df2",\x800\x03Name 2\x05INSERT\xc0\x14\x06Version \x17\x021.1\xc0\x14\x04Sourc@+\x0baws:dynamodb \x1c \x0e\x02Reg\x80.\x07us-east-@4\xe0\x00'...
+
+key  b'xvddb:epoch'
+     TYPE string   MEMORY USAGE 32   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (13 bytes) b'\x00\xc0\x01Q\x00\x80\x8d\x93T\xb2\xcc\x9f\x81'
+
+key  b'xvddb:seq'
+     TYPE string   MEMORY USAGE 32   DDB.INFO (error) Existing key has wrong Valkey type
+     DUMP (13 bytes) b'\x00\xc0\x1dQ\x00\xe6\x9c\x02\x8e\xfbm\x1a\xbc'

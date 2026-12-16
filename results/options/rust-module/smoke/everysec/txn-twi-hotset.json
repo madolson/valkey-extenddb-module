@@ -1,0 +1,73 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 2000,
+    "item_bytes": 1000,
+    "kv_items": 10000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 10,
+    "seed": 42,
+    "txn_items": 2000
+  },
+  "fixed_secs": 10,
+  "knee_is_lower_bound": true,
+  "knee_max_steps": 1,
+  "knee_ref_rps": 1200.0,
+  "knee_rps": 1200.0,
+  "knee_secs": 10,
+  "knee_upper_bound_rps": null,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 300.0,
+      "completed": 3000,
+      "cpu_secs": 2.719999999999999,
+      "cpu_secs_per_1k_ops": 0.9066666666666664,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 17.151,
+      "measure_secs": 10.0,
+      "offered_rps": 300.0,
+      "ok": 3000,
+      "p50_ms": 1.776,
+      "p999_ms": 13.623,
+      "p99_ms": 5.799,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 3000
+    },
+    {
+      "achieved_rps": 1200.0,
+      "completed": 12000,
+      "cpu_secs": 7.560000000000002,
+      "cpu_secs_per_1k_ops": 0.6300000000000001,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 23.871,
+      "measure_secs": 10.0,
+      "offered_rps": 1200.0,
+      "ok": 12000,
+      "p50_ms": 1.801,
+      "p999_ms": 12.895,
+      "p99_ms": 6.403,
+      "pass": true,
+      "phase": "knee",
+      "sent": 12000
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "txn/twi-hotset"
+}

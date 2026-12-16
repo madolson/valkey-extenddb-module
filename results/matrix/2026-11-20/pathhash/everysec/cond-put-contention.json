@@ -1,0 +1,161 @@
+{
+  "clients": 64,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 10000,
+    "item_bytes": 1000,
+    "kv_items": 100000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 50,
+    "seed": 42,
+    "txn_items": 10000
+  },
+  "fixed_secs": 30,
+  "knee_is_lower_bound": true,
+  "knee_max_steps": 2,
+  "knee_ref_rps": 6000.0,
+  "knee_rps": 12000.0,
+  "knee_secs": 30,
+  "knee_upper_bound_rps": null,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 1500.0,
+      "completed": 45000,
+      "cpu_secs": 11.819999999999936,
+      "cpu_secs_per_1k_ops": 0.26266666666666527,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {
+        "ccf": 33982
+      },
+      "extra": {
+        "dup_winner_keys": 0,
+        "keys_won": 11792
+      },
+      "fail_reasons": [],
+      "max_ms": 3.061,
+      "measure_secs": 30.0,
+      "offered_rps": 1500.0,
+      "ok": 11018,
+      "p50_ms": 1.297,
+      "p999_ms": 2.923,
+      "p99_ms": 2.193,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 45000
+    },
+    {
+      "achieved_rps": 2999.9333333333334,
+      "completed": 89998,
+      "cpu_secs": 23.180000000000064,
+      "cpu_secs_per_1k_ops": 0.25756127913953714,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {
+        "ccf": 67864
+      },
+      "extra": {
+        "dup_winner_keys": 0,
+        "keys_won": 23603
+      },
+      "fail_reasons": [],
+      "max_ms": 4.595,
+      "measure_secs": 30.0,
+      "offered_rps": 3000.0,
+      "ok": 22134,
+      "p50_ms": 1.353,
+      "p999_ms": 2.563,
+      "p99_ms": 2.211,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 89998
+    },
+    {
+      "achieved_rps": 4499.933333333333,
+      "completed": 134998,
+      "cpu_secs": 34.5799999999997,
+      "cpu_secs_per_1k_ops": 0.2561519429917458,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {
+        "ccf": 101830
+      },
+      "extra": {
+        "dup_winner_keys": 0,
+        "keys_won": 35414
+      },
+      "fail_reasons": [],
+      "max_ms": 7.635,
+      "measure_secs": 30.0,
+      "offered_rps": 4500.0,
+      "ok": 33168,
+      "p50_ms": 1.5,
+      "p999_ms": 2.797,
+      "p99_ms": 2.583,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 134998
+    },
+    {
+      "achieved_rps": 5999.933333333333,
+      "completed": 179998,
+      "cpu_secs": 42.960000000000036,
+      "cpu_secs_per_1k_ops": 0.23866931854798407,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {
+        "ccf": 135725
+      },
+      "extra": {
+        "dup_winner_keys": 0,
+        "keys_won": 47221
+      },
+      "fail_reasons": [],
+      "max_ms": 3.735,
+      "measure_secs": 30.0,
+      "offered_rps": 6000.0,
+      "ok": 44273,
+      "p50_ms": 1.785,
+      "p999_ms": 3.061,
+      "p99_ms": 2.885,
+      "pass": true,
+      "phase": "knee",
+      "sent": 179998
+    },
+    {
+      "achieved_rps": 11999.966666666667,
+      "completed": 359999,
+      "cpu_secs": 76.32999999999993,
+      "cpu_secs_per_1k_ops": 0.212028366745463,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {
+        "ccf": 271456
+      },
+      "extra": {
+        "dup_winner_keys": 0,
+        "keys_won": 94442
+      },
+      "fail_reasons": [],
+      "max_ms": 13.623,
+      "measure_secs": 30.0,
+      "offered_rps": 12000.0,
+      "ok": 88543,
+      "p50_ms": 1.737,
+      "p999_ms": 5.719,
+      "p99_ms": 3.287,
+      "pass": true,
+      "phase": "knee",
+      "sent": 359999
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "cond/put-contention"
+}

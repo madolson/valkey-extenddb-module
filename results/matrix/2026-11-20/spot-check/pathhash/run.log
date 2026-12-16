@@ -1,0 +1,5 @@
+>>> [13:22:54] backend pathhash: starting stores
+>>> [13:22:54] extenddb init (pathhash) in /home/matolson/ext-valkey/state/bench-bench-matrix/run-HLXiXF
+>>> [13:22:55] serving on 127.0.0.1:20910 (cpus 0-7)
+Account ID: 200000000001
+>>> [13:22:58] loadgen kv/putitem-1kb 3500/s x 30s

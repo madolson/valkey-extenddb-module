@@ -1,0 +1,40 @@
+sampler 19484
+2026-11-20T19:48:43Z start everysec hash-functions@option/hash-functions everysec all
+2026-11-20T20:22:56Z end everysec hash-functions@option/hash-functions rc=0 2053s
+2026-11-20T20:23:03Z start everysec hash-functions-eval@option/hash-functions-eval everysec all
+2026-11-20T20:57:18Z end everysec hash-functions-eval@option/hash-functions-eval rc=0 2055s
+2026-11-20T20:57:25Z start everysec pathhash@option/pathhash everysec all
+2026-11-20T21:31:40Z end everysec pathhash@option/pathhash rc=0 2055s
+2026-11-20T21:31:47Z start everysec pathhash-range@option/pathhash-range everysec all
+2026-11-20T22:06:02Z end everysec pathhash-range@option/pathhash-range rc=0 2055s
+2026-11-20T22:06:10Z start everysec rust-module@option/rust-module everysec all
+2026-11-20T22:40:09Z end everysec rust-module@option/rust-module rc=0 2039s
+2026-11-20T22:40:16Z start always hash-functions@option/hash-functions always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T22:51:14Z end always hash-functions@option/hash-functions rc=0 658s
+2026-11-20T22:51:21Z start always hash-functions-eval@option/hash-functions-eval always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T23:02:19Z end always hash-functions-eval@option/hash-functions-eval rc=0 658s
+2026-11-20T23:02:26Z start always pathhash@option/pathhash always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T23:13:15Z end always pathhash@option/pathhash rc=0 649s
+2026-11-20T23:13:23Z start always pathhash-range@option/pathhash-range always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T23:24:12Z end always pathhash-range@option/pathhash-range rc=0 649s
+2026-11-20T23:24:19Z start always rust-module@option/rust-module always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T23:36:32Z end always rust-module@option/rust-module rc=0 733s
+2026-11-20T23:36:39Z start drift-last hash-functions@option/hash-functions everysec kv/putitem-1kb,kv/getitem-1kb,query/pk-range,txn/twi-hotset
+2026-11-20T23:51:14Z end drift-last hash-functions@option/hash-functions rc=0 875s
+sampler 23814
+2026-11-20T23:51:31Z start recheck-quiesce hash-functions@option/hash-functions everysec kv/putitem-1kb,kv/updateitem-1kb,query/pk-range,scan/full
+2026-11-21T00:06:38Z end recheck-quiesce hash-functions@option/hash-functions rc=0 907s
+2026-11-21T00:06:45Z start recheck-quiesce pathhash-range@option/pathhash-range everysec query/pk-range,txn/twi-hotset
+2026-11-21T00:15:09Z end recheck-quiesce pathhash-range@option/pathhash-range rc=0 504s
+2026-11-21T00:15:17Z start recheck-quiesce hash-functions-eval@option/hash-functions-eval everysec query/pk-range
+2026-11-21T00:19:36Z end recheck-quiesce hash-functions-eval@option/hash-functions-eval rc=0 259s
+2026-11-21T00:19:43Z start recheck-quiesce pathhash@option/pathhash everysec query/pk-range
+2026-11-21T00:24:04Z end recheck-quiesce pathhash@option/pathhash rc=0 261s
+2026-11-21T00:24:12Z start recheck-quiesce rust-module@option/rust-module everysec query/pk-range,kv/getitem-1kb
+2026-11-21T00:32:26Z end recheck-quiesce rust-module@option/rust-module rc=0 494s
+sampler 13385
+2026-11-21T00:37:06Z start binary-deps-valkey hash-functions@option/hash-functions everysec scan/full
+2026-11-21T00:42:09Z end binary-deps-valkey hash-functions@option/hash-functions rc=0 303s
+sampler 20156
+2026-11-21T00:42:50Z start binary-deps-phrange hash-functions@option/hash-functions everysec scan/full
+2026-11-21T00:47:52Z end binary-deps-phrange hash-functions@option/hash-functions rc=0 302s

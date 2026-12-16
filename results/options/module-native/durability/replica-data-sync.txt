@@ -1,0 +1,3 @@
+200 PutItem with WAIT 1: 0.94 ms each (boto3, sequential)
+PASS PutItem with the replica stopped: 503 ServiceUnavailable
+replica item count via DBSIZE 228; primary 228

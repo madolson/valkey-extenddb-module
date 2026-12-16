@@ -1,0 +1,9 @@
+query/pk-range fixed 400.0/s: p50 4.31 p99 5.60 err 0.0000 pass true
+query/pk-range fixed 800.0/s: p50 5.24 p99 6.95 err 0.0000 pass true
+query/pk-range fixed 1200.0/s: p50 5.32 p99 7.12 err 0.0000 pass true
+query/pk-range knee 1600.0/s: p50 6.28 p99 8.72 err 0.0000 pass true
+query/pk-range knee 3200.0/s: p50 4681.73 p99 4857.85 err 0.4221 pass false
+query/pk-range knee 2400.0/s: p50 4370.43 p99 5427.20 err 0.1921 pass false
+query/pk-range knee 2000.0/s: p50 3190.78 p99 5271.55 err 0.0279 pass false
+query/pk-range knee 1800.0/s: p50 1067.01 p99 2875.39 err 0.0000 pass false
+query/pk-range knee 1700.0/s: p50 695.29 p99 1123.33 err 0.0000 pass false

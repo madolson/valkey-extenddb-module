@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "pathhash-range@option/pathhash-range",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset",
+  "start": 1795216403,
+  "end": 1795217052,
+  "rc": 0
+}

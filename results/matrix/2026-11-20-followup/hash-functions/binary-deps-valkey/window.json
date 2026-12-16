@@ -1,0 +1,9 @@
+{
+  "label": "binary-deps-valkey",
+  "spec": "hash-functions@option/hash-functions",
+  "durability": "everysec",
+  "workloads": "scan/full",
+  "start": 1795221426,
+  "end": 1795221729,
+  "rc": 0
+}

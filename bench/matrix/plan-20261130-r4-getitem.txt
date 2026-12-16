@@ -1,0 +1,6 @@
+# Round 4 getitem check, after the main plan: module-native's getitem knee (26,000) is below round 3's
+# (56,000, older harness, 8 driver cores) and hash-functions-eval's (44,000) with the server at 3.9 of 8 cores.
+# r3build: round 3's code (option/module-native) under this harness. conn16: this branch with 16 connections
+# (run with XV_MN_CONNECTIONS=16).
+everysec-r3build  module-native@option/module-native     everysec   kv/getitem-1kb
+everysec-rerun    module-native@option/module-native-r4  everysec   kv/getitem-1kb

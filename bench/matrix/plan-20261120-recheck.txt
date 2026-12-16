@@ -1,0 +1,8 @@
+# Knee recheck with the server quiesced before every step (XV_QUIESCE_MAX_SECS=60).
+# The everysec matrix bisected right after overload steps whose backlog had not
+# drained (stage followup-matrix report). Same rates, fresh instance per line.
+recheck-quiesce  hash-functions@option/hash-functions            everysec  kv/putitem-1kb,kv/updateitem-1kb,query/pk-range,scan/full
+recheck-quiesce  pathhash-range@option/pathhash-range            everysec  query/pk-range,txn/twi-hotset
+recheck-quiesce  hash-functions-eval@option/hash-functions-eval  everysec  query/pk-range
+recheck-quiesce  pathhash@option/pathhash                        everysec  query/pk-range
+recheck-quiesce  rust-module@option/rust-module                  everysec  query/pk-range,kv/getitem-1kb

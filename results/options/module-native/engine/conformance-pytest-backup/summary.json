@@ -1,0 +1,21 @@
+{
+  "backend": "native-engine",
+  "binary": "/home/matolson/ext-valkey/wt/mn-eng/target/release/valkey-extenddb",
+  "binary_sha256": "59606abb2a25d1ac57ddf9540d2990c731d4b5648b9106ebfb4ff3efe0a450a0",
+  "run_tests_backend": "sqlite",
+  "backup_store": "filesystem",
+  "finished_utc": "2026-11-26T00:36:34Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "pytest",
+      "exit": 1,
+      "wall_secs": 114,
+      "passed": 89,
+      "failed": 8,
+      "skipped": 7,
+      "errors": 0,
+      "raw": "======= 8 failed, 89 passed, 7 skipped, 99 warnings in 110.69s (0:01:50) ======= "
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "label": "recheck-quiesce",
+  "spec": "pathhash-range@option/pathhash-range",
+  "durability": "everysec",
+  "workloads": "query/pk-range,txn/twi-hotset",
+  "start": 1795219605,
+  "end": 1795220109,
+  "rc": 0
+}

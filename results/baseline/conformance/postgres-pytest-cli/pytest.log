@@ -1,0 +1,178 @@
+=== Test target: extenddb ===
+  commit:              2ef56139
+  backend            = postgres
+  EXTENDDB_TEST_ENDPOINT = https://localhost:20060
+  AWS_ACCESS_KEY_ID  = (will be provisioned)
+
+=== Health check: https://localhost:20060/health ===
+  ✓ Server is healthy (0s)
+=== Provisioning test credentials ===
+# account 123456789012: created
+# user test-user: created
+# access key created: AKIAEXTENDDBBGGEAZEL
+# policy full-access: attached
+# user java-test-user: created
+# java access key created: AKIAEXTENDDBUNEUK85B
+  ✓ Credentials provisioned: AWS_ACCESS_KEY_ID=AKIAEXTENDDBBGGEAZEL
+  ✓ Java truststore created: /tmp/tmp.VXRGELsd1s.jks
+[2m2026-11-20T05:01:05.890249Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=control_plane_delay_seconds, value=0.05
+control_plane_delay_seconds = 0.05
+  ✓ control_plane_delay_seconds set to 0.05
+[2m2026-11-20T05:01:05.898668Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=index_propagation_delay_ms, value=0
+index_propagation_delay_ms = 0
+  ✓ index_propagation_delay_ms set to 0
+[2m2026-11-20T05:01:05.906812Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=throttling_enabled, value=true
+throttling_enabled = true
+  ✓ throttling_enabled set to true
+[2m2026-11-20T05:01:05.914925Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=allow_credential_import, value=true
+allow_credential_import = true
+  ✓ allow_credential_import set to true
+  ✓ EXTENDDB_TEST_PG_CONNECTION_STRING=postgresql://extenddb:REDACTED@127.0.0.1:20061
+
+=== Pytest → discussions/test-pytest-2ef56139.txt ===
+  endpoint: https://localhost:20060
+  AWS_ACCESS_KEY_ID: AKIAEXTENDDBBGGEAZEL
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /home/matolson/ext-valkey/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /local/home/matolson/ext-valkey/state/bench-core/run-vldMax/extenddb-src
+configfile: pytest.ini
+plugins: cov-7.1.0, xdist-3.8.0
+created: 1/1 worker
+1 worker [13 items]
+
+scheduling tests via LoadFileScheduling
+
+tests/test_management_settings_redaction.py::test_list_masks_encryption_key 
+[gw0] [  7%] PASSED tests/test_management_settings_redaction.py::test_list_masks_encryption_key 
+tests/test_management_settings_redaction.py::test_get_masks_encryption_key 
+[gw0] [ 15%] PASSED tests/test_management_settings_redaction.py::test_get_masks_encryption_key 
+tests/test_management_settings_redaction.py::test_put_response_masks_a_secret_key 
+[gw0] [ 23%] SKIPPED tests/test_management_settings_redaction.py::test_put_response_masks_a_secret_key 
+tests/test_auth_error_fidelity.py::TestAuthErrorFidelity::test_invalid_access_key_returns_unrecognized_client 
+[gw0] [ 30%] PASSED tests/test_auth_error_fidelity.py::TestAuthErrorFidelity::test_invalid_access_key_returns_unrecognized_client 
+tests/test_auth_error_fidelity.py::TestAuthErrorFidelity::test_wrong_secret_key_returns_unrecognized_client 
+[gw0] [ 38%] PASSED tests/test_auth_error_fidelity.py::TestAuthErrorFidelity::test_wrong_secret_key_returns_unrecognized_client 
+tests/test_cli_settings_redaction.py::TestSettingsRedactionSqlite::test_list_and_get_mask_encryption_key 
+[gw0] [ 46%] SKIPPED tests/test_cli_settings_redaction.py::TestSettingsRedactionSqlite::test_list_and_get_mask_encryption_key 
+tests/test_cli_settings_redaction.py::TestSettingsRedactionPostgres::test_list_and_get_mask_key_and_connection_string 
+[gw0] [ 53%] PASSED tests/test_cli_settings_redaction.py::TestSettingsRedactionPostgres::test_list_and_get_mask_key_and_connection_string 
+tests/test_transact_update_remove_only.py::TestRemovalOnlyUpdateOnMissingKey::test_a_client_request_token_replay_writes_nothing[hash] 
+[gw0] [ 61%] PASSED tests/test_transact_update_remove_only.py::TestRemovalOnlyUpdateOnMissingKey::test_a_client_request_token_replay_writes_nothing[hash] 
+tests/test_transact_update_remove_only.py::TestRemovalOnlyUpdateOnMissingKey::test_a_client_request_token_replay_writes_nothing[hash_range] 
+[gw0] [ 69%] PASSED tests/test_transact_update_remove_only.py::TestRemovalOnlyUpdateOnMissingKey::test_a_client_request_token_replay_writes_nothing[hash_range] 
+tests/test_backup_restore_fidelity.py::test_restore_survives_a_client_that_disconnects_before_the_response 
+[gw0] [ 76%] PASSED tests/test_backup_restore_fidelity.py::test_restore_survives_a_client_that_disconnects_before_the_response 
+tests/test_console_settings_redaction.py::test_settings_page_masks_secret_values 
+[gw0] [ 84%] PASSED tests/test_console_settings_redaction.py::test_settings_page_masks_secret_values 
+tests/test_partiql_requests.py::test_an_empty_client_request_token_is_too_short 
+[gw0] [ 92%] PASSED tests/test_partiql_requests.py::test_an_empty_client_request_token_is_too_short 
+tests/test_ttl.py::TestUpdateTimeToLive::test_enable_ttl_with_a_gsi_is_applied_or_refused_as_a_client_error 
+[gw0] [100%] PASSED tests/test_ttl.py::TestUpdateTimeToLive::test_enable_ttl_with_a_gsi_is_applied_or_refused_as_a_client_error 
+
+=============================== warnings summary ===============================
+tests/test_management_settings_redaction.py: 3 warnings
+tests/test_auth_error_fidelity.py: 2 warnings
+tests/test_transact_update_remove_only.py: 2 warnings
+tests/test_backup_restore_fidelity.py: 1 warning
+tests/test_console_settings_redaction.py: 1 warning
+tests/test_partiql_requests.py: 1 warning
+tests/test_ttl.py: 1 warning
+  /home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____ test_restore_survives_a_client_that_disconnects_before_the_response ______
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+disconnected restore: registered and finished
+_ TestUpdateTimeToLive.test_enable_ttl_with_a_gsi_is_applied_or_refused_as_a_client_error _
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+backend under test: postgres; refusal allowed: False
+TTL with a GSI enabled
+================= 11 passed, 2 skipped, 11 warnings in 31.36s ==================
+  ✓ Pytest passed
+
+=== CLI lifecycle tests → discussions/test-cli-2ef56139.txt ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /home/matolson/ext-valkey/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /local/home/matolson/ext-valkey/state/bench-core/run-vldMax/extenddb-src
+configfile: pytest.ini
+plugins: cov-7.1.0, xdist-3.8.0
+collecting ... collected 56 items
+
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_version PASSED       [  1%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_init_creates_schema PASSED [  3%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_data_migrations_tracked PASSED [  5%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_migrate_applies_a_migration_pending_in_the_data_database PASSED [  7%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_migrate_applies_the_base_key_index_migration PASSED [  8%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_init_serve_status_stop PASSED [ 10%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_init_serve_stop_destroy PASSED [ 12%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_serve_without_init_fails PASSED [ 14%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_destroy_without_yes_fails PASSED [ 16%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_double_init_fails PASSED [ 17%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_stop_when_not_running PASSED [ 19%]
+tests/test_cli_lifecycle.py::TestCliLifecycle::test_init_with_unix_socket SKIPPED [ 21%]
+tests/test_cli_lifecycle.py::TestCliMultiInstance::test_two_instances_isolated PASSED [ 23%]
+tests/test_cli_encryption_key.py::test_status_rewrap_and_set_data_connection_run_with_the_configured_kek PASSED [ 25%]
+tests/test_cli_encryption_key.py::test_a_write_refuses_a_catalog_ahead_by_a_breaking_migration[args0-data_database_connection_string] PASSED [ 26%]
+tests/test_cli_encryption_key.py::test_a_write_refuses_a_catalog_ahead_by_a_breaking_migration[args1-encryption_key_ring] PASSED [ 28%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_tls_san_added_to_cert PASSED [ 30%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_multiple_tls_sans PASSED [ 32%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_blank_and_duplicate_sans_are_dropped PASSED [ 33%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_wildcard_tls_san_is_accepted_and_rechecked PASSED [ 35%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_wildcard_must_be_leftmost_label PASSED [ 37%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_tls_san_not_silently_dropped_when_cert_exists PASSED [ 39%]
+tests/test_cli_container_readiness.py::TestInitTlsSan::test_tls_san_already_covered_is_idempotent PASSED [ 41%]
+tests/test_cli_container_readiness.py::TestHealthcheck::test_healthcheck_up_and_down PASSED [ 42%]
+tests/test_cli_container_readiness.py::TestHealthcheck::test_healthcheck_endpoint_override PASSED [ 44%]
+tests/test_cli_container_readiness.py::TestHealthcheck::test_healthcheck_unreachable_endpoint_fails_promptly PASSED [ 46%]
+tests/test_cli_container_readiness.py::TestHealthcheck::test_healthcheck_slow_drip_respects_one_deadline PASSED [ 48%]
+tests/test_cli_container_readiness.py::TestHealthcheck::test_healthcheck_caps_response_without_waiting_for_close PASSED [ 50%]
+tests/test_cli_container_readiness.py::TestForegroundNoPidFile::test_foreground_writes_no_pid_file PASSED [ 51%]
+tests/test_cli_container_readiness.py::TestForegroundNoPidFile::test_write_pid_file_opt_in PASSED [ 53%]
+tests/test_cli_migrate_concurrency.py::TestMigrateConcurrency::test_concurrent_migrate_no_race PASSED [ 55%]
+tests/test_cli_migrate_concurrency.py::TestMigrateConcurrency::test_sigkill_releases_lock_and_waiting_peer_recovers PASSED [ 57%]
+tests/test_cli_migrate_concurrency.py::TestMigrateConcurrency::test_migrate_waits_for_a_held_lock PASSED [ 58%]
+tests/test_cli_vector_catalog_migration.py::TestVectorCatalogMigration::test_init_creates_the_catalog_at_the_current_migration PASSED [ 60%]
+tests/test_cli_vector_catalog_migration.py::TestVectorCatalogMigration::test_migrate_upgrades_a_catalog_a_release_before_1_0_created PASSED [ 62%]
+tests/test_cli_vector_catalog_migration.py::TestVectorCatalogMigration::test_reconverge_runs_every_convergent_migration_again_on_a_current_catalog PASSED [ 64%]
+tests/test_cli_vector_catalog_migration.py::TestVectorCatalogMigration::test_serve_refuses_a_catalog_ahead_by_a_breaking_migration PASSED [ 66%]
+tests/test_backup_store_config.py::TestSqlite::test_default_root_is_created_private_and_reported_healthy SKIPPED [ 67%]
+tests/test_backup_store_config.py::TestSqlite::test_disabled_leaves_no_component_and_the_legacy_create_warns SKIPPED [ 69%]
+tests/test_backup_store_config.py::TestSqlite::test_an_in_memory_database_with_a_filesystem_store_and_without_one SKIPPED [ 71%]
+tests/test_backup_store_config.py::TestSqlite::test_an_in_memory_server_restarted_onto_its_root_serves_the_previous_starts_backups SKIPPED [ 73%]
+tests/test_backup_store_config.py::TestSqlite::test_default_root_under_a_group_writable_parent_warns_and_the_same_root_explicit_fails SKIPPED [ 75%]
+tests/test_backup_store_config.py::TestSqlite::test_a_missing_explicit_root_and_a_spool_in_the_database_directory_stop_startup SKIPPED [ 76%]
+tests/test_backup_store_config.py::TestSqlite::test_an_unreachable_s3_endpoint_starts_the_server_unhealthy_and_recovers SKIPPED [ 78%]
+tests/test_backup_store_config.py::TestSqlite::test_a_stalled_s3_endpoint_holds_neither_the_listener_nor_the_reconciler SKIPPED [ 80%]
+tests/test_backup_store_config.py::TestSqlite::test_a_default_root_with_rows_is_unhealthy_rather_than_unconfigured SKIPPED [ 82%]
+tests/test_backup_store_config.py::TestSqlite::test_a_relative_root_resolves_against_the_shell_in_daemon_mode SKIPPED [ 83%]
+tests/test_backup_store_config.py::TestSqlite::test_a_catalog_re_created_after_destroy_warns_about_the_old_default_root SKIPPED [ 85%]
+tests/test_backup_store_config.py::TestSqlite::test_adopt_store_takes_the_default_root_a_re_created_catalog_finds SKIPPED [ 87%]
+tests/test_backup_store_config.py::TestSqlite::test_backup_purge_deletes_each_rows_prefix_and_row_and_leaves_the_rest SKIPPED [ 89%]
+tests/test_backup_store_config.py::TestSqlite::test_remove_target_creates_neither_the_default_root_nor_its_identity_file SKIPPED [ 91%]
+tests/test_backup_store_config.py::TestSqlite::test_backup_list_and_purge_on_an_empty_store_and_the_serve_lock SKIPPED [ 92%]
+tests/test_backup_store_config.py::TestPostgres::test_without_a_store_there_is_no_component_and_create_backup_warns PASSED [ 94%]
+tests/test_backup_store_config.py::TestPostgres::test_an_s3_store_without_a_spool_stops_startup PASSED [ 96%]
+tests/test_backup_store_config.py::TestPostgres::test_a_filesystem_store_is_healthy_and_a_bad_bucket_name_stops_startup PASSED [ 98%]
+tests/test_backup_store_config.py::TestPostgres::test_a_refused_catalog_ends_the_backup_commands_with_the_serve_exit_codes PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_backup_store_config.py::TestPostgres::test_without_a_store_there_is_no_component_and_create_backup_warns
+  /home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host '127.0.0.1'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============= 40 passed, 16 skipped, 1 warning in 80.90s (0:01:20) =============
+  ✓ CLI lifecycle tests passed
+
+=== Post-test table cleanup ===
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+  cleanup: no orphaned test tables found
+
+=== All requested test suites completed ===

@@ -1,0 +1,24 @@
+
+running 1 test
+test stall_1m ... 1000000 items, 1 per partition
+loaded 1000000 items in 10.653298495s (used_memory_human:418.49M)
+snapshot: 1000000 items (all at the pre-open value: true) in 2.995298721s, 48700 concurrent overwrites
+concurrent DDB.GET: 25876 reads, p50 0.037 ms, p99 0.964 ms, p99.9 0.991 ms, max 1.232 ms
+cmdstat_ddb.get:calls=25876,usec=38840,usec_per_call=1.50,rejected_calls=0,failed_calls=0
+cmdstat_ddb.snapopen:calls=1,usec=31,usec_per_call=31.00,rejected_calls=0,failed_calls=0
+cmdstat_ddb.write:calls=48700,usec=354224,usec_per_call=7.27,rejected_calls=0,failed_calls=0
+cmdstat_ddb.snapread:calls=3922,usec=1732015,usec_per_call=441.62,rejected_calls=0,failed_calls=0
+LATENCY LATEST (threshold 1 ms): array([])
+SLOWLOG snapshot (commands >= 500 us): {"DDB.SNAPREAD": (3, 620)}
+latency_percentiles_usec_ddb.get:p50=1.003,p99=2.007,p99.9=4.015,p100=25.087
+latency_percentiles_usec_ddb.snapopen:p50=31.103,p99=31.103,p99.9=31.103,p100=31.103
+latency_percentiles_usec_ddb.write:p50=7.007,p99=18.047,p99.9=21.119,p100=50.175
+latency_percentiles_usec_ddb.snapread:p50=442.367,p99=462.847,p99.9=495.615,p100=622.591
+LATENCY HISTORY command: array([])
+prior approach: one DDB.SCAN failed after 1.001113335s: timed out
+LATENCY LATEST after the one-command scan: array([array([bulk-string('"command"'), int(1795647818), int(1726), int(1726), int(1726), int(1)])])
+SLOWLOG one-command scan (commands >= 500 us): {"DDB.SCAN": (1, 1726925)}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 18.10s
+

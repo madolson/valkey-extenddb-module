@@ -1,0 +1,10 @@
+>>> [22:40:16] hash-functions: worktree of origin/option/hash-functions at /home/matolson/ext-valkey/wt/matrix-hash-functions
+>>> [22:40:17] hash-functions: building valkey-extenddb at ef53ecd7ec9c1d6227f8f1bfad60b118c7e8a01f
+>>> [22:51:14] hash-functions: done
+# Matrix (full, durability always)
+
+| Workload | hash-functions |
+|---|---|
+| kv/putitem-1kb | 10500 |
+| kv/updateitem-1kb | 8500 |
+| txn/twi-hotset | 487.5 |

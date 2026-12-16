@@ -1,0 +1,8 @@
+>>> [00:19:43] pathhash: worktree of origin/option/pathhash at /home/matolson/ext-valkey/wt/matrix-pathhash
+>>> [00:19:43] pathhash: building valkey-extenddb at d54c54d35ef3b24f2dd3f805eb1ff9972b8c7ed4
+>>> [00:24:04] pathhash: done
+# Matrix (full, durability everysec)
+
+| Workload | pathhash |
+|---|---|
+| query/pk-range | 1600 |

@@ -1,0 +1,5 @@
+>>> [00:35:15] backend pathhash-range: starting stores
+>>> [00:35:15] extenddb init (pathhash-range) in /home/matolson/ext-valkey/state/bench-followup-matrix/run-FLZ4q6
+>>> [00:35:16] serving on 127.0.0.1:21910 (cpus 0-7)
+Account ID: 200000000001
+>>> [00:35:19] loadgen kv/putitem-1kb 3500/s x 30s

@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "hash-functions@option/hash-functions",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset",
+  "start": 1795214416,
+  "end": 1795215074,
+  "rc": 0
+}

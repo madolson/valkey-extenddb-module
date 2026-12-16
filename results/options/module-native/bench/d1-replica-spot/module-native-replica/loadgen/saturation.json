@@ -1,0 +1,10 @@
+{
+  "max_sustained_rps": 3500,
+  "max_sustained_step_index": 1,
+  "p99_at_max_us": 25503,
+  "cliff_step_index": 2,
+  "cliff_step_rps": 7000,
+  "cliff_reason": "load_not_delivered",
+  "p99_at_cliff_us": 908287,
+  "error_rate_at_cliff": 0.0
+}

@@ -1,0 +1,36 @@
+$ aws dynamodb create-table --table-name demo (pk S HASH, sk N RANGE, GSI by_a on a, stream NEW_AND_OLD_IMAGES) --query TableDescription.TableId
+"ea512d8e-d254-4fd2-b73d-3c1fcb512f74"
+$ aws dynamodb put-item --table-name demo --item {"pk":{"S":"u#1"},"sk":{"N":"42"},"a":{"S":"x"}}
+127.0.0.1:20461> --scan
+xv:s:{shardId-ea512d8e-d254-4fd2-b73d-3c1fcb512f74-1795154530325402}
+xv:d:{__streams}
+xv:p:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74:7dd4900b54042ce8}:u#1
+xv:p:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74.3afdb00e-8616-49a0-ad26-10669cad6220:be5ffa197ecee51f}:x
+xv:d:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74}
+xv:d:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74.3afdb00e-8616-49a0-ad26-10669cad6220}
+
+## every key, binary-safe (Python repr of the bytes)
+
+key  b'xv:d:{__streams}'
+     TYPE xvddbpart   MEMORY USAGE 204   DDB.INFO ['directory', 1]
+     DUMP (96 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05@H\x01\x01\x01Dxv:s:{shardId-ea512d8e-d254-4fd2-b73d-3c1fcb512f74-1795154530325402}\x00Q\x00\x1dq\xf3\x1d[\xee\xc2V'
+
+key  b'xv:d:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74.3afdb00e-8616-49a0-ad26-10669cad6220}'
+     TYPE xvddbpart   MEMORY USAGE 219   DDB.INFO ['directory', 1]
+     DUMP (38 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\x0f\x01\x01\x01\x0b\xbe_\xfa\x19~\xce\xe5\x1fx\x00\x00\x00Q\x00\x19*\xecv\xd3\xf8\xde\\'
+
+key  b'xv:d:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74}'
+     TYPE xvddbpart   MEMORY USAGE 173   DDB.INFO ['directory', 1]
+     DUMP (40 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\x11\x01\x01\x01\r}\xd4\x90\x0bT\x04,\xe8u#1\x00\x00\x00Q\x00}\x8d\x0cF\xfa\x91\xc5?'
+
+key  b'xv:p:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74.3afdb00e-8616-49a0-ad26-10669cad6220:be5ffa197ecee51f}:x\x00\x00'
+     TYPE xvddbpart   MEMORY USAGE 269   DDB.INFO ['partition', 1, 0, 56]
+     DUMP (60 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05%\x01\x00\x01\nu#1\x00\x00\x03\x83\x05\x03\x00\x15\x03\x01a\x00\x01x\x02pk\x00\x03u#1\x02sk\x01\x0242\x00\x00Q\x00\xe9\x12\x98v\xb8\x1e\xe2\xb2'
+
+key  b'xv:p:{ea512d8e-d254-4fd2-b73d-3c1fcb512f74:7dd4900b54042ce8}:u#1\x00\x00'
+     TYPE xvddbpart   MEMORY USAGE 226   DDB.INFO ['partition', 1, 0, 56]
+     DUMP (55 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05 \x01\x00\x01\x05\x03\x83\x05\x03\x00\x15\x03\x01a\x00\x01x\x02pk\x00\x03u#1\x02sk\x01\x0242\x00\x00Q\x00\xb0UQ\xe3,iV5'
+
+key  b'xv:s:{shardId-ea512d8e-d254-4fd2-b73d-3c1fcb512f74-1795154530325402}'
+     TYPE xvddbpart   MEMORY USAGE 720   DDB.INFO ['stream-log', 1, 1795154551069000]
+     DUMP (370 bytes) b'\x07\x81\xc6\xf7]n\x96\xab\xb4\x01\x05\xc3AWA\xa6\n\x01\x02\xc8\xb2\xd5\xea\xef\x95\x98\x03\x01\xc0\x08\x1f\x9d\xc2\xb2\xbc\x9f4\x8b\x03{"eventID":"1f81bcfa-1ed\x197-4558-af9d-3cdab96dff1b",\x800\x03Name 2\x05INSERT\xc0\x14\x06Version \x17\x021.1\xc0\x14\x04Sourc@+\naws:dynamod@F \x0e\x02Reg\x80.\x07us-ea'...

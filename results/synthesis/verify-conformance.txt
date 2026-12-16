@@ -1,0 +1,10 @@
+backend|passed|failed|skipped|total|header_agrees|pass_pct|regress_vs_sqlite(fail/skip)|fixed_vs_sqlite|regress_by_area
+sqlite|1662|251|7|1920|True|86.6|0 (0/0)|0|
+postgres|1611|244|65|1920|True|83.9|51 (0/51)|0|tier2/vectorSearch 35, tier3/error-messages 16
+passthrough|1662|251|7|1920|True|86.6|0 (0/0)|0|
+json|1608|247|65|1920|True|83.8|54 (3/51)|0|tier2/vectorSearch 35, tier3/error-messages 16, tier2/backups 3
+pathhash|1608|247|65|1920|True|83.8|54 (3/51)|0|tier2/vectorSearch 35, tier3/error-messages 16, tier2/backups 3
+search|1557|250|113|1920|True|81.1|105 (6/99)|0|tier2/vectorSearch 35, tier3/error-messages 27, tier2/streams 18, tier2/multiAttributeKeys 14, tier2/partiql 5, tier2/backups 3
+rust-module|1611|244|65|1920|True|83.9|51 (0/51)|0|tier2/vectorSearch 35, tier3/error-messages 16
+hash-functions|1590|247|83|1920|True|82.8|72 (3/69)|0|tier2/vectorSearch 35, tier2/streams 18, tier3/error-messages 16, tier2/backups 3
+wasm|764|437|719|1920|True|39.8|900 (225/675)|2|tier2/partiql 339, tier3/error-messages 208, tier1/query 85, tier2/transactions 52, tier1/scan 49, tier2/vectorSearch 35

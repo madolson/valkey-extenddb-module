@@ -1,0 +1,36 @@
+sampler 11758
+2026-11-30T10:57:35Z start everysec module-native@option/module-native-r4 everysec all
+2026-11-30T11:32:46Z end everysec module-native@option/module-native-r4 rc=0 2111s
+2026-11-30T11:32:53Z start everysec postgres everysec all
+2026-11-30T12:05:08Z end everysec postgres rc=0 1935s
+2026-11-30T12:05:15Z start everysec hash-functions-eval@option/hash-functions-eval everysec all
+2026-11-30T12:36:35Z end everysec hash-functions-eval@option/hash-functions-eval rc=0 1880s
+2026-11-30T12:36:42Z start everysec rust-module@option/rust-module everysec all
+2026-11-30T13:08:24Z end everysec rust-module@option/rust-module rc=0 1902s
+2026-11-30T13:08:31Z start everysec sqlite default all
+2026-11-30T13:37:48Z end everysec sqlite rc=0 1757s
+2026-11-30T13:37:55Z start always module-native@option/module-native-r4 always all
+2026-11-30T14:07:49Z end always module-native@option/module-native-r4 rc=0 1794s
+2026-11-30T14:07:56Z start always postgres always all
+2026-11-30T14:36:52Z end always postgres rc=0 1736s
+2026-11-30T14:36:59Z start always hash-functions-eval@option/hash-functions-eval always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset,gsi/query
+2026-11-30T14:47:20Z end always hash-functions-eval@option/hash-functions-eval rc=0 621s
+2026-11-30T14:47:27Z start always rust-module@option/rust-module always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset,gsi/query
+2026-11-30T15:00:59Z end always rust-module@option/rust-module rc=0 812s
+sampler 24429
+2026-11-30T15:01:06Z start everysec-r3build module-native@option/module-native everysec kv/getitem-1kb
+2026-11-30T15:05:45Z end everysec-r3build module-native@option/module-native rc=0 279s
+2026-11-30T15:05:52Z start everysec-rerun module-native@option/module-native-r4 everysec kv/getitem-1kb
+2026-11-30T15:09:24Z end everysec-rerun module-native@option/module-native-r4 rc=0 212s
+sampler 22881
+2026-11-30T15:09:31Z start everysec-conn16 module-native@option/module-native-r4 everysec kv/getitem-1kb
+2026-11-30T15:11:21Z end everysec-conn16 module-native@option/module-native-r4 rc=0 110s
+sampler 11045
+2026-11-30T15:11:28Z start everysec-stock rust-module@option/rust-module everysec kv/putitem-1kb,txn/twi-hotset
+2026-11-30T15:17:06Z end everysec-stock rust-module@option/rust-module rc=0 338s
+2026-11-30T15:17:13Z start everysec-stock hash-functions-eval@option/hash-functions-eval everysec kv/mixed-rw,txn/twi-hotset
+2026-11-30T15:22:52Z end everysec-stock hash-functions-eval@option/hash-functions-eval rc=0 339s
+chain-done
+sampler 32334
+2026-11-30T15:23:28Z start everysec-patched2 rust-module@option/rust-module everysec kv/putitem-1kb
+2026-11-30T15:27:32Z end everysec-patched2 rust-module@option/rust-module rc=0 244s

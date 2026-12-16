@@ -1,0 +1,12 @@
+base: 6c11c7fb22d207f685ed992d9959cb648e125046
+checkout: ~/ext-valkey/deps-module-native-r4/valkey-patched (git worktree of ~/ext-valkey/valkey-fix, detached at base, patch applied uncommitted)
+patch: ~/ext-valkey/deps-module-native-r4/valkey-patched.patch (git diff against base, src/ only)
+binary: ~/ext-valkey/deps-module-native-r4/valkey-patched/src/valkey-server
+build: cd ~/ext-valkey/deps-module-native-r4/valkey-patched && make -j12 BUILD_TLS=no
+
+fix a: https://github.com/madolson/valkey/pull/240
+  branch fix-waitaof-everysec-unfsynced, head f30a6645a93a4f84d796c091e135892d3ddc2f1d (base upstream/unstable bb94c2ebd4ec7514414702b53f2dd76be0f24dac)
+fix b: https://github.com/madolson/valkey/pull/241
+  branch fix-waitaof-replica-ack-after-fsync, head 0694eeea8d69c3b48a63242c91904ca015d74a86 (base bb94c2ebd4ec7514414702b53f2dd76be0f24dac)
+Both src diffs apply cleanly to 6c11c7f (no backport changes needed).
+measurements: ~/ext-valkey/deps-module-native-r4/waitaof-measure.txt

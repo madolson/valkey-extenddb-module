@@ -1,0 +1,48 @@
+{
+  "backend": "sqlite",
+  "profile": "full",
+  "durability_requested": "default",
+  "durability": {
+    "requested": "default",
+    "sqlite_journal_mode": "WAL",
+    "sqlite_synchronous": "NORMAL",
+    "source": "extenddb@2ef5613:crates/storage-sqlite/src/sqlite_util.rs:24,27 (hard-coded)"
+  },
+  "started_utc": "2026-11-20T03:26:00Z",
+  "wall_secs": 2318,
+  "uptime_before": " 03:26:00 up 5 days,  1:03,  0 users,  load average: 7.83, 9.06, 9.72",
+  "uptime_after": " 04:04:38 up 5 days,  1:41,  0 users,  load average: 2.76, 3.29, 4.75",
+  "cpu_pinning": {
+    "server": "0-7",
+    "loadgen": "16-31",
+    "tool": "taskset -c; docker --cpuset-cpus"
+  },
+  "harness_sha": "89532582473d656d0f1f2186cd4158e6c4cfd007",
+  "harness_uncommitted_files": 0,
+  "extenddb_binary": {
+    "path": "/home/matolson/ext-valkey/deps/bin/extenddb-sqlite",
+    "sha256": "c4e6afcf0142a16dae1b37b72b893e07384d1d15d8b4f4afe8a56e8b97efcd37",
+    "version": "extenddb 1.0.0 catalog migration 12 (sqlite) commit 2ef56139 built 2026-11-20T02:04:49Z test-hooks disabled "
+  },
+  "deps_lock": "# deps/LOCK: every pinned input of the evaluation. Parsed by deps/build.sh\n# (lines `name|url|sha`), so keep the format. Pinned 2026-11-20 by stage core.\n#\n# name|url|sha\nextenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435\n#\n# Pulled in by the builds above (recorded, not cloned by build.sh):\n#   rapidjson ebd87cb468fb4cb060b37e579718c4a4125416c1 (valkey-json CMake FetchContent)\n#   postgres image public.ecr.aws/docker/library/postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74\n#     (the image extenddb-bench@55943d4 devtools/local-sut.sh:49 pins)\n#\n# Toolchain on the build host (Amazon Linux 2, glibc 2.26, gcc 7.3.1):\n#   rustc 1.95.0 (59807616e 2026-04-14), cargo 1.95.0\n#   cmake 4.4.5 (pip, inside ~/ext-valkey/venv; the system cmake 2.8 is too old for valkey-json)\n#   Python 3.12.16 (uv 0.13.9 python-build-standalone) at ~/ext-valkey/venv\n#   Node v24.22.3 linux-x64-glibc-217 (unofficial-builds.nodejs.org; official builds need glibc 2.28)\n#\n# Build commands (deps/build.sh runs exactly these):\n#   valkey:        make -j16 BUILD_TLS=no                       -> deps/valkey/src/valkey-server, valkey-cli\n#   valkey-json:   SERVER_VERSION=unstable VALKEY_SERVER_PATH=deps/valkey/src/valkey-server \\\n#                  VALKEY_MODULE_H_PATH=deps/valkey/src/valkeymodule.h ./build.sh --release\n#                                                               -> deps/valkey-json/build/src/libjson.so\n#   extenddb:      CARGO_TARGET_DIR=deps/target-extenddb cargo build --release -p extenddb\n#                                                               -> deps/bin/extenddb-postgres\n#                  CARGO_TARGET_DIR=deps/target-extenddb cargo build --release -p extenddb --no-default-features --features sqlite\n#                                                               -> deps/bin/extenddb-sqlite\n#   extenddb-bench: CARGO_TARGET_DIR=deps/target-bench cargo build --release (in loadgen/)\n#                                                               -> deps/target-bench/release/extenddb-bench (pinned for reference; see bench/README.md)\n#   dynamodb-conformance: npm ci (Node 24)\n#   venv:          uv venv --python 3.12 ~/ext-valkey/venv; uv pip install boto3 psycopg2-binary pytest pytest-cov pytest-xdist requests\n#                  at the extenddb requirements.txt pins (the docs-only Markdown/WeasyPrint pins are skipped: pillow does not build here), plus cmake",
+  "profile_env": "XV_DS=\"--kv-items 100000 --range-partitions 50 --range-items-per-partition 1000 --gsi-items 10000 --txn-items 10000\"\nXV_FIXED_COUNT=3\nXV_FIXED_SECS=60\nXV_KNEE_SECS=30\nXV_KNEE_MAX_STEPS=2\nXV_CALIBRATE_MAX_STEPS=7\nXV_WARMUP_SECS=2\nXV_SLA_P99_MS=100\nXV_SLA_P50_MS=20\nXV_SLA_ERROR_RATIO=0.005",
+  "reference_rates_sha256": "f613d0dc0125b076f55cbbcff72ba63341a4e27d4e6c1d20938d73f1a3bde08d",
+  "calibrate": false,
+  "workloads": [
+    "kv/putitem-1kb",
+    "kv/getitem-1kb",
+    "kv/updateitem-1kb",
+    "kv/mixed-rw",
+    "cond/put-contention",
+    "query/pk-range",
+    "scan/full",
+    "gsi/query",
+    "txn/twi-hotset"
+  ],
+  "host": {
+    "name": "jobs-host",
+    "nproc": 32,
+    "kernel": "5.10.273-289.1133.amzn2int.x86_64"
+  },
+  "extenddb_config_non_secret": "[server]\nbind_addr = \"127.0.0.1\"\n[server.tls]\n[storage]\nbackend = \"sqlite\"\n[storage.sqlite]\n[auth]\n[auth.cache]\n[logging]\n[limits]"
+}

@@ -1,0 +1,20 @@
+[package]
+name = "xv-ddb-module"
+description = "DDB.* Valkey module: native partition type, server-side DynamoDB semantics via extenddb-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+extenddb-core.workspace = true
+xv-ddb-proto = { path = "../xv-ddb-proto" }
+serde_json = "1"
+valkey-module = { git = "https://github.com/valkey-io/valkeymodule-rs", rev = "15ddf46007df37b2833d23eb6550283eed0e22cd", default-features = false, features = ["min-valkey-compatibility-version-8-0"] }
+valkey-module-macros = { git = "https://github.com/valkey-io/valkeymodule-rs", rev = "15ddf46007df37b2833d23eb6550283eed0e22cd" }
+linkme = "0.3"

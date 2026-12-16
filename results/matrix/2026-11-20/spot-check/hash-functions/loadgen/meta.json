@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "run_id": "20261120T132534",
+  "started_at": "2026-11-20T13:25:34.283121191Z",
+  "ended_at": "2026-11-20T13:26:14.290382404Z",
+  "extenddb_sha": null,
+  "bench_sha": null,
+  "workload": "kv/putitem-1kb",
+  "mode": "run",
+  "steps": [
+    {
+      "rps": 3500,
+      "duration_secs": 30
+    }
+  ],
+  "warmup_secs": 10,
+  "cooldown_secs": 5,
+  "request_timeout_ms": 5000,
+  "max_inflight": 4096,
+  "on_overflow": "skip",
+  "sla": {
+    "window_secs": 10,
+    "p99_us": 100000,
+    "p50_us": 20000,
+    "max_error_rate": 0.005,
+    "bad_windows": 3,
+    "majority_bad_windows": true,
+    "step_p99": true,
+    "fail_approx_rps": 0.1,
+    "lg_host_cpu_pct": 90.0,
+    "h2_stream_cap_pct": 90.0
+  },
+  "dataset": "k100000",
+  "keyspace": 100000,
+  "key_dist": "uniform",
+  "key_seed": 0,
+  "item_size_bytes": 1024,
+  "payload": "per_write",
+  "payload_salt": "5b23e86fb68b9ff6",
+  "target": "https://127.0.0.1:20910",
+  "aws_region": "us-east-1",
+  "table_name": "bench",
+  "leg": "extenddb",
+  "preseed_failed": false,
+  "ensure_preseed": false,
+  "h2_connections": 32,
+  "h2_max_concurrent_streams": 200,
+  "h2_max_concurrent_streams_note": "assumed: the SETTINGS_MAX_CONCURRENT_STREAMS default of the hyper 1.x server ExtendDB serves through; the SDK's HTTP client does not expose the peer's SETTINGS frame, so the value is not read from the wire",
+  "request_seeds": {
+    "rule": "workload_step_splitmix64",
+    "run_seed": 0
+  }
+}

@@ -1,0 +1,6 @@
+loaded 4000 items, 1024 dimensions, 4 tenants in 18.0s
+scoped  COSINE      tenant=t1  partition= 1000 items: top10 equals brute force: True; DDB.VSCAN calls 4, avg 899 us, max 968 us; SearchVectors 11.9 ms
+whole   DOT_PRODUCT tenant=-   partition= 4000 items: top10 equals brute force: True; DDB.VSCAN calls 16, avg 442 us, max 483 us; SearchVectors 16.1 ms
+late    UpdateTable add: statuses [('CREATING', True), ('ACTIVE', None)] in 1.02s; cmdstat_ddb.bfstep:calls=63,usec=342093,usec_per_call=5430.05,rejected_calls=0,failed_calls=0
+late    EUCLIDEAN   tenant=-   partition= 4000 items: top10 equals brute force: True; DDB.VSCAN calls 16, avg 472 us, max 584 us; SearchVectors 16.1 ms
+PASS

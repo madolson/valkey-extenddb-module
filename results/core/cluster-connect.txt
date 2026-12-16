@@ -1,0 +1,20 @@
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+>>> [02:57:33] extenddb init (cluster-check) in /home/matolson/ext-valkey/state/bench-core/run-Ps2rFV
+>>> [02:57:33] serving on 127.0.0.1:20030 (cpus 8-15)
+## [storage.valkey]
+catalog_path = "/home/matolson/ext-valkey/state/bench-core/run-Ps2rFV/catalog.sqlite"
+url = "redis://127.0.0.1:20040"
+cluster = true
+cluster_urls = []
+layout = "unsupported"
+## serve log
+2026-11-20T02:57:33.595436Z  INFO valkey_extenddb_storage::layout: valkey connected (layout unsupported: data operations are not implemented) valkey_version=255.255.255 modules=["lua"] cluster=true
+## CLUSTER INFO
+cluster_state:ok
+cluster_slots_assigned:16384
+cluster_known_nodes:3
+$ aws dynamodb list-tables
+{
+    "TableNames": []
+}

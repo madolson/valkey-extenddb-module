@@ -1,0 +1,10 @@
+# cargo test --release -p extenddb-storage-valkey --test snapshot_conformance -- --nocapture
+
+running 1 test
+one-instant AfterDefinition on snap_src_i0: resumed by W2's commit, description has U's GSI: false, W1 in items: false, W2 in items: false
+one-instant BeforeItems on snap_src_i1: resumed by W2's commit, description has U's GSI: false, W1 in items: false, W2 in items: false
+page bounds: PageBounds { row_bytes: 1028, budget: 8224, pages: 77, rows_past_cut: 0 }
+test snapshot_conformance_native ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.21s
+

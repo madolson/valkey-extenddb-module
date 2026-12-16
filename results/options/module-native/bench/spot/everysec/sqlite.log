@@ -1,0 +1,6 @@
+>>> [02:58:19] backend sqlite: starting stores
+>>> [02:58:19] sqlite: --durability everysec ignored (WAL + synchronous=NORMAL is fixed in ExtendDB)
+>>> [02:58:19] extenddb init (sqlite) in /home/matolson/ext-valkey/state/bench-module-native/run-IcUo79
+>>> [02:58:19] serving on 127.0.0.1:21070 (cpus 16-23)
+Account ID: 200000000001
+>>> [02:58:22] loadgen kv/putitem-1kb 3500/s x 30s

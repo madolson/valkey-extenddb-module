@@ -1,0 +1,9 @@
+{
+  "label": "everysec",
+  "spec": "pathhash-range@option/pathhash-range",
+  "durability": "everysec",
+  "workloads": "all",
+  "start": 1795210307,
+  "end": 1795212362,
+  "rc": 0
+}

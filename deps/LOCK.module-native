@@ -1,0 +1,15 @@
+# deps/LOCK.module-native: inputs the module-native stage adds to deps/LOCK (2026-11-25).
+# name|url|sha
+extenddb|https://github.com/ExtendDB/extenddb.git|5252eda31124c878e2b44d167cdfcb3e8bd0d1df
+valkey-patched|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046
+#
+# extenddb: cloned to ~/ext-valkey/deps-module-native/extenddb (the Cargo git rev of every
+#   extenddb-* crate; Cargo.lock seeded from upstream's Cargo.lock at that SHA).
+#   PostgreSQL and SQLite servers at the same SHA, same commands as deps/LOCK:
+#   CARGO_TARGET_DIR=deps-module-native/target-extenddb cargo build --release -p extenddb [--no-default-features --features sqlite]
+#   -> deps-module-native/bin/extenddb-{postgres,sqlite}
+# valkey: deps/valkey (6c11c7f) unchanged for every measurement unless marked "patched".
+# valkey-patched: 6c11c7f plus results/options/module-native/durability/valkey-waitaof-everysec.patch
+#   (WAITAOF under everysec no longer acknowledges unsynced writes), local only, never pushed.
+#   make -j12 BUILD_TLS=no -> deps-module-native/valkey-patched/src/valkey-server
+# valkeymodule-rs: as deps/LOCK.rust-module (15ddf46), plus valkey-module-macros from the same rev.

@@ -1,0 +1,216 @@
+=== Test target: extenddb ===
+  commit:              5252eda3
+  backend            = sqlite
+  EXTENDDB_TEST_ENDPOINT = https://localhost:21050
+  AWS_ACCESS_KEY_ID  = (will be provisioned)
+
+=== Health check: https://localhost:21050/health ===
+  ✓ Server and its backup store are healthy (0s)
+=== Provisioning test credentials ===
+# account 123456789012: created
+# user test-user: created
+# access key created: AKIAEXTENDDB5IYYBU00
+# policy full-access: attached
+# user java-test-user: created
+# java access key created: AKIAEXTENDDB52HIRVQN
+  ✓ Credentials provisioned: AWS_ACCESS_KEY_ID=AKIAEXTENDDB5IYYBU00
+  ✓ Java truststore created: /tmp/tmp.K7U9Ls19Xl.jks
+[2m2026-11-26T01:29:31.548672Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=control_plane_delay_seconds, value=0.05
+control_plane_delay_seconds = 0.05
+  ✓ control_plane_delay_seconds set to 0.05
+[2m2026-11-26T01:29:31.556195Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=index_propagation_delay_ms, value=0
+index_propagation_delay_ms = 0
+  ✓ index_propagation_delay_ms set to 0
+[2m2026-11-26T01:29:31.563653Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=throttling_enabled, value=true
+throttling_enabled = true
+  ✓ throttling_enabled set to true
+[2m2026-11-26T01:29:31.571020Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=allow_credential_import, value=true
+allow_credential_import = true
+  ✓ allow_credential_import set to true
+
+=== Pytest → discussions/test-pytest-5252eda3.txt ===
+  endpoint: https://localhost:21050
+  AWS_ACCESS_KEY_ID: AKIAEXTENDDB5IYYBU00
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /home/matolson/ext-valkey/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /local/home/matolson/ext-valkey/state/bench-core/run-Gugo5B/extenddb-src
+configfile: pytest.ini
+plugins: cov-7.1.0, xdist-3.8.0
+created: 1/1 worker
+1 worker [72 items]
+
+scheduling tests via LoadFileScheduling
+
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_nineteen_conditions_are_accepted 
+[gw0] [  1%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_nineteen_conditions_are_accepted 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twentieth_condition_repeating_an_attribute_gets_count_message 
+[gw0] [  2%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twentieth_condition_repeating_an_attribute_gets_count_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twentieth_condition_outside_schema_gets_count_message 
+[gw0] [  4%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twentieth_condition_outside_schema_gets_count_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twenty_one_conditions_get_count_message 
+[gw0] [  5%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twenty_one_conditions_get_count_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_count_is_checked_before_an_early_out_of_schema_attribute 
+[gw0] [  6%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_count_is_checked_before_an_early_out_of_schema_attribute 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_out_of_schema_attribute_within_limit_gets_schema_message 
+[gw0] [  8%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_out_of_schema_attribute_within_limit_gets_schema_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_repeat_within_limit_gets_duplicate_message 
+[gw0] [  9%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_repeat_within_limit_gets_duplicate_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twenty_plus_an_unused_value_gets_count_message 
+[gw0] [ 11%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_twenty_plus_an_unused_value_gets_count_message 
+tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_count_ignores_case_and_spacing 
+[gw0] [ 12%] PASSED tests/test_search_vectors_condition_limit.py::TestSearchConditionLimit::test_count_ignores_case_and_spacing 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_value_in_twentieth 
+[gw0] [ 13%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_value_in_twentieth 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_value_in_twenty_first 
+[gw0] [ 15%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_value_in_twenty_first 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_word_in_twentieth 
+[gw0] [ 16%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_word_in_twentieth 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_word_in_twenty_first 
+[gw0] [ 18%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_word_in_twenty_first 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_path_element_in_twentieth 
+[gw0] [ 19%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_reserved_path_element_in_twentieth 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_in_twentieth 
+[gw0] [ 20%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_in_twentieth 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_in_twenty_first 
+[gw0] [ 22%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_in_twenty_first 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_path_element_in_twentieth 
+[gw0] [ 23%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_undefined_alias_path_element_in_twentieth 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-trailing-AND] 
+[gw0] [ 25%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-trailing-AND] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20-then-trailing-AND] 
+[gw0] [ 26%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20-then-trailing-AND] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-AND-x] 
+[gw0] [ 27%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-AND-x] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-missing-equals] 
+[gw0] [ 29%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-missing-equals] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-missing-value] 
+[gw0] [ 30%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-missing-value] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-extra-token] 
+[gw0] [ 31%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-extra-token] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-AND-AND] 
+[gw0] [ 33%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[19-then-AND-AND] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-not-equals] 
+[gw0] [ 34%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_error_past_the_limit[20th-not-equals] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_is_checked_before_values 
+[gw0] [ 36%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_syntax_is_checked_before_values 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[OR-before-20th] 
+[gw0] [ 37%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[OR-before-20th] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[OR-before-2nd] 
+[gw0] [ 38%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[OR-before-2nd] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[NOT-in-20th] 
+[gw0] [ 40%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[NOT-in-20th] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[IN-in-20th] 
+[gw0] [ 41%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_logical_operator_past_the_limit[IN-in-20th] 
+tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_names_and_values_resolve_in_written_order 
+[gw0] [ 43%] PASSED tests/test_search_vectors_condition_limit.py::TestWholeExpressionPhase::test_names_and_values_resolve_in_written_order 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[nested] 
+[gw0] [ 44%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[nested] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[nested-through-alias] 
+[gw0] [ 45%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[nested-through-alias] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[value-without-colon] 
+[gw0] [ 47%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[value-without-colon] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[less-than] 
+[gw0] [ 48%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[less-than] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[not-equal-comparator] 
+[gw0] [ 50%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[not-equal-comparator] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[less-or-equal] 
+[gw0] [ 51%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[less-or-equal] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[placeholder-reused] 
+[gw0] [ 52%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_twentieth_gets_count_message[placeholder-reused] 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_repeat_at_third_of_twenty_gets_duplicate_message 
+[gw0] [ 54%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_repeat_at_third_of_twenty_gets_duplicate_message 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_less_than_at_second_gets_comparator_message 
+[gw0] [ 55%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_less_than_at_second_gets_comparator_message 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_nested_at_second_gets_nested_message 
+[gw0] [ 56%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_nested_at_second_gets_nested_message 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_comparator_is_checked_before_nested_and_repeat 
+[gw0] [ 58%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_comparator_is_checked_before_nested_and_repeat 
+tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_value_shape_is_checked_before_nested_and_repeat 
+[gw0] [ 59%] PASSED tests/test_search_vectors_condition_limit.py::TestPerComparisonPhase::test_value_shape_is_checked_before_nested_and_repeat 
+tests/test_vector_index_query_scan.py::TestVectorIndexRefusal::test_query_on_vector_index_refused 
+[gw0] [ 61%] PASSED tests/test_vector_index_query_scan.py::TestVectorIndexRefusal::test_query_on_vector_index_refused 
+tests/test_vector_index_query_scan.py::TestVectorIndexRefusal::test_scan_on_vector_index_refused 
+[gw0] [ 62%] PASSED tests/test_vector_index_query_scan.py::TestVectorIndexRefusal::test_scan_on_vector_index_refused 
+tests/test_vector_index_query_scan.py::TestNonexistentIndexUnchanged::test_query_nonexistent_index 
+[gw0] [ 63%] PASSED tests/test_vector_index_query_scan.py::TestNonexistentIndexUnchanged::test_query_nonexistent_index 
+tests/test_vector_index_query_scan.py::TestNonexistentIndexUnchanged::test_scan_nonexistent_index 
+[gw0] [ 65%] PASSED tests/test_vector_index_query_scan.py::TestNonexistentIndexUnchanged::test_scan_nonexistent_index 
+tests/test_vector_index_query_scan.py::TestPrecedence::test_query_consistent_read_fires_before_vector_refusal 
+[gw0] [ 66%] PASSED tests/test_vector_index_query_scan.py::TestPrecedence::test_query_consistent_read_fires_before_vector_refusal 
+tests/test_vector_index_query_scan.py::TestPrecedence::test_scan_vector_refusal_fires_before_consistent_read 
+[gw0] [ 68%] PASSED tests/test_vector_index_query_scan.py::TestPrecedence::test_scan_vector_refusal_fires_before_consistent_read 
+tests/test_vector_index_query_scan.py::TestPrecedence::test_query_missing_key_condition_fires_before_vector_refusal 
+[gw0] [ 69%] PASSED tests/test_vector_index_query_scan.py::TestPrecedence::test_query_missing_key_condition_fires_before_vector_refusal 
+tests/test_vector_index_query_scan.py::TestPrecedence::test_query_key_condition_syntax_fires_before_vector_refusal 
+[gw0] [ 70%] PASSED tests/test_vector_index_query_scan.py::TestPrecedence::test_query_key_condition_syntax_fires_before_vector_refusal 
+tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_query_base_table 
+[gw0] [ 72%] PASSED tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_query_base_table 
+tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_scan_base_table 
+[gw0] [ 73%] PASSED tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_scan_base_table 
+tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_query_gsi 
+[gw0] [ 75%] PASSED tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_query_gsi 
+tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_scan_gsi 
+[gw0] [ 76%] PASSED tests/test_vector_index_query_scan.py::TestControlsUnaffected::test_scan_gsi 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/vidx] 
+[gw0] [ 77%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/vidx] 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/*] 
+[gw0] [ 79%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/*] 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/other] 
+[gw0] [ 80%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table/index/other] 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table] 
+[gw0] [ 81%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Deny-table] 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Allow-table] 
+[gw0] [ 83%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Allow-table] 
+tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Allow-table/index/*] 
+[gw0] [ 84%] PASSED tests/test_authz_search_vectors_index.py::test_search_is_authorized_against_the_index_arn[Allow-table/index/*] 
+tests/test_authz_search_vectors_index.py::test_allowed_principal_searches_the_index 
+[gw0] [ 86%] PASSED tests/test_authz_search_vectors_index.py::test_allowed_principal_searches_the_index 
+tests/test_authz_search_vectors_index.py::test_deny_on_the_vector_index_also_applies_to_the_table_arn_name 
+[gw0] [ 87%] PASSED tests/test_authz_search_vectors_index.py::test_deny_on_the_vector_index_also_applies_to_the_table_arn_name 
+tests/test_authz_search_vectors_index.py::test_index_name_outside_the_pattern_is_refused_before_authorization[allow-all] 
+[gw0] [ 88%] PASSED tests/test_authz_search_vectors_index.py::test_index_name_outside_the_pattern_is_refused_before_authorization[allow-all] 
+tests/test_authz_search_vectors_index.py::test_index_name_outside_the_pattern_is_refused_before_authorization[deny-index-wildcard] 
+[gw0] [ 90%] PASSED tests/test_authz_search_vectors_index.py::test_index_name_outside_the_pattern_is_refused_before_authorization[deny-index-wildcard] 
+tests/test_partiql_index_keys.py::TestVectorIndexReads::test_single_consistent_read_beats_vector_refusal 
+[gw0] [ 91%] PASSED tests/test_partiql_index_keys.py::TestVectorIndexReads::test_single_consistent_read_beats_vector_refusal 
+tests/test_partiql_index_keys.py::TestVectorIndexReads::test_single_vector_refusal 
+[gw0] [ 93%] PASSED tests/test_partiql_index_keys.py::TestVectorIndexReads::test_single_vector_refusal 
+tests/test_partiql_index_keys.py::TestVectorIndexReads::test_batch_vector_index_needs_primary_key 
+[gw0] [ 94%] PASSED tests/test_partiql_index_keys.py::TestVectorIndexReads::test_batch_vector_index_needs_primary_key 
+tests/test_partiql_index_keys.py::TestVectorIndexReads::test_transaction_vector_index_refused 
+[gw0] [ 95%] PASSED tests/test_partiql_index_keys.py::TestVectorIndexReads::test_transaction_vector_index_refused 
+tests/test_backup_restore_fidelity.py::test_vector_table_backup_refused_in_catalog_and_restored_from_store 
+[gw0] [ 97%] PASSED tests/test_backup_restore_fidelity.py::test_vector_table_backup_refused_in_catalog_and_restored_from_store 
+tests/test_mongodb_backup_restore.py::test_a_vector_manifest_is_refused_before_any_table 
+[gw0] [ 98%] SKIPPED tests/test_mongodb_backup_restore.py::test_a_vector_manifest_is_refused_before_any_table 
+tests/test_partiql_phase3.py::TestPartiqlVectorIndex::test_select_from_vector_index_is_refused 
+[gw0] [100%] PASSED tests/test_partiql_phase3.py::TestPartiqlVectorIndex::test_select_from_vector_index_is_refused 
+
+=============================== warnings summary ===============================
+tests/test_search_vectors_condition_limit.py: 43 warnings
+tests/test_vector_index_query_scan.py: 12 warnings
+tests/test_authz_search_vectors_index.py: 10 warnings
+tests/test_partiql_index_keys.py: 4 warnings
+tests/test_backup_restore_fidelity.py: 1 warning
+tests/test_partiql_phase3.py: 1 warning
+  /home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____ test_vector_table_backup_refused_in_catalog_and_restored_from_store ______
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+---------------------------- Captured stdout setup -----------------------------
+backup store under test: {'kind': 'filesystem', 'status': 'healthy'}
+----------------------------- Captured stdout call -----------------------------
+branch: the filesystem store backs a vector table up
+================= 71 passed, 1 skipped, 71 warnings in 17.28s ==================
+  ✓ Pytest passed
+
+=== Post-test table cleanup ===
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+  cleanup: no orphaned test tables found
+
+=== All requested test suites completed ===

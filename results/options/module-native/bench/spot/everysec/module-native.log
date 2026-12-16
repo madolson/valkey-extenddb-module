@@ -1,0 +1,5 @@
+>>> [05:18:58] backend module-native: starting stores
+>>> [05:18:59] extenddb init (module-native) in /home/matolson/ext-valkey/state/bench-module-native/run-moBnis
+>>> [05:18:59] serving on 127.0.0.1:21070 (cpus 16-23)
+Account ID: 200000000001
+>>> [05:19:01] loadgen kv/putitem-1kb 3500/s x 30s

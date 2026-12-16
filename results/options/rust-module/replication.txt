@@ -1,0 +1,8 @@
+primary: 204 keys {'xvddbpart': 124, 'string': 80}, 8003 entries in partition keys (items + GSI entries)
+PASS replica converged after full sync + live writes: 204 keys, DUMP equal for every key
+PASS RDB round trip: 204 keys, DUMP equal for every key
+PASS AOF rewrite round trip: DUMP equal for every key
+PASS base AOF is aof_rewrite output: 124 DDB.LOADRAW records for 124 module keys
+MEMORY USAGE on a module key (mem_usage callback): 1211
+
+0 failures

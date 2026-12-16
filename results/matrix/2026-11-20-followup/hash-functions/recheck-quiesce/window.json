@@ -1,0 +1,9 @@
+{
+  "label": "recheck-quiesce",
+  "spec": "hash-functions@option/hash-functions",
+  "durability": "everysec",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb,query/pk-range,scan/full",
+  "start": 1795218691,
+  "end": 1795219598,
+  "rc": 0
+}

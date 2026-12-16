@@ -1,0 +1,53 @@
+== profile=ephemeral
+     Running unittests src/lib.rs (target/release/deps/extenddb_storage_valkey-4793bca65bbadef8)
+
+running 3 tests
+test operations::tests::parses_and_redacts ... ok
+test config::tests::a_location_round_trips_and_redacts ... ok
+test startup::tests::refuses_eviction_and_missing_aof ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/catalog_live.rs (target/release/deps/catalog_live-f301b13e8afe9049)
+
+running 6 tests
+test metrics_conformance ... ok
+test management_semantics_match_sqlite ... ok
+test iam_leftovers_conformance ... ok
+test key_conformance ... ok
+test migrations_lock_registrations_and_destroy ... ok
+test unbounded_cascades_run_in_batches ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.39s
+
+   Doc-tests extenddb_storage_valkey
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== profile=latency
+     Running unittests src/lib.rs (target/release/deps/extenddb_storage_valkey-4793bca65bbadef8)
+
+running 3 tests
+test config::tests::a_location_round_trips_and_redacts ... ok
+test startup::tests::refuses_eviction_and_missing_aof ... ok
+test operations::tests::parses_and_redacts ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/catalog_live.rs (target/release/deps/catalog_live-f301b13e8afe9049)
+
+running 6 tests
+test metrics_conformance ... ok
+test management_semantics_match_sqlite ... ok
+test iam_leftovers_conformance ... ok
+test key_conformance ... ok
+test migrations_lock_registrations_and_destroy ... ok
+test unbounded_cascades_run_in_batches has been running for over 60 seconds
+test unbounded_cascades_run_in_batches ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 156.28s
+
+   Doc-tests extenddb_storage_valkey
+--
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

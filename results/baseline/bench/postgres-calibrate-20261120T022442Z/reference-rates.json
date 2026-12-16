@@ -1,0 +1,83 @@
+{
+  "source_backend": "postgres",
+  "source_run": "/home/matolson/ext-valkey/wt/main/results/baseline/bench/postgres-full-20261120T022442Z",
+  "fractions": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "workloads": {
+    "kv/putitem-1kb": {
+      "knee_rps": 7000.0,
+      "fixed_rps": [
+        1750,
+        3500,
+        5250
+      ]
+    },
+    "kv/getitem-1kb": {
+      "knee_rps": 16000.0,
+      "fixed_rps": [
+        4000,
+        8000,
+        12000
+      ]
+    },
+    "kv/updateitem-1kb": {
+      "knee_rps": 4250.0,
+      "fixed_rps": [
+        1062.5,
+        2125,
+        3187.5
+      ]
+    },
+    "kv/mixed-rw": {
+      "knee_rps": 16000.0,
+      "fixed_rps": [
+        4000,
+        8000,
+        12000
+      ]
+    },
+    "cond/put-contention": {
+      "knee_rps": 6000.0,
+      "fixed_rps": [
+        1500,
+        3000,
+        4500
+      ]
+    },
+    "query/pk-range": {
+      "knee_rps": 1600.0,
+      "fixed_rps": [
+        400,
+        800,
+        1200
+      ]
+    },
+    "scan/full": {
+      "knee_rps": 9.5,
+      "fixed_rps": [
+        2.375,
+        4.75,
+        7.125
+      ]
+    },
+    "gsi/query": {
+      "knee_rps": 400.0,
+      "fixed_rps": [
+        100,
+        200,
+        300
+      ]
+    },
+    "txn/twi-hotset": {
+      "knee_rps": 1200.0,
+      "fixed_rps": [
+        300,
+        600,
+        900
+      ]
+    }
+  }
+}

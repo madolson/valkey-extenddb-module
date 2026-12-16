@@ -1,0 +1,5 @@
+>>> [13:21:11] backend sqlite: starting stores
+>>> [13:21:11] extenddb init (sqlite) in /home/matolson/ext-valkey/state/bench-bench-matrix/run-0KoCTr
+>>> [13:21:12] serving on 127.0.0.1:20910 (cpus 0-7)
+Account ID: 200000000001
+>>> [13:21:15] loadgen kv/putitem-1kb 3500/s x 30s

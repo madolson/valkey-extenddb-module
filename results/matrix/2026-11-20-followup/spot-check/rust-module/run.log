@@ -1,0 +1,5 @@
+>>> [00:36:07] backend rust-module: starting stores
+>>> [00:36:07] extenddb init (rust-module) in /home/matolson/ext-valkey/state/bench-followup-matrix/run-eGPPeo
+>>> [00:36:07] serving on 127.0.0.1:21910 (cpus 0-7)
+Account ID: 200000000001
+>>> [00:36:10] loadgen kv/putitem-1kb 3500/s x 30s

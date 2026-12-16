@@ -1,0 +1,18 @@
+# label       backend[@branch]                      durability  workloads
+default       postgres                              default     all
+default       sqlite                                default     all
+everysec      json@option/json                      everysec    all
+everysec      pathhash@option/pathhash              everysec    all
+everysec      search@option/search                  everysec    all
+everysec      rust-module@option/rust-module        everysec    all
+everysec      hash-functions@option/hash-functions  everysec    all
+# wasm implements point ops only (reports/wasm.md); its GSI/range/txn groups are refused at setup.
+everysec      wasm@option/wasm                      everysec    kv/putitem-1kb,kv/getitem-1kb,kv/updateitem-1kb,kv/mixed-rw,cond/put-contention
+always        json@option/json                      always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        pathhash@option/pathhash              always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        search@option/search                  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        rust-module@option/rust-module        always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        hash-functions@option/hash-functions  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        wasm@option/wasm                      always      kv/putitem-1kb,kv/updateitem-1kb
+# drift: PostgreSQL again at the end, a subset that covers point writes, reads, ranges, transactions
+drift-last    postgres                              default     kv/putitem-1kb,kv/getitem-1kb,query/pk-range,txn/twi-hotset

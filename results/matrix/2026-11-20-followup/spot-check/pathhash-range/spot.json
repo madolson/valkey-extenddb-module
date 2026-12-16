@@ -1,0 +1,7 @@
+{
+  "backend": "pathhash-range",
+  "rate": 3500,
+  "secs": 30,
+  "durability": "everysec",
+  "binary_sha256_prefix": "a8f5bb2925daa972"
+}

@@ -1,0 +1,30 @@
+>>> Check slots coverage...
+[OK] All 16384 slots covered.
+>>> [07:15:52] extenddb init (rust-module-cluster) in /home/matolson/ext-valkey/state/bench-rust-module/run-HGSlHp
+>>> [07:15:52] serving on 127.0.0.1:20480 (cpus 5-7)
+Account ID: 200000000001
+## [storage.valkey]
+[storage.valkey]
+catalog_path = "/home/matolson/ext-valkey/state/bench-rust-module/run-HGSlHp/catalog.sqlite"
+url = "redis://127.0.0.1:20490"
+cluster = true
+layout = "rust-module"
+## CLUSTER INFO
+cluster_state:ok
+cluster_slots_assigned:16384
+cluster_known_nodes:3
+PASS partitions spread over the 3 primaries: DBSIZE {20490: 8, 20491: 12, 20492: 11}
+PASS conditional put is evaluated in the module (CCF)  ConditionalCheckFailedException: The conditional request failed
+PASS update ADD
+PASS query reverse BETWEEN on one partition  ['183', '153', '123', '93', '63', '33', '3']
+PASS scan across slots (directory + one DDB.QUERY per partition): 300 items
+PASS parallel scan segments: 300 items
+PASS TransactWriteItems within one partition (one slot) commits
+PASS TransactWriteItems across slots fails loudly  ValidationException: A multi-item operation across hash slots (cluster mode) is not supported by the Valkey layout 'rust-module'
+PASS TransactGetItems across slots fails loudly  ValidationException: A multi-item operation across hash slots (cluster mode) is not supported by the Valkey layout 'rust-module'
+PASS GSI in cluster mode fails loudly  ValidationException: A global secondary index in cluster mode is not supported by the Valkey layout 'rust-module'
+PASS Streams in cluster mode fail loudly  ValidationException: Streams in cluster mode is not supported by the Valkey layout 'rust-module'
+PASS slot 13030 migrated 20492->20490 (1 keys; MIGRATE serializes with the type's rdb_save) under load: 1831 acknowledged increments, counter 1831, client errors {}
+PASS DeleteTable removes partitions and directory across nodes: 0 keys left, plus 1 ClientRequestToken keys with PTTL [597461] ms  [(20490, b'xv:tok:{303bc26f-9fd5-48ea-80a7-4eba2fa3e9a5:963ea10f60d98b1e}:200000000001:64175b3d-2a30-4bb9-84c5-8504c3819cc3')]
+
+0 failures

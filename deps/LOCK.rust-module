@@ -1,0 +1,10 @@
+# deps/LOCK.rust-module: inputs the rust-module option adds to deps/LOCK.
+# name|url|sha
+valkeymodule-rs|https://github.com/valkey-io/valkeymodule-rs.git|15ddf46007df37b2833d23eb6550283eed0e22cd
+#
+# Pulled by cargo as a git dependency of crates/xv-ddb-module (Cargo.lock pins it),
+# crate valkey-module 0.2.0, features min-valkey-compatibility-version-8-0.
+# A read-only checkout for reading is at ~/ext-valkey/deps-rust-module/valkeymodule-rs.
+# Build: CARGO_TARGET_DIR=target cargo build --release -p xv-ddb-module
+#        -> target/release/libxv_ddb_module.so (loaded by bench/backends/rust-module.sh)
+# Needs libclang (bindgen 0.70 in valkey-module's build.rs); the host has clang 11.1.

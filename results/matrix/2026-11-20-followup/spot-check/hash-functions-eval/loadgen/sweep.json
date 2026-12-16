@@ -1,0 +1,637 @@
+[
+  {
+    "step_index": 0,
+    "step_target_rps": 3500,
+    "measure_started_at": "2026-11-21T00:33:46.363820037Z",
+    "measure_secs": 30,
+    "started": 105000,
+    "finished": 105000,
+    "ok": 105000,
+    "failed": {
+      "server_5xx": 0,
+      "throttled": 0,
+      "client_4xx": 0,
+      "timeout": 0,
+      "transport": 0,
+      "canceled": 0
+    },
+    "failed_total": 0,
+    "skipped": 0,
+    "inflight_max": 58,
+    "achieved_rps": 3500.0,
+    "error_rate": 0.0,
+    "response_time": {
+      "p50_us": 357,
+      "p90_us": 398,
+      "p99_us": 472,
+      "p999_us": 9431,
+      "max_us": 16607
+    },
+    "service_time": {
+      "p50_us": 343,
+      "p90_us": 382,
+      "p99_us": 455,
+      "p999_us": 9415,
+      "max_us": 16575
+    },
+    "generator_queueing_p99_us": 17,
+    "lg_host_cpu_p99_pct": 10.295930949445129,
+    "lg_host_cpu_mean_pct": 7.221323953819353,
+    "lg_process_cpu_p99_pct": 4.622679719877483,
+    "lg_process_cpu_mean_pct": 4.213221037722905,
+    "lg_rss_max_bytes": 33337344,
+    "lg_bottlenecked": false,
+    "h2_stream_cap_reached": false,
+    "verdict": "pass",
+    "verdict_reason": "all 3 windows good",
+    "verdict_bound": null,
+    "role": "step",
+    "bad_windows": 0,
+    "response_histogram_file": "step-000-003500.response.hgrm",
+    "service_histogram_file": "step-000-003500.service.hgrm",
+    "windows": [
+      {
+        "index": 0,
+        "started": 35004,
+        "finished": 35002,
+        "ok": 35002,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "error_rate": 0.0,
+        "response_p50_us": 356,
+        "response_p99_us": 450,
+        "lg_host_cpu_pct": 6.777885739361568,
+        "lg_process_cpu_pct": 4.248084713910627,
+        "inflight_max": 56,
+        "bad": [],
+        "nagle_hold": false
+      },
+      {
+        "index": 1,
+        "started": 35000,
+        "finished": 35000,
+        "ok": 35000,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "error_rate": 0.0,
+        "response_p50_us": 357,
+        "response_p99_us": 533,
+        "lg_host_cpu_pct": 6.956746134082335,
+        "lg_process_cpu_pct": 4.222932793967969,
+        "inflight_max": 51,
+        "bad": [],
+        "nagle_hold": false
+      },
+      {
+        "index": 2,
+        "started": 34996,
+        "finished": 34998,
+        "ok": 34998,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "error_rate": 0.0,
+        "response_p50_us": 357,
+        "response_p99_us": 453,
+        "lg_host_cpu_pct": 6.866556512246116,
+        "lg_process_cpu_pct": 4.2542665971735465,
+        "inflight_max": 58,
+        "bad": [],
+        "nagle_hold": false
+      }
+    ],
+    "series": [
+      {
+        "t": 0,
+        "started": 3504,
+        "finished": 3502,
+        "ok": 3502,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 1,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 2,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 3,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 56
+      },
+      {
+        "t": 4,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 5
+      },
+      {
+        "t": 5,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 5
+      },
+      {
+        "t": 6,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 7,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 8,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 9,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 10,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 11,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 12,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 51
+      },
+      {
+        "t": 13,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 14,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 6
+      },
+      {
+        "t": 15,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 16,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 17,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 18,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 19,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 20,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 21,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 22,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 23,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 5
+      },
+      {
+        "t": 24,
+        "started": 3499,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 1,
+        "inflight_peak": 4
+      },
+      {
+        "t": 25,
+        "started": 3501,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 37
+      },
+      {
+        "t": 26,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 58
+      },
+      {
+        "t": 27,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 28,
+        "started": 3500,
+        "finished": 3500,
+        "ok": 3500,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 2,
+        "inflight_peak": 4
+      },
+      {
+        "t": 29,
+        "started": 3496,
+        "finished": 3498,
+        "ok": 3498,
+        "failed": {
+          "server_5xx": 0,
+          "throttled": 0,
+          "client_4xx": 0,
+          "timeout": 0,
+          "transport": 0,
+          "canceled": 0
+        },
+        "skipped": 0,
+        "inflight": 0,
+        "inflight_peak": 4
+      }
+    ],
+    "nagle_held_windows": 0
+  }
+]

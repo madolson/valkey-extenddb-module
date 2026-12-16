@@ -1,0 +1,28 @@
+## c754ee4
+getitem 5000/s 21 s: response_p99_us[0m[2m=[0mSome(421) response_p99_us[0m[2m=[0m477 
+ddb.cx calls/op=0.00 usec_per_call=53.20
+ddb.get calls/op=1.00 usec_per_call=1.50
+ddb.write calls/op=0.10 usec_per_call=18.45
+get calls/op=0.00 usec_per_call=1.00
+incr calls/op=0.00 usec_per_call=1.40
+config|resetstat calls/op=0.00 usec_per_call=83.00
+auth calls/op=0.00 usec_per_call=9.00
+pexpire calls/op=0.00 usec_per_call=3.00
+zrange calls/op=0.00 usec_per_call=1.96
+hgetall calls/op=0.10 usec_per_call=0.80
+hget calls/op=0.00 usec_per_call=1.43
+exists calls/op=0.00 usec_per_call=1.40
+## e128e79-round3
+getitem 5000/s 21 s: response_p99_us[0m[2m=[0mSome(540) response_p99_us[0m[2m=[0m1622 
+exists calls/op=0.00 usec_per_call=1.20
+config|resetstat calls/op=0.00 usec_per_call=84.00
+pexpire calls/op=0.00 usec_per_call=2.40
+incr calls/op=0.00 usec_per_call=1.60
+hget calls/op=0.00 usec_per_call=1.00
+hgetall calls/op=0.10 usec_per_call=0.83
+ddb.write calls/op=0.10 usec_per_call=18.69
+get calls/op=0.00 usec_per_call=1.40
+ddb.cx calls/op=0.00 usec_per_call=51.60
+auth calls/op=0.00 usec_per_call=5.00
+zrange calls/op=0.00 usec_per_call=1.78
+ddb.get calls/op=1.00 usec_per_call=1.63

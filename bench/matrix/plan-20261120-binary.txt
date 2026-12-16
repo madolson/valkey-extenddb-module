@@ -1,0 +1,2 @@
+# scan/full on deps/valkey (the first matrix's valkey-server), quiesced, to pair with recheck-quiesce on deps-phrange.
+binary-deps-valkey  hash-functions@option/hash-functions  everysec  scan/full

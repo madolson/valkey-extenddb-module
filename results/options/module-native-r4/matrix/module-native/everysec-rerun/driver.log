@@ -1,0 +1,6 @@
+kv/getitem-1kb fixed 4000.0/s: p50 1.60 p99 47.17 err 0.0000 pass true
+kv/getitem-1kb fixed 8000.0/s: p50 1.48 p99 2.50 err 0.0000 pass true
+kv/getitem-1kb fixed 12000.0/s: p50 1.73 p99 9.71 err 0.0000 pass true
+kv/getitem-1kb knee 16000.0/s: p50 2.04 p99 148.35 err 0.0006 pass false
+kv/getitem-1kb knee 14000.0/s: p50 1.88 p99 31.05 err 0.0000 pass true
+kv/getitem-1kb knee 15000.0/s: p50 2.40 p99 745.47 err 0.0101 pass false

@@ -1,0 +1,16 @@
+>>> [10:00:56] json: worktree of origin/option/json at /home/matolson/ext-valkey/wt/matrix-json
+>>> [10:00:56] json: building valkey-extenddb at 00020b21290245a193722ca66088e7a73f7be7a6
+>>> [10:25:18] json: done
+# Matrix (full, durability everysec)
+
+| Workload | json |
+|---|---|
+| cond/put-contention | >= 12000 |
+| gsi/query | >= 800 |
+| kv/getitem-1kb | >= 32000 |
+| kv/mixed-rw | >= 32000 |
+| kv/putitem-1kb | >= 14000 |
+| kv/updateitem-1kb | >= 8500 |
+| query/pk-range | 1600 |
+| scan/full | 2.4 |
+| txn/twi-hotset | >= 2400 |

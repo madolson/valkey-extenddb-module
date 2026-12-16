@@ -1,0 +1,27 @@
+=== extenddb init (backend: valkey) ===
+--- Generating self-signed TLS certificate...
+    Certificate: /home/matolson/ext-valkey/state/bench-module-native-r4/run-f7U7PO/.extenddb/tls/cert.pem
+    Private key: /home/matolson/ext-valkey/state/bench-module-native-r4/run-f7U7PO/.extenddb/tls/key.pem
+    SANs: localhost, 127.0.0.1
+[2m2026-11-30T15:01:45.708537Z[0m [32m INFO[0m [2mextenddb_storage::bootstrapper[0m[2m:[0m Using compiled-in backend: valkey
+--- Creating the catalog through its migrations...
+    Applied migration 1 baseline
+    Applied migration 2 resource_tag_condition_keys
+    Recorded migration 3 sort_key_definitions as not applicable
+    Recorded migration 4 index_table_base_key as not applicable
+    Recorded migration 5 drop_continuous_backups as not applicable
+    Applied migration 6 backup_catalog_index
+      wrote settings.catalog_id
+    Recorded migration 7 stream_pending as not applicable
+    Recorded migration 8 restore_progress as not applicable
+    Recorded migration 9 warm_throughput as not applicable
+    Recorded migration 10 account_metrics as not applicable
+    Recorded migration 11 attribute_name_escape as not applicable
+    Recorded migration 12 unique_access_key_ids as not applicable
+    Admin user 'admin' created (credentials from environment).
+--- Documentation not found. Set docs_dir in the config file to enable /console/docs. Run `python3 docs/build-docs.py` to render documentation.
+--- Generating /home/matolson/ext-valkey/state/bench-module-native-r4/run-f7U7PO/extenddb.toml...
+    Created /home/matolson/ext-valkey/state/bench-module-native-r4/run-f7U7PO/extenddb.toml
+
+=== extenddb init complete ===
+Start the server with: extenddb serve --config /home/matolson/ext-valkey/state/bench-module-native-r4/run-f7U7PO/extenddb.toml

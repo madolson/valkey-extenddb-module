@@ -1,0 +1,11 @@
+
+running 1 test
+test restore_stall ... restore: 200000 items with a GSI in 838.078803ms
+GSI g holds 200000 entries
+cmdstat_ddb.bulkload:calls=800,usec=667400,usec_per_call=834.25,rejected_calls=0,failed_calls=0
+latency_percentiles_usec_ddb.bulkload:p50=811.007,p99=1368.063,p99.9=1630.207,p100=1638.399
+SLOWLOG restore (commands >= 500 us): {"DDB.BULKLOAD": (800, 1636)}
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.11s
+

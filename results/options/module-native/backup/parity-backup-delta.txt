@@ -1,0 +1,11 @@
+paritysuite backup/restore files: ['tier2/backups/continuous.test.ts', 'tier2/backups/onDemand.test.ts']
+tests: 5 | mn/bak {'passed': 4, 'failed': 1} | mn/eng run (backup Unsupported) {'passed': 1, 'failed': 1, 'skipped': 3} | rust-module {'passed': 4, 'failed': 1}
+  passed (eng: passed , rust-module: passed ) tier2/backups/continuous.test.ts :: Continuous backups — PITR reports PITR DISABLED by default
+  failed (eng: failed , rust-module: failed ) tier2/backups/continuous.test.ts :: Continuous backups — PITR enabling PITR transitions PointInTimeRecoveryStatus to ENABLED
+  passed (eng: skipped , rust-module: passed ) tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore CreateBackup → DescribeBackup → ListBackups → DeleteBackup
+  passed (eng: skipped , rust-module: passed ) tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore RestoreTableFromBackup initiates a restore into a new table
+  passed (eng: skipped , rust-module: passed ) tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore DescribeBackup on a deleted backup throws BackupNotFoundException
+every status change vs the mn/eng run:
+  skipped -> passed tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore CreateBackup → DescribeBackup → ListBackups → DeleteBackup
+  skipped -> passed tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore DescribeBackup on a deleted backup throws BackupNotFoundException
+  skipped -> passed tier2/backups/onDemand.test.ts :: On-demand backups — lifecycle and restore RestoreTableFromBackup initiates a restore into a new table

@@ -1,0 +1,5 @@
+>>> [13:24:38] backend rust-module: starting stores
+>>> [13:24:39] extenddb init (rust-module) in /home/matolson/ext-valkey/state/bench-bench-matrix/run-3bbOmB
+>>> [13:24:39] serving on 127.0.0.1:20910 (cpus 0-7)
+Account ID: 200000000001
+>>> [13:24:42] loadgen kv/putitem-1kb 3500/s x 30s

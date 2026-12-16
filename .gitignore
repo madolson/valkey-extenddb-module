@@ -1,0 +1,16 @@
+# Cargo
+target/
+**/target/
+# Per-run secrets and state
+bench/.secrets
+*.secrets
+state/
+# Dependency checkouts live in ~/ext-valkey/deps, never here
+deps/*/
+!deps/LOCK
+!deps/build.sh
+# Scratch
+*.tmp
+node_modules/
+__pycache__/
+/target-dev

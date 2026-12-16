@@ -1,0 +1,30 @@
+PASS put/get
+PASS condition fails
+PASS condition fails w/ item
+PASS update ALL_NEW
+PASS update UPDATED_OLD
+PASS update type error is ValidationException
+PASS query order
+PASS query between reverse
+PASS query sk < 0
+PASS query sk <= 0
+PASS query sk > 50
+PASS query sk >= 50
+PASS query paginate reverse
+PASS lsi begins_with
+PASS lsi order
+PASS gsi query sync
+PASS gsi moved atomically
+PASS scan all
+PASS scan segments partition the table
+PASS batch
+PASS twi + tgi
+PASS twi cancel is all-or-nothing
+PASS twi idempotent replay
+PASS twi token mismatch
+PASS TTL sweep deletes the expired item, keeps the live one
+PASS stream records: INSERT/MODIFY/REMOVE for a, none for the failed condition, one per TWI put
+PASS MODIFY carries old and new images
+PASS CreateBackup succeeds (items snapshotted from Valkey)
+
+0 failures

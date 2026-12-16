@@ -1,0 +1,17 @@
+[package]
+name = "xv-ddb-proto"
+description = "Wire format shared by the rust-module layout and the DDB.* Valkey module"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+extenddb-core.workspace = true
+zstd = { version = "0.13", default-features = false }
+
+[dev-dependencies]
+bigdecimal.workspace = true
+proptest.workspace = true

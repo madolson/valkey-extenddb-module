@@ -1,0 +1,7 @@
+# tests/stress/module-native/vector.py at 4d66697: index entries held the item's own L of N (decoded per entry), BFSTEP batch 500
+loaded 4000 items, 1024 dimensions, 4 tenants in 18.4s
+scoped  COSINE      tenant=t1  partition= 1000 items: top10 equals brute force: True; DDB.VSCAN calls 4, avg 20045 us, max 20566 us; SearchVectors 90.0 ms
+whole   DOT_PRODUCT tenant=-   partition= 4000 items: top10 equals brute force: True; DDB.VSCAN calls 16, avg 19559 us, max 20086 us; SearchVectors 324.5 ms
+late    UpdateTable add: statuses [('CREATING', True), ('ACTIVE', None)] in 1.02s; cmdstat_ddb.bfstep:calls=8,usec=553539,usec_per_call=69192.38,rejected_calls=0,failed_calls=0
+late    EUCLIDEAN   tenant=-   partition= 4000 items: top10 equals brute force: True; DDB.VSCAN calls 16, avg 19614 us, max 20189 us; SearchVectors 324.6 ms
+PASS

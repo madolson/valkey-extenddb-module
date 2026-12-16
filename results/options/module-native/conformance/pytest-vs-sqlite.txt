@@ -1,0 +1,14 @@
+# per-test outcome changes, storage-sqlite 5252eda -> module-native (pytest.log of each run)
+PASSED -> SKIPPED: 80
+   43 tests/test_search_vectors_condition_limit.py
+   12 tests/test_vector_index_query_scan.py
+   10 tests/test_authz_search_vectors_index.py
+    5 tests/test_gsi_async_queue_sqlite.py
+    4 tests/test_partiql_index_keys.py
+    2 tests/test_resource_tag_migration.py
+    1 tests/test_allow_credential_import_sqlite.py
+    1 tests/test_backup_restore_fidelity.py
+    1 tests/test_cli_settings_redaction.py
+    1 tests/test_partiql_phase3.py
+PASSED -> FAILED: 1
+    1 tests/test_table_operations.py

@@ -1,0 +1,40 @@
+# Server
+redis_version:7.2.4
+valkey_version:255.255.255
+127.0.0.1:20001> PHSET t1 users/u1 FIELDS 2 name alice age 30
+OK
+127.0.0.1:20001> PHSET t1 users/u2 FIELDS 1 name bob
+OK
+127.0.0.1:20001> PHSET t1 orders/o1 FIELDS 1 total 9
+OK
+127.0.0.1:20001> PHSET t1 users/u1 FNX FIELDS 1 name carol
+
+127.0.0.1:20001> PHPATHSCAN t1 0 PREFIX users/ COUNT 10
+0
+users/u1
+users/u2
+127.0.0.1:20001> PHPATHSCAN t1 0 COUNT 10
+0
+orders/o1
+users/u1
+users/u2
+127.0.0.1:20001> PHGETALL t1 users/u1
+name
+alice
+age
+30
+127.0.0.1:20001> PHPATHCOUNT t1
+3
+127.0.0.1:20001> TYPE t1
+pathhash
+127.0.0.1:20001> JSON.SET doc $ {"a":1,"b":[1,2]}
+OK
+127.0.0.1:20001> JSON.GET doc $.b
+[[1,2]]
+127.0.0.1:20001> MODULE LIST
+name
+json
+ver
+999999
+path
+/home/matolson/ext-valkey/deps/valkey-json/build/src/libjson.so

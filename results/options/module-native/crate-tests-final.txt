@@ -1,0 +1,7 @@
+4a: base items with gk 1000, GSI entries 1000
+4c: after failover (log lost 2 records, epoch+1): newest 0000000000000000000200000000000000000002 > old max 0000000000000000000100000000000000000003
+4c: retention 1h dropped 0, retention 0h dropped 2
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.47s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 5.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.22s

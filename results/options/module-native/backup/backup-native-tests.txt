@@ -1,0 +1,17 @@
+# 1e46864+wip cargo test --release -p extenddb-storage-valkey --test backup_native -- --nocapture --test-threads 1
+
+running 6 tests
+test catalog_claims_restore_and_in_use ... ok
+test restore_replicates ... xvt:c:{c}:tst:b21bcab3-af41-412b-9225-240c5cd26077: [("b", "261000"), ("n", "3000"), ("x", "1")]
+xvt:c:{c}:bk:rj:b21bcab3-af41-412b-9225-240c5cd26077: [("ca", "1795647975990"), ("cnt", "3000"), ("d", "{\"account_id\":\"111122223333\",\"table_name\":\"dst\",\"table_id\":\"b21bcab3-af41-412b-9225-240c5cd26077\",\"source_backup_arn\":\"arn:aws:dynamodb:us-east-1:111122223333:table/src/backup/01757500000123-0badcafe\",\"backup_id\":\"01757500000123-0badcafe\",\"kind\":\"manifest\",\"store\":[\"filesystem\",\"/tmp/root\",\"sid-1\"]}"), ("fi", "0"), ("gen", "5"), ("hb", "1795647975970"), ("ia", "3000"), ("st", "DONE"), ("v", "000001.000000000004")]
+ok
+test restore_stall ... ignored, loads a large table; run explicitly
+test snapshot_is_the_table_at_open_under_concurrent_writes ... round 0: snapshot 19500 items, want 19500, missing 0, extra 0, changed 0
+round 1: snapshot 23806 items, want 23806, missing 0, extra 0, changed 0
+round 2: snapshot 26212 items, want 26212, missing 0, extra 0, changed 0
+ok
+test snapshot_refusals_and_expiry ... ok
+test stall_1m ... ignored, loads a large table; run explicitly
+
+test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 7.88s
+

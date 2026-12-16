@@ -1,0 +1,89 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 2000,
+    "item_bytes": 1000,
+    "kv_items": 10000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 10,
+    "seed": 42,
+    "txn_items": 2000
+  },
+  "fixed_secs": 10,
+  "knee_is_lower_bound": true,
+  "knee_max_steps": 1,
+  "knee_ref_rps": 400.0,
+  "knee_rps": 400.0,
+  "knee_secs": 10,
+  "knee_upper_bound_rps": null,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 100.0,
+      "completed": 1000,
+      "cpu_secs": 1.5500000000000114,
+      "cpu_secs_per_1k_ops": 1.5500000000000114,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 1200,
+          "max": 9.151,
+          "p50": 0.564,
+          "p99": 1.24
+        },
+        "visible_on_first_query": 1200
+      },
+      "fail_reasons": [],
+      "max_ms": 12.519,
+      "measure_secs": 10.0,
+      "offered_rps": 100.0,
+      "ok": 1000,
+      "p50_ms": 2.711,
+      "p999_ms": 11.807,
+      "p99_ms": 8.511,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 1000
+    },
+    {
+      "achieved_rps": 400.0,
+      "completed": 4000,
+      "cpu_secs": 4.569999999999993,
+      "cpu_secs_per_1k_ops": 1.142499999999998,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 4800,
+          "max": 10.095,
+          "p50": 0.479,
+          "p99": 1.497
+        },
+        "visible_on_first_query": 4800
+      },
+      "fail_reasons": [],
+      "max_ms": 14.079,
+      "measure_secs": 10.0,
+      "offered_rps": 400.0,
+      "ok": 4000,
+      "p50_ms": 2.093,
+      "p999_ms": 10.823,
+      "p99_ms": 4.319,
+      "pass": true,
+      "phase": "knee",
+      "sent": 4000
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "gsi/query"
+}

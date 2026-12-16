@@ -1,0 +1,5 @@
+# tests/stress/module-native/mem.sh under up.sh (module-native, smoke kv dataset)
+## XV_NO_ITEM_COMPRESSION=1 (stored items raw, the prior format)
+kv items 10000: used_memory 1988056 -> 17937320, 1594 B/item
+## default (zstd level 1 for items over 256 B)
+kv items 10000: used_memory 1988184 -> 14008680, 1202 B/item

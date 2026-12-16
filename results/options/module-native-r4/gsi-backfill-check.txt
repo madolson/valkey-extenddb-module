@@ -1,0 +1,2 @@
+100000 items, backfill 21.8 s; GSI count per value -> number of values: {100: 1000} (expect {100: 1000})
+XV_BFSTEP_BUDGET_US=20: 5000 items, backfill 67.8 s; GSI count per value -> number of values: {100: 50} (expect {100: 50})

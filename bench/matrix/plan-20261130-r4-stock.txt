@@ -1,0 +1,4 @@
+# rust-module and hash-functions-eval write knees fell below the 2026-11-20 follow-up matrix in this run; rerun two
+# workloads each on the stock Valkey (deps/valkey 6c11c7f) to rule the WAITAOF patch in or out.
+everysec-stock  rust-module@option/rust-module                  everysec  kv/putitem-1kb,txn/twi-hotset
+everysec-stock  hash-functions-eval@option/hash-functions-eval  everysec  kv/mixed-rw,txn/twi-hotset

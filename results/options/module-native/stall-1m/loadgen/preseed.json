@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-11-26T01:23:01.027078499Z",
+  "ended_at": "2026-11-26T01:23:03.079318879Z",
+  "leg": "extenddb",
+  "target": "https://127.0.0.1:21010",
+  "table_name": "bench",
+  "dataset": "k10000",
+  "keyspace": 10000,
+  "item_size_bytes": 1024,
+  "target_rps": 5000,
+  "max_inflight": 256,
+  "request_timeout_ms": 5000,
+  "h2_connections": 32,
+  "outcome": "complete",
+  "reason": "every key written: 10000 of 10000",
+  "duration_secs": 2.05223983,
+  "achieved_rps": 4872.724841326172,
+  "started": 10000,
+  "finished": 10000,
+  "ok": 10000,
+  "failed": {
+    "server_5xx": 0,
+    "throttled": 0,
+    "client_4xx": 0,
+    "timeout": 0,
+    "transport": 0,
+    "canceled": 0
+  },
+  "failed_total": 0,
+  "first_failures": [],
+  "series": [
+    {
+      "t": 0,
+      "started": 4997,
+      "finished": 4994,
+      "ok": 4994,
+      "failed": {
+        "server_5xx": 0,
+        "throttled": 0,
+        "client_4xx": 0,
+        "timeout": 0,
+        "transport": 0,
+        "canceled": 0
+      },
+      "skipped": 0,
+      "inflight": 3,
+      "inflight_peak": 3
+    },
+    {
+      "t": 1,
+      "started": 5000,
+      "finished": 5001,
+      "ok": 5001,
+      "failed": {
+        "server_5xx": 0,
+        "throttled": 0,
+        "client_4xx": 0,
+        "timeout": 0,
+        "transport": 0,
+        "canceled": 0
+      },
+      "skipped": 0,
+      "inflight": 2,
+      "inflight_peak": 3
+    },
+    {
+      "t": 2,
+      "started": 3,
+      "finished": 5,
+      "ok": 5,
+      "failed": {
+        "server_5xx": 0,
+        "throttled": 0,
+        "client_4xx": 0,
+        "timeout": 0,
+        "transport": 0,
+        "canceled": 0
+      },
+      "skipped": 0,
+      "inflight": 0,
+      "inflight_peak": 2
+    }
+  ],
+  "stamp": {
+    "key": "preseed/unspecified/10000-1024.done",
+    "state": "no_bucket"
+  }
+}

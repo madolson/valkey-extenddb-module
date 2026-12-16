@@ -1,0 +1,9 @@
+{
+  "label": "always",
+  "spec": "wasm@option/wasm",
+  "durability": "always",
+  "workloads": "kv/putitem-1kb,kv/updateitem-1kb",
+  "start": 1795179802,
+  "end": 1795180162,
+  "rc": 0
+}

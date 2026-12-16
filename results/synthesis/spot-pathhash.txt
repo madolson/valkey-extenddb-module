@@ -1,0 +1,16 @@
+## pathhash binary fbbd4b35036c extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ok': 20, 'ConditionalCheckFailedException': 300}
+PASS reverse BETWEEN Query Limit 5: ['040', '039', '038', '037', '036'] LEK={'S': '036'}
+## keyspace
+db0:keys=43,expires=0,avg_ttl=0,keys_with_volatile_items=0
+$ valkey-cli PHPATHSCAN nosuch 0 REV
+ERR syntax error
+
+$ valkey-cli PHRANGE nosuch - +
+ERR unknown command 'PHRANGE', with args beginning with: 'nosuch' '-' '+' 
+
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=17825,fd=3))
+127.0.0.1:20811 users:(("valkey-server",pid=17797,fd=9))
+[::1]:20811 users:(("valkey-server",pid=17797,fd=10))

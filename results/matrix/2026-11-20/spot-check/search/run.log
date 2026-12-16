@@ -1,0 +1,5 @@
+>>> [13:23:46] backend search: starting stores
+>>> [13:23:46] extenddb init (search) in /home/matolson/ext-valkey/state/bench-bench-matrix/run-8Tdq1M
+>>> [13:23:47] serving on 127.0.0.1:20910 (cpus 0-7)
+Account ID: 200000000001
+>>> [13:23:50] loadgen kv/putitem-1kb 3500/s x 30s

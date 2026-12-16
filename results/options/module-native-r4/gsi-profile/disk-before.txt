@@ -1,0 +1,3 @@
+fdatasync of a 4 KB append, n=300: p50 2.84 ms p99 3.44 ms max 3.50 ms (09:17:36)
+fdatasync of a 4 KB append, n=300: p50 2.84 ms p99 4.69 ms max 4.76 ms (09:19:10)
+fdatasync of a 4 KB append, n=300: p50 2.87 ms p99 3.38 ms max 4.68 ms (09:20:44)

@@ -1,0 +1,14 @@
+test config::tests::parses_defaults_and_layout_options ... ok
+test keys::tests::number_edges ... ok
+test keys::tests::s_and_n_keys_do_not_collide_across_types ... ok
+test keys::tests::string_and_binary_edges ... ok
+test keys::tests::b_order_prefix_free_and_begins_with ... ok
+test keys::tests::n_prefix_free ... ok
+test keys::tests::string_tuples_keep_their_boundaries ... ok
+test keys::tests::n_order_matches_numeric ... ok
+test keys::tests::n_round_trips ... ok
+test keys::tests::s_order_is_utf8_byte_order ... ok
+test keys::tests::tuples_are_injective_and_ordered ... ok
+test keys::tests::item_keys_are_collision_free ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,89 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 2000,
+    "item_bytes": 1000,
+    "kv_items": 10000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 10,
+    "seed": 42,
+    "txn_items": 2000
+  },
+  "fixed_secs": 10,
+  "knee_is_lower_bound": true,
+  "knee_max_steps": 1,
+  "knee_ref_rps": null,
+  "knee_rps": 40.0,
+  "knee_secs": 10,
+  "knee_upper_bound_rps": null,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 20.0,
+      "completed": 200,
+      "cpu_secs": 0.870000000000001,
+      "cpu_secs_per_1k_ops": 4.350000000000005,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 240,
+          "max": 21.263,
+          "p50": 14.463,
+          "p99": 15.015
+        },
+        "visible_on_first_query": 0
+      },
+      "fail_reasons": [],
+      "max_ms": 23.599,
+      "measure_secs": 10.0,
+      "offered_rps": 20.0,
+      "ok": 200,
+      "p50_ms": 16.591,
+      "p999_ms": 23.599,
+      "p99_ms": 20.367,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 200
+    },
+    {
+      "achieved_rps": 40.0,
+      "completed": 400,
+      "cpu_secs": 1.6600000000000001,
+      "cpu_secs_per_1k_ops": 4.15,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 480,
+          "max": 15.343,
+          "p50": 14.423,
+          "p99": 14.927
+        },
+        "visible_on_first_query": 0
+      },
+      "fail_reasons": [],
+      "max_ms": 20.335,
+      "measure_secs": 10.0,
+      "offered_rps": 40.0,
+      "ok": 400,
+      "p50_ms": 16.207,
+      "p999_ms": 20.335,
+      "p99_ms": 18.895,
+      "pass": true,
+      "phase": "knee",
+      "sent": 400
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "gsi/query"
+}

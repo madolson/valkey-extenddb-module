@@ -1,0 +1,5 @@
+>>> [00:32:41] backend hash-functions: starting stores
+>>> [00:32:41] extenddb init (hash-functions) in /home/matolson/ext-valkey/state/bench-followup-matrix/run-VLsF5w
+>>> [00:32:41] serving on 127.0.0.1:21910 (cpus 0-7)
+Account ID: 200000000001
+>>> [00:32:44] loadgen kv/putitem-1kb 3500/s x 30s

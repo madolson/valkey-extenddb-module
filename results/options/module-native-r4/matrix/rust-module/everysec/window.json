@@ -1,0 +1,9 @@
+{
+  "label": "everysec",
+  "spec": "rust-module@option/rust-module",
+  "durability": "everysec",
+  "workloads": "all",
+  "start": 1796042202,
+  "end": 1796044104,
+  "rc": 0
+}

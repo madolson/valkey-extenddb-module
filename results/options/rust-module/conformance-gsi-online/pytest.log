@@ -1,0 +1,140 @@
+=== Test target: extenddb ===
+  commit:              2ef56139
+  backend            = sqlite
+  EXTENDDB_TEST_ENDPOINT = https://localhost:20440
+  AWS_ACCESS_KEY_ID  = (will be provisioned)
+
+=== Health check: https://localhost:20440/health ===
+  ✓ Server and its backup store are healthy (0s)
+=== Provisioning test credentials ===
+# account 123456789012: created
+# user test-user: created
+# access key created: AKIAEXTENDDBYUWVTQ9L
+# policy full-access: attached
+# user java-test-user: created
+# java access key created: AKIAEXTENDDBFDCZ023Q
+  ✓ Credentials provisioned: AWS_ACCESS_KEY_ID=AKIAEXTENDDBYUWVTQ9L
+  ✓ Java truststore created: /tmp/tmp.4khJjt7jIG.jks
+[2m2026-11-20T07:14:19.196906Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=control_plane_delay_seconds, value=0.05
+control_plane_delay_seconds = 0.05
+  ✓ control_plane_delay_seconds set to 0.05
+[2m2026-11-20T07:14:19.201445Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=index_propagation_delay_ms, value=0
+index_propagation_delay_ms = 0
+  ✓ index_propagation_delay_ms set to 0
+[2m2026-11-20T07:14:19.205730Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=throttling_enabled, value=true
+throttling_enabled = true
+  ✓ throttling_enabled set to true
+[2m2026-11-20T07:14:19.209933Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=allow_credential_import, value=true
+allow_credential_import = true
+  ✓ allow_credential_import set to true
+
+=== Pytest → discussions/test-pytest-2ef56139.txt ===
+  endpoint: https://localhost:20440
+  AWS_ACCESS_KEY_ID: AKIAEXTENDDBYUWVTQ9L
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /home/matolson/ext-valkey/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /local/home/matolson/ext-valkey/state/bench-rust-module/run-jzyXZB/extenddb-src
+configfile: pytest.ini
+plugins: cov-7.1.0, xdist-3.8.0
+created: 1/1 worker
+1 worker [3 items]
+
+scheduling tests via LoadFileScheduling
+
+tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-only-gsi] 
+[gw0] [ 33%] PASSED tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-only-gsi] 
+tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-range-gsi] 
+[gw0] [ 66%] PASSED tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-range-gsi] 
+tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description 
+[gw0] [100%] FAILED tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description 
+
+=================================== FAILURES ===================================
+___ TestDeleteTable.test_delete_of_a_deleting_table_returns_its_description ____
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_table_operations.TestDeleteTable object at 0x7fb0bcc319a0>
+create_and_cleanup_table = <function create_and_cleanup_table.<locals>._create at 0x7fb0b7e804a0>
+dynamodb_client = <botocore.client.DynamoDB object at 0x7fb0b7e5c650>
+unique_table_name = 'extenddb-test-cd056c147b9c'
+
+    def test_delete_of_a_deleting_table_returns_its_description(
+        self, create_and_cleanup_table, dynamodb_client, unique_table_name
+    ):
+        """DeleteTable of a table that is already DELETING returns the table's
+        description with TableStatus DELETING and no error, as the service does,
+        and leaves the table as it was.
+    
+        On ExtendDB the DELETING state is written into the catalog directly: on
+        PostgreSQL a reader or writer holding the table leaves it there, and on
+        SQLite a control_plane_delay_seconds of 1 or more, neither of which a
+        test sharing the server can arrange without affecting other tests.
+        MongoDB and Cassandra remove a table in the request and never leave it
+        DELETING, so there the test does not apply.
+        """
+        create_and_cleanup_table(unique_table_name)
+        if _is_real_dynamodb():
+            dynamodb_client.delete_table(TableName=unique_table_name)
+            second = dynamodb_client.delete_table(TableName=unique_table_name)
+            assert second["TableDescription"]["TableStatus"] == "DELETING"
+            return
+        backend = configured_backend() or (
+            "postgres" if config_value("storage.postgres", "connection_string") else None
+        )
+        print(f"backend under test: {backend}")
+        if backend not in ("postgres", "sqlite"):
+            pytest.skip(f"backend {backend!r} never leaves a table DELETING")
+>       with _catalog_connection(backend) as catalog:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_table_operations.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../tools/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+backend = 'sqlite'
+
+    @contextlib.contextmanager
+    def _catalog_connection(backend: str):
+        """A DB-API connection on the running server's catalog, from its config."""
+        if backend == "postgres":
+            import psycopg2
+    
+            url = config_value("storage.postgres", "connection_string")
+            assert url, "no [storage.postgres] connection_string in the server's config"
+            conn = psycopg2.connect(url)
+            conn.autocommit = True
+        else:
+            import sqlite3
+    
+            path = config_value("storage.sqlite", "path")
+>           assert path and ":memory:" not in path, (
+                f"the SQLite catalog must be a file the test can open: {path!r}"
+            )
+E           AssertionError: the SQLite catalog must be a file the test can open: None
+E           assert (None)
+
+tests/test_table_operations.py:240: AssertionError
+----------------------------- Captured stdout call -----------------------------
+backend under test: sqlite
+=============================== warnings summary ===============================
+tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-only-gsi]
+tests/test_gsi_online_backfill.py::test_gsi_added_under_concurrent_writes_matches_table[hash-range-gsi]
+tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description
+tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description
+  /home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=================== 1 failed, 2 passed, 4 warnings in 8.74s ====================
+  ✗ Pytest failed (check output for details)
+
+=== Post-test table cleanup ===
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+  cleanup: no orphaned test tables found
+
+=== Some test suites FAILED ===

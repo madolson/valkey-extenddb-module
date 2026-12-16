@@ -1,0 +1,44 @@
+=== extenddb init (backend: postgres) ===
+--- Generating self-signed TLS certificate...
+    Certificate: /home/matolson/ext-valkey/state/bench-bench-matrix/run-wt8j0w/.extenddb/tls/cert.pem
+    Private key: /home/matolson/ext-valkey/state/bench-bench-matrix/run-wt8j0w/.extenddb/tls/key.pem
+    SANs: localhost, 127.0.0.1
+[2m2026-11-20T13:28:05.970739Z[0m [32m INFO[0m [2mextenddb_storage::bootstrapper[0m[2m:[0m Using compiled-in backend: postgres
+--- Ensuring application user 'extenddb' exists...
+    Created user 'extenddb'.
+--- Creating database 'extenddb_catalog'...
+    Created.
+--- Creating database 'extenddb'...
+    Created.
+--- Creating the catalog through its migrations...
+    NOTICE: could not create the pgvector extension (as the admin role: error returned from database: extension "vector" is not available (ExtendDB will run normally and refuse vector indexes unless the extension is already present); as the application role: error returned from database: extension "vector" is not available (ExtendDB will run normally and refuse vector indexes unless the extension is already present)). Vector indexes are unavailable until it is installed; pass --pg-user with a role that may create it to retry.
+    Applied migration 1 baseline in extenddb_catalog
+    Applied migration 1 baseline in extenddb
+    Applied migration 2 resource_tag_condition_keys in extenddb_catalog
+    Applied migration 3 sort_key_definitions in extenddb_catalog
+    Applied migration 4 index_table_base_key in extenddb_catalog
+    Applied migration 4 index_table_base_key in extenddb
+    Applied migration 5 drop_continuous_backups in extenddb_catalog
+    Applied migration 6 backup_catalog_index in extenddb_catalog
+    Applied migration 7 stream_pending in extenddb_catalog
+    Applied migration 7 stream_pending in extenddb
+    Applied migration 8 restore_progress in extenddb_catalog
+    Applied migration 8 restore_progress in extenddb
+    Applied migration 9 warm_throughput in extenddb_catalog
+    Applied migration 10 account_metrics in extenddb_catalog
+    Applied migration 11 attribute_name_escape in extenddb_catalog
+    Applied migration 11 attribute_name_escape in extenddb
+    Recorded migration 12 unique_access_key_ids in extenddb_catalog as not applicable
+--- Generating AES-256-GCM encryption key...
+    Encryption key stored.
+--- Creating default account '210423355656'...
+    Account ID: 210423355656
+--- Creating admin user 'admin'...
+--- Recording data database connection in catalog...
+    Admin user 'admin' created (credentials from environment).
+--- Documentation not found. Set docs_dir in the config file to enable /console/docs. Run `python3 docs/build-docs.py` to render documentation.
+--- Generating /home/matolson/ext-valkey/state/bench-bench-matrix/run-wt8j0w/extenddb.toml...
+    Created /home/matolson/ext-valkey/state/bench-bench-matrix/run-wt8j0w/extenddb.toml
+
+=== extenddb init complete ===
+Start the server with: extenddb serve --config /home/matolson/ext-valkey/state/bench-bench-matrix/run-wt8j0w/extenddb.toml

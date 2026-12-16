@@ -1,0 +1,107 @@
+backend|run|workload|reported_knee|derived_max_pass|min_fail|agree
+hash-functions|always|bytes/kv-item|1435.83856|1435.8||True
+hash-functions|always|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+hash-functions|always|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+hash-functions|always|txn/twi-hotset|525.0|525.0|600.0|True
+hash-functions|everysec|bytes/kv-item|1435.9352|1435.9||True
+hash-functions|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+hash-functions|everysec|gsi/query|800.0 (lb)|800.0|None|True
+hash-functions|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+hash-functions|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+hash-functions|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+hash-functions|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+hash-functions|everysec|query/pk-range|1600.0|1600.0|3200.0|True
+hash-functions|everysec|scan/full|5.34375|5.34375|5.9375|True
+hash-functions|everysec|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+json|always|bytes/kv-item|1457.10912|1457.1||True
+json|always|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+json|always|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+json|always|txn/twi-hotset|525.0|525.0|600.0|True
+json|everysec|bytes/kv-item|1456.98048|1457.0||True
+json|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+json|everysec|gsi/query|800.0 (lb)|800.0|None|True
+json|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+json|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+json|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+json|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+json|everysec|query/pk-range|1600.0|1600.0|3200.0|True
+json|everysec|scan/full|2.375|2.375|2.96875|True
+json|everysec|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+pathhash|always|bytes/kv-item|1328.40432|1328.4||True
+pathhash|always|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+pathhash|always|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+pathhash|always|txn/twi-hotset|675.0|675.0|750.0|True
+pathhash|everysec|bytes/kv-item|1328.40432|1328.4||True
+pathhash|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+pathhash|everysec|gsi/query|800.0 (lb)|800.0|None|True
+pathhash|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+pathhash|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+pathhash|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+pathhash|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+pathhash|everysec|query/pk-range|1600.0|1600.0|3200.0|True
+pathhash|everysec|scan/full|2.96875|2.96875|3.5625|True
+pathhash|everysec|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+postgres|default|bytes/kv-item|1216.02048|1216.0||True
+postgres|default|cond/put-contention|6000.0|6000.0|12000.0|True
+postgres|default|gsi/query|400.0|400.0|800.0|True
+postgres|default|kv/getitem-1kb|16000.0|16000.0|32000.0|True
+postgres|default|kv/mixed-rw|16000.0|16000.0|32000.0|True
+postgres|default|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+postgres|default|kv/updateitem-1kb|4250.0|4250.0|8500.0|True
+postgres|default|query/pk-range|1600.0|1600.0|3200.0|True
+postgres|default|scan/full|8.3125|8.3125|9.5|True
+postgres|default|txn/twi-hotset|1200.0|1200.0|2400.0|True
+postgres|drift-last-rerun|bytes/kv-item|1212.66176|1212.7||True
+postgres|drift-last-rerun|txn/twi-hotset|1200.0|1200.0|2400.0|True
+postgres|drift-last|bytes/kv-item|1215.2832|1215.3||True
+postgres|drift-last|kv/getitem-1kb|16000.0|16000.0|32000.0|True
+postgres|drift-last|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+postgres|drift-last|query/pk-range|1600.0|1600.0|3200.0|True
+postgres|drift-last|txn/twi-hotset|900.0|900.0|600.0|True
+rust-module|always|bytes/kv-item|1576.93816|1576.9||True
+rust-module|always|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+rust-module|always|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+rust-module|always|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+rust-module|everysec|bytes/kv-item|1576.6508|1576.7||True
+rust-module|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+rust-module|everysec|gsi/query|800.0 (lb)|800.0|None|True
+rust-module|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+rust-module|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+rust-module|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+rust-module|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+rust-module|everysec|query/pk-range|3200.0 (lb)|3200.0|None|True
+rust-module|everysec|scan/full|9.5|9.5|19.0|True
+rust-module|everysec|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+search|always|bytes/kv-item|1433.58496|1433.6||True
+search|always|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+search|always|kv/updateitem-1kb|531.25|531.25|796.875|True
+search|always|txn/twi-hotset|300.0|300.0|375.0|True
+search|everysec|bytes/kv-item|1433.4192|1433.4||True
+search|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+search|everysec|gsi/query|800.0 (lb)|800.0|None|True
+search|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+search|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+search|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+search|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+search|everysec|query/pk-range|600.0|600.0|700.0|True
+search|everysec|scan/full|0.59375|0.59375|1.1875|True
+search|everysec|txn/twi-hotset|2400.0 (lb)|2400.0|None|True
+sqlite|default|bytes/kv-item|1427.776|1427.8||True
+sqlite|default|cond/put-contention|4500.0|4500.0|5250.0|True
+sqlite|default|gsi/query|800.0 (lb)|800.0|None|True
+sqlite|default|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+sqlite|default|kv/mixed-rw|11000.0|11000.0|12000.0|True
+sqlite|default|kv/putitem-1kb|4375.0|4375.0|4812.5|True
+sqlite|default|kv/updateitem-1kb|3187.5|3187.5|3718.75|True
+sqlite|default|query/pk-range|1400.0|1400.0|1600.0|True
+sqlite|default|scan/full|7.125|7.125|8.3125|True
+sqlite|default|txn/twi-hotset|600.0|600.0|675.0|True
+wasm|always|bytes/kv-item|1389.42496|1389.4||True
+wasm|always|kv/putitem-1kb|7000.0|7000.0|14000.0|True
+wasm|always|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True
+wasm|everysec|bytes/kv-item|1389.67136|1389.7||True
+wasm|everysec|cond/put-contention|12000.0 (lb)|12000.0|None|True
+wasm|everysec|kv/getitem-1kb|32000.0 (lb)|32000.0|None|True
+wasm|everysec|kv/mixed-rw|32000.0 (lb)|32000.0|None|True
+wasm|everysec|kv/putitem-1kb|14000.0 (lb)|14000.0|None|True
+wasm|everysec|kv/updateitem-1kb|8500.0 (lb)|8500.0|None|True

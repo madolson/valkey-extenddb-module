@@ -1,0 +1,2 @@
+# A/B: rust-module putitem on the patched Valkey again, right after the stock run (everysec-stock).
+everysec-patched2  rust-module@option/rust-module  everysec  kv/putitem-1kb

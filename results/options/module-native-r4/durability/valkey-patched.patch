@@ -1,0 +1,81 @@
+diff --git a/src/aof.c b/src/aof.c
+index 51693041c..005790c13 100644
+--- a/src/aof.c
++++ b/src/aof.c
+@@ -1208,8 +1208,11 @@ void flushAppendOnlyFile(int force) {
+              * This is needed to avoid a WAITAOF hang in case a module used RM_Call with the NO_AOF flag,
+              * in which case primary_repl_offset will increase but fsynced_reploff_pending won't be updated
+              * (because there's no reason, from the AOF POV, to call fsync) and then WAITAOF may wait on
+-             * the higher offset (which contains data that was only propagated to replicas, and not to AOF) */
+-            if (!sync_in_progress && server.aof_fsync != AOF_FSYNC_NO)
++             * the higher offset (which contains data that was only propagated to replicas, and not to AOF).
++             * aof_last_incr_fsync_offset advances when an fsync is requested, not when it completes, so
++             * also wait for the background fsync jobs, which publish the offset when the fsync succeeds. */
++            if (server.aof_fsync != AOF_FSYNC_NO && server.aof_last_incr_fsync_offset == server.aof_last_incr_size &&
++                !aofFsyncInProgress() && !bioPendingJobsOfType(BIO_CLOSE_AOF))
+                 atomic_store_explicit(&server.fsynced_reploff_pending, server.primary_repl_offset,
+                                       memory_order_relaxed);
+             return;
+diff --git a/src/replication.c b/src/replication.c
+index cddc74042..fd8f91d19 100644
+--- a/src/replication.c
++++ b/src/replication.c
+@@ -1918,7 +1918,11 @@ void replconfCommand(client *c) {
+         } else if (!strcasecmp(objectGetVal(c->argv[j]), "getack")) {
+             /* REPLCONF GETACK is used in order to request an ACK ASAP
+              * to the replica. */
+-            if (server.primary_host && server.primary) replicationSendAck();
++            if (server.primary_host && server.primary) {
++                replicationSendAck();
++                if (server.fsynced_reploff != -1 && server.fsynced_reploff < c->repl_data->reploff)
++                    server.repl_fack_wait_offset = c->repl_data->reploff;
++            }
+             return;
+         } else if (!strcasecmp(objectGetVal(c->argv[j]), "rdb-only")) {
+             /* REPLCONF RDB-ONLY is used to identify the client only wants
+diff --git a/src/server.c b/src/server.c
+index 05f80cf0b..882ee0f21 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -2082,6 +2082,13 @@ void beforeSleep(struct aeEventLoop *eventLoop) {
+         if (listLength(server.clients_waiting_acks) && prev_fsynced_reploff != server.fsynced_reploff) dont_sleep = 1;
+     }
+ 
++    /* A replica answers GETACK before it fsyncs what it acked, so report the fsync as soon as it
++     * happens instead of in the next periodic ACK. */
++    if (server.repl_fack_wait_offset != -1 && server.fsynced_reploff >= server.repl_fack_wait_offset) {
++        server.repl_fack_wait_offset = -1;
++        replicationSendAck();
++    }
++
+     /* Handle writes with pending output buffers. */
+     int client_writes = handleClientsWithPendingWrites();
+     if (client_writes > 0) server.el_iteration_active = true;
+@@ -3119,6 +3126,7 @@ void initServer(void) {
+     server.pending_push_messages = listCreate();
+     server.clients_waiting_acks = listCreate();
+     server.get_ack_from_replicas = 0;
++    server.repl_fack_wait_offset = -1;
+     server.paused_actions = 0;
+     memset(server.client_pause_per_purpose, 0, sizeof(server.client_pause_per_purpose));
+     server.postponed_clients = listCreate();
+diff --git a/src/server.h b/src/server.h
+index f192d69ba..412873ab1 100644
+--- a/src/server.h
++++ b/src/server.h
+@@ -2348,6 +2348,7 @@ struct valkeyServer {
+                                            * when it receives an error on the replication stream */
+     int repl_ignore_disk_write_error;     /* Configures whether replicas panic when unable to
+                                            * persist writes to AOF. */
++    long long repl_fack_wait_offset;      /* Send an ACK once fsynced_reploff reaches this, -1 if none. */
+ 
+     int repl_compression_advertised;             /* Compression algorithm advertised in the current upstream
+                                                   * handshake, or REPL_COMPRESSION_CAPA_UNKNOWN before REPLCONF capa. */
+@@ -3463,6 +3464,7 @@ void freeReplicaReferencedReplBuffer(client *replica);
+ void replicationFeedMonitors(client *c, list *monitors, int dictid, robj **argv, int argc);
+ void updateReplicasWaitingBgsave(int bgsaveerr, int type);
+ void replicationCron(void);
++void replicationSendAck(void);
+ void replicationStartPendingFork(void);
+ void replicationHandlePrimaryDisconnection(void);
+ void replicationCachePrimary(client *c);

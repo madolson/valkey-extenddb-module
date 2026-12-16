@@ -1,0 +1,14 @@
+# Follow-up matrix (stage followup-matrix). label backend[@branch] durability workloads
+# Every Valkey backend runs ~/ext-valkey/deps-phrange/bin/valkey-server (XV_VALKEY_SERVER, recorded in meta.json).
+everysec      hash-functions@option/hash-functions            everysec    all
+everysec      hash-functions-eval@option/hash-functions-eval  everysec    all
+everysec      pathhash@option/pathhash                        everysec    all
+everysec      pathhash-range@option/pathhash-range            everysec    all
+everysec      rust-module@option/rust-module                  everysec    all
+always        hash-functions@option/hash-functions            always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        hash-functions-eval@option/hash-functions-eval  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        pathhash@option/pathhash                        always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        pathhash-range@option/pathhash-range            always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+always        rust-module@option/rust-module                  always      kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+# drift: hash-functions again at the end (point writes, reads, ranges, transactions)
+drift-last    hash-functions@option/hash-functions            everysec    kv/putitem-1kb,kv/getitem-1kb,query/pk-range,txn/twi-hotset

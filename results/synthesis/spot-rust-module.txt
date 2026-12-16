@@ -1,0 +1,27 @@
+## rust-module binary ca71c425431f extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ok': 20, 'ConditionalCheckFailedException': 300}
+PASS reverse BETWEEN Query Limit 5: ['040', '039', '038', '037', '036'] LEK={'S': '036'}
+## key types
+     22 none
+      1 xvddbpart
+$ valkey-cli MODULE LIST
+name
+xvddb
+ver
+1
+path
+/home/matolson/ext-valkey/wt/matrix-rust-module/target/release/libxv_ddb_module.so
+args
+
+name
+lua
+ver
+1
+$ valkey-cli DDB.NOSUCH x
+ERR unknown command 'DDB.NOSUCH', with args beginning with: 'x' 
+
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=16811,fd=3))
+127.0.0.1:20811 users:(("valkey-server",pid=16774,fd=9))
+[::1]:20811 users:(("valkey-server",pid=16774,fd=10))

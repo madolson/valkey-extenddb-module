@@ -1,0 +1,12 @@
+$ cargo tree -p extenddb-storage-valkey -e normal --prefix none | grep -E "^(extenddb|valkey|xv)" | sort -u
+extenddb-auth v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3)
+extenddb-auth v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3) (*)
+extenddb-cache v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3)
+extenddb-core v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3)
+extenddb-core v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3) (*)
+extenddb-storage v1.0.0 (https://github.com/ExtendDB/extenddb?rev=5252eda31124c878e2b44d167cdfcb3e8bd0d1df#5252eda3)
+extenddb-storage-valkey v0.1.0 (/local/home/matolson/ext-valkey/wt/module-native/crates/storage-valkey)
+xv-ddb-proto v0.1.0 (/local/home/matolson/ext-valkey/wt/module-native/crates/xv-ddb-proto)
+
+$ cargo tree -p extenddb-storage-valkey -e normal | grep -ci -E "sqlite|sqlx|postgres|mongodb|scylla|cassandra"
+0

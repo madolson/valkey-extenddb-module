@@ -1,0 +1,8 @@
+stock     everysec cx           n= 2000 p50=     52.4us p99=     90.5us max=    376.4us wall=  0.11s acked_numlocal>=1=- fdatasync=1 fsync=0
+stock     everysec cx+waitaof   n=  300 p50=  64586.7us p99= 201629.2us max= 302485.5us wall= 20.14s acked_numlocal>=1=300 fdatasync=21 fsync=0
+patched   everysec cx           n= 2000 p50=     57.6us p99=     89.9us max=  17550.0us wall=  0.17s acked_numlocal>=1=- fdatasync=1 fsync=0
+patched   everysec cx+waitaof   n=  300 p50=1006737.1us p99=1107820.1us max=1206787.0us wall=301.10s acked_numlocal>=1=300 fdatasync=300 fsync=0
+stock     always   cx           n= 2000 p50=  34037.3us p99= 196022.9us max= 314361.5us wall= 82.02s acked_numlocal>=1=- fdatasync=2000 fsync=0
+stock     always   cx+waitaof   n= 1000 p50=  35892.1us p99= 168797.0us max= 276710.8us wall= 41.92s acked_numlocal>=1=1000 fdatasync=1000 fsync=0
+patched   always   cx           n= 2000 p50=  37813.4us p99= 184549.2us max= 344081.3us wall= 81.13s acked_numlocal>=1=- fdatasync=2000 fsync=0
+patched   always   cx+waitaof   n= 1000 p50=  35492.5us p99= 290895.4us max= 457120.8us wall= 44.29s acked_numlocal>=1=1000 fdatasync=1000 fsync=0

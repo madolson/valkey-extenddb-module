@@ -1,0 +1,16 @@
+>>> [10:49:56] search: worktree of origin/option/search at /home/matolson/ext-valkey/wt/matrix-search
+>>> [10:49:56] search: building valkey-extenddb at 9b102c059bab09bda3674b48237387d1a7ce6d42
+>>> [11:15:11] search: done
+# Matrix (full, durability everysec)
+
+| Workload | search |
+|---|---|
+| cond/put-contention | >= 12000 |
+| gsi/query | >= 800 |
+| kv/getitem-1kb | >= 32000 |
+| kv/mixed-rw | >= 32000 |
+| kv/putitem-1kb | >= 14000 |
+| kv/updateitem-1kb | >= 8500 |
+| query/pk-range | 600 |
+| scan/full | 0.6 |
+| txn/twi-hotset | >= 2400 |

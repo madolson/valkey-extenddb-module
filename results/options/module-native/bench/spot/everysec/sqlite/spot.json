@@ -1,0 +1,7 @@
+{
+  "backend": "sqlite",
+  "rate": 3500,
+  "secs": 30,
+  "durability": "everysec",
+  "binary_sha256_prefix": "c74726d0be00386e"
+}

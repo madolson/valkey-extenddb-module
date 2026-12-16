@@ -1,0 +1,7 @@
+# mutant: snap::before_write call removed from apply (crates/xv-ddb-module/src/lib.rs), i.e. no copy-on-write
+round 0: snapshot 19642 items, want 19500, missing 504, extra 646, changed 1027
+thread 'snapshot_is_the_table_at_open_under_concurrent_writes' (8572) panicked at crates/storage-valkey/tests/backup_native.rs:280:9:
+assertion `left == right` failed
+  left: (504, 646, 1027)
+ right: (0, 0, 0)
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.45s

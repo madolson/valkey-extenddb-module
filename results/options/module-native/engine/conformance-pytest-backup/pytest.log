@@ -1,0 +1,1018 @@
+=== Test target: extenddb ===
+  commit:              5252eda3
+  backend            = sqlite
+  EXTENDDB_TEST_ENDPOINT = https://localhost:21055
+  AWS_ACCESS_KEY_ID  = (will be provisioned)
+
+=== Health check: https://localhost:21055/health ===
+  ✓ Server and its backup store are healthy (0s)
+=== Provisioning test credentials ===
+# account 123456789012: created
+# user test-user: created
+# access key created: AKIAEXTENDDB6VP3P727
+# policy full-access: attached
+# user java-test-user: created
+# java access key created: AKIAEXTENDDBJSLCRFJF
+  ✓ Credentials provisioned: AWS_ACCESS_KEY_ID=AKIAEXTENDDB6VP3P727
+  ✓ Java truststore created: /tmp/tmp.Fj2wSpEliT.jks
+[2m2026-11-26T00:34:42.732336Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=control_plane_delay_seconds, value=0.05
+control_plane_delay_seconds = 0.05
+  ✓ control_plane_delay_seconds set to 0.05
+[2m2026-11-26T00:34:42.737264Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=index_propagation_delay_ms, value=0
+index_propagation_delay_ms = 0
+  ✓ index_propagation_delay_ms set to 0
+[2m2026-11-26T00:34:42.741833Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=throttling_enabled, value=true
+throttling_enabled = true
+  ✓ throttling_enabled set to true
+[2m2026-11-26T00:34:42.747229Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=allow_credential_import, value=true
+allow_credential_import = true
+  ✓ allow_credential_import set to true
+
+=== Pytest → discussions/test-pytest-5252eda3.txt ===
+  endpoint: https://localhost:21055
+  AWS_ACCESS_KEY_ID: AKIAEXTENDDB6VP3P727
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /home/matolson/ext-valkey/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /local/home/matolson/ext-valkey/state/bench-core/run-gjSD1D/extenddb-src
+configfile: pytest.ini
+plugins: cov-7.1.0, xdist-3.8.0
+created: 1/1 worker
+1 worker [104 items]
+
+scheduling tests via LoadFileScheduling
+
+tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[S] 
+[gw0] [  0%] PASSED tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[S] 
+tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[N] 
+[gw0] [  1%] PASSED tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[N] 
+tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[B] 
+[gw0] [  2%] PASSED tests/test_backup_restore_fidelity.py::test_restore_hash_only_table[B] 
+tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[S] 
+[gw0] [  3%] PASSED tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[S] 
+tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[N] 
+[gw0] [  4%] PASSED tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[N] 
+tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[B] 
+[gw0] [  5%] PASSED tests/test_backup_restore_fidelity.py::test_restore_composite_key_table[B] 
+tests/test_backup_restore_fidelity.py::test_restore_preserves_indexes_and_provisioned_throughput 
+[gw0] [  6%] PASSED tests/test_backup_restore_fidelity.py::test_restore_preserves_indexes_and_provisioned_throughput 
+tests/test_backup_restore_fidelity.py::test_restore_normalizes_stale_throughput_after_on_demand_switch 
+[gw0] [  7%] PASSED tests/test_backup_restore_fidelity.py::test_restore_normalizes_stale_throughput_after_on_demand_switch 
+tests/test_backup_restore_fidelity.py::test_restore_override_pay_per_request_to_provisioned 
+[gw0] [  8%] PASSED tests/test_backup_restore_fidelity.py::test_restore_override_pay_per_request_to_provisioned 
+tests/test_backup_restore_fidelity.py::test_restore_override_provisioned_to_pay_per_request 
+[gw0] [  9%] PASSED tests/test_backup_restore_fidelity.py::test_restore_override_provisioned_to_pay_per_request 
+tests/test_backup_restore_fidelity.py::test_provisioned_restore_override_requiring_gsi_override_leaves_no_target 
+[gw0] [ 10%] PASSED tests/test_backup_restore_fidelity.py::test_provisioned_restore_override_requiring_gsi_override_leaves_no_target 
+tests/test_backup_restore_fidelity.py::test_restore_response_arrives_before_its_copy_finishes 
+[gw0] [ 11%] PASSED tests/test_backup_restore_fidelity.py::test_restore_response_arrives_before_its_copy_finishes 
+tests/test_backup_restore_fidelity.py::test_restore_survives_a_client_that_disconnects_before_the_response 
+[gw0] [ 12%] PASSED tests/test_backup_restore_fidelity.py::test_restore_survives_a_client_that_disconnects_before_the_response 
+tests/test_backup_restore_fidelity.py::test_first_read_after_active_succeeds 
+[gw0] [ 13%] PASSED tests/test_backup_restore_fidelity.py::test_first_read_after_active_succeeds 
+tests/test_backup_restore_fidelity.py::test_create_backup_of_a_creating_table_is_table_not_found 
+[gw0] [ 14%] PASSED tests/test_backup_restore_fidelity.py::test_create_backup_of_a_creating_table_is_table_not_found 
+tests/test_backup_restore_fidelity.py::test_restore_into_a_creating_target_and_a_second_restore_of_its_backup_are_refused 
+[gw0] [ 15%] PASSED tests/test_backup_restore_fidelity.py::test_restore_into_a_creating_target_and_a_second_restore_of_its_backup_are_refused 
+tests/test_backup_restore_fidelity.py::test_target_and_backup_are_held_while_the_copy_runs 
+[gw0] [ 16%] PASSED tests/test_backup_restore_fidelity.py::test_target_and_backup_are_held_while_the_copy_runs 
+tests/test_backup_restore_fidelity.py::test_describe_backup_reports_the_source_table_features 
+[gw0] [ 17%] PASSED tests/test_backup_restore_fidelity.py::test_describe_backup_reports_the_source_table_features 
+tests/test_backup_restore_fidelity.py::test_describe_backup_reports_provisioned_throughput_and_sse 
+[gw0] [ 18%] PASSED tests/test_backup_restore_fidelity.py::test_describe_backup_reports_provisioned_throughput_and_sse 
+tests/test_backup_restore_fidelity.py::test_list_backups_pages_with_limit 
+[gw0] [ 19%] PASSED tests/test_backup_restore_fidelity.py::test_list_backups_pages_with_limit 
+tests/test_backup_restore_fidelity.py::test_list_backups_filters_on_backup_type_and_time_range 
+[gw0] [ 20%] PASSED tests/test_backup_restore_fidelity.py::test_list_backups_filters_on_backup_type_and_time_range 
+tests/test_backup_restore_fidelity.py::test_restore_into_an_existing_name_is_table_already_exists 
+[gw0] [ 21%] PASSED tests/test_backup_restore_fidelity.py::test_restore_into_an_existing_name_is_table_already_exists 
+tests/test_backup_restore_fidelity.py::test_backup_arn_shape_and_account_are_checked 
+[gw0] [ 22%] PASSED tests/test_backup_restore_fidelity.py::test_backup_arn_shape_and_account_are_checked 
+tests/test_backup_restore_fidelity.py::test_empty_index_overrides_restore_no_indexes_and_sse_override_is_applied 
+[gw0] [ 23%] PASSED tests/test_backup_restore_fidelity.py::test_empty_index_overrides_restore_no_indexes_and_sse_override_is_applied 
+tests/test_backup_restore_fidelity.py::test_index_overrides_listing_the_backups_indexes_restore_them[PROVISIONED] 
+[gw0] [ 24%] PASSED tests/test_backup_restore_fidelity.py::test_index_overrides_listing_the_backups_indexes_restore_them[PROVISIONED] 
+tests/test_backup_restore_fidelity.py::test_index_overrides_listing_the_backups_indexes_restore_them[PAY_PER_REQUEST] 
+[gw0] [ 25%] PASSED tests/test_backup_restore_fidelity.py::test_index_overrides_listing_the_backups_indexes_restore_them[PAY_PER_REQUEST] 
+tests/test_backup_restore_fidelity.py::test_on_demand_throughput_override_is_applied 
+[gw0] [ 25%] PASSED tests/test_backup_restore_fidelity.py::test_on_demand_throughput_override_is_applied 
+tests/test_backup_restore_fidelity.py::test_vector_table_backup_refused_in_catalog_and_restored_from_store 
+[gw0] [ 26%] SKIPPED tests/test_backup_restore_fidelity.py::test_vector_table_backup_refused_in_catalog_and_restored_from_store 
+tests/test_backup_restore_fidelity.py::test_update_table_on_a_restored_table_reports_no_restore_summary 
+[gw0] [ 27%] PASSED tests/test_backup_restore_fidelity.py::test_update_table_on_a_restored_table_reports_no_restore_summary 
+tests/test_backup_restore_fidelity.py::test_a_provisioned_gsi_without_throughput_restores_with_the_table_throughput 
+[gw0] [ 28%] PASSED tests/test_backup_restore_fidelity.py::test_a_provisioned_gsi_without_throughput_restores_with_the_table_throughput 
+tests/test_backup_restore_fidelity.py::test_backup_and_table_names_are_validated 
+[gw0] [ 29%] PASSED tests/test_backup_restore_fidelity.py::test_backup_and_table_names_are_validated 
+tests/test_backup_restore_fidelity.py::test_backup_arn_shapes_the_service_refuses_and_trims 
+[gw0] [ 30%] PASSED tests/test_backup_restore_fidelity.py::test_backup_arn_shapes_the_service_refuses_and_trims 
+tests/test_backup_restore_fidelity.py::test_list_backups_cursor_and_time_range_are_checked 
+[gw0] [ 31%] PASSED tests/test_backup_restore_fidelity.py::test_list_backups_cursor_and_time_range_are_checked 
+tests/test_backup_restore_fidelity.py::test_create_backup_of_a_missing_table_is_table_not_found 
+[gw0] [ 32%] PASSED tests/test_backup_restore_fidelity.py::test_create_backup_of_a_missing_table_is_table_not_found 
+tests/test_backup_restore_fidelity.py::test_delete_backup_answers_the_full_description_deleted 
+[gw0] [ 33%] PASSED tests/test_backup_restore_fidelity.py::test_delete_backup_answers_the_full_description_deleted 
+tests/test_backup_restore_fidelity.py::test_create_backup_accepts_the_table_arn 
+[gw0] [ 34%] PASSED tests/test_backup_restore_fidelity.py::test_create_backup_accepts_the_table_arn 
+tests/test_backup_restore_fidelity.py::test_table_class_is_not_restored 
+[gw0] [ 35%] PASSED tests/test_backup_restore_fidelity.py::test_table_class_is_not_restored 
+tests/test_authz_cross_account.py::test_other_account_answer_depends_on_operation_and_account[no-policy] 
+[gw0] [ 36%] PASSED tests/test_authz_cross_account.py::test_other_account_answer_depends_on_operation_and_account[no-policy] 
+tests/test_authz_cross_account.py::test_other_account_answer_depends_on_operation_and_account[admin] 
+[gw0] [ 37%] PASSED tests/test_authz_cross_account.py::test_other_account_answer_depends_on_operation_and_account[admin] 
+tests/test_authz_cross_account.py::test_tables_in_more_than_one_account_are_refused[no-policy] 
+[gw0] [ 38%] PASSED tests/test_authz_cross_account.py::test_tables_in_more_than_one_account_are_refused[no-policy] 
+tests/test_authz_cross_account.py::test_tables_in_more_than_one_account_are_refused[admin] 
+[gw0] [ 39%] PASSED tests/test_authz_cross_account.py::test_tables_in_more_than_one_account_are_refused[admin] 
+tests/test_authz_cross_account.py::test_shape_checks_run_before_a_known_accounts_denial 
+[gw0] [ 40%] PASSED tests/test_authz_cross_account.py::test_shape_checks_run_before_a_known_accounts_denial 
+tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[no-policy-account-exists] 
+[gw0] [ 41%] PASSED tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[no-policy-account-exists] 
+tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[no-policy-no-such-account] 
+[gw0] [ 42%] PASSED tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[no-policy-no-such-account] 
+tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[admin-account-exists] 
+[gw0] [ 43%] PASSED tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[admin-account-exists] 
+tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[admin-no-such-account] 
+[gw0] [ 44%] PASSED tests/test_authz_cross_account.py::test_stream_arn_holding_another_kind_of_arn_is_invalid[admin-no-such-account] 
+tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[no-policy-account-exists] 
+[gw0] [ 45%] PASSED tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[no-policy-account-exists] 
+tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[no-policy-no-such-account] 
+[gw0] [ 46%] PASSED tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[no-policy-no-such-account] 
+tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[admin-account-exists] 
+[gw0] [ 47%] PASSED tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[admin-account-exists] 
+tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[admin-no-such-account] 
+[gw0] [ 48%] PASSED tests/test_authz_cross_account.py::test_respelled_stream_arn_in_another_account[admin-no-such-account] 
+tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[no-policy-account-exists] 
+[gw0] [ 49%] PASSED tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[no-policy-account-exists] 
+tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[no-policy-no-such-account] 
+[gw0] [ 50%] PASSED tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[no-policy-no-such-account] 
+tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[admin-account-exists] 
+[gw0] [ 50%] PASSED tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[admin-account-exists] 
+tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[admin-no-such-account] 
+[gw0] [ 51%] PASSED tests/test_authz_cross_account.py::test_stream_arn_in_another_account_in_a_tag_operation[admin-no-such-account] 
+tests/test_authz_cross_account.py::test_tag_operations_match_the_arn_as_written 
+[gw0] [ 52%] PASSED tests/test_authz_cross_account.py::test_tag_operations_match_the_arn_as_written 
+tests/test_authz_cross_account.py::test_import_table_name_is_read_as_a_name 
+[gw0] [ 53%] PASSED tests/test_authz_cross_account.py::test_import_table_name_is_read_as_a_name 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_delete_backup_deny_blocks 
+[gw0] [ 54%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_delete_backup_deny_blocks 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_backup_wildcard_with_table_blocks 
+[gw0] [ 55%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_backup_wildcard_with_table_blocks 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_backup_wildcard_no_table_blocks 
+[gw0] [ 56%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_backup_wildcard_no_table_blocks 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_allow_backup_wildcard_with_table_permits 
+[gw0] [ 57%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_allow_backup_wildcard_with_table_permits 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_allow_bare_table_denies 
+[gw0] [ 58%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_allow_bare_table_denies 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_bare_table_permits 
+[gw0] [ 59%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_list_backups_deny_bare_table_permits 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_ops_on_backup_arn_rejected 
+[gw0] [ 60%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_ops_on_backup_arn_rejected 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_backup_operations_see_no_resource_tags 
+[gw0] [ 61%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_backup_operations_see_no_resource_tags 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_cross_account_is_access_denied_for_every_principal 
+[gw0] [ 62%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_cross_account_is_access_denied_for_every_principal 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_cross_account_index_and_backup_arns_are_access_denied 
+[gw0] [ 63%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_tag_cross_account_index_and_backup_arns_are_access_denied 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_restore_from_backup_deny_target_item_action_blocks 
+[gw0] [ 64%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_restore_from_backup_deny_target_item_action_blocks 
+tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_restore_to_point_in_time_is_refused_before_authorization 
+[gw0] [ 65%] PASSED tests/test_authz_resource_arn.py::TestExplicitDenyOnResourceArn::test_restore_to_point_in_time_is_refused_before_authorization 
+tests/test_authz_resource_arn.py::TestArnKindValidationMessages::test_describe_backup_wrong_kind_is_invalid_backup_arn 
+[gw0] [ 66%] PASSED tests/test_authz_resource_arn.py::TestArnKindValidationMessages::test_describe_backup_wrong_kind_is_invalid_backup_arn 
+tests/test_authz_resource_arn.py::TestArnKindValidationMessages::test_delete_backup_table_arn_is_invalid_backup_arn 
+[gw0] [ 67%] PASSED tests/test_authz_resource_arn.py::TestArnKindValidationMessages::test_delete_backup_table_arn_is_invalid_backup_arn 
+tests/test_cross_account_isolation.py::TestAccountLifecycle::test_delete_account_rejects_existing_table 
+[gw0] [ 68%] FAILED tests/test_cross_account_isolation.py::TestAccountLifecycle::test_delete_account_rejects_existing_table 
+tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_tables_invisible_to_bob 
+[gw0] [ 69%] FAILED tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_tables_invisible_to_bob 
+tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_same_name_tables_coexist_independently 
+[gw0] [ 70%] FAILED tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_same_name_tables_coexist_independently 
+tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_cannot_read_bob_items 
+[gw0] [ 71%] FAILED tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_cannot_read_bob_items 
+tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_cannot_write_to_bob_table 
+[gw0] [ 72%] FAILED tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_alice_cannot_write_to_bob_table 
+tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_delete_in_one_account_does_not_affect_other 
+[gw0] [ 73%] FAILED tests/test_cross_account_isolation.py::TestDataPlaneIsolation::test_delete_in_one_account_does_not_affect_other 
+tests/test_cross_account_isolation.py::TestConsoleIsolation::test_alice_console_does_not_show_bob_account 
+[gw0] [ 74%] FAILED tests/test_cross_account_isolation.py::TestConsoleIsolation::test_alice_console_does_not_show_bob_account 
+tests/test_cross_account_isolation.py::TestConsoleIsolation::test_bob_console_does_not_show_alice_account 
+[gw0] [ 75%] PASSED tests/test_cross_account_isolation.py::TestConsoleIsolation::test_bob_console_does_not_show_alice_account 
+tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_shard_iterator_only_returns_owning_account_records 
+[gw0] [ 75%] PASSED tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_shard_iterator_only_returns_owning_account_records 
+tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_metrics_endpoint_requires_admin_auth 
+[gw0] [ 76%] PASSED tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_metrics_endpoint_requires_admin_auth 
+tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_console_metrics_data_requires_session 
+[gw0] [ 77%] PASSED tests/test_cross_account_isolation.py::TestStreamAccountScoping::test_console_metrics_data_requires_session 
+tests/test_continuous_backups.py::test_describe_continuous_backups_reports_recovery_disabled 
+[gw0] [ 78%] PASSED tests/test_continuous_backups.py::test_describe_continuous_backups_reports_recovery_disabled 
+tests/test_continuous_backups.py::test_enable_point_in_time_recovery_is_refused 
+[gw0] [ 79%] PASSED tests/test_continuous_backups.py::test_enable_point_in_time_recovery_is_refused 
+tests/test_continuous_backups.py::test_disable_point_in_time_recovery_reports_disabled 
+[gw0] [ 80%] PASSED tests/test_continuous_backups.py::test_disable_point_in_time_recovery_reports_disabled 
+tests/test_continuous_backups.py::test_a_missing_table_on_the_continuous_backups_operations 
+[gw0] [ 81%] PASSED tests/test_continuous_backups.py::test_a_missing_table_on_the_continuous_backups_operations 
+tests/test_continuous_backups.py::test_the_recovery_specification_is_required_before_the_table_is_looked_up 
+[gw0] [ 82%] PASSED tests/test_continuous_backups.py::test_the_recovery_specification_is_required_before_the_table_is_looked_up 
+tests/test_continuous_backups.py::test_a_missing_table_name_member_is_the_required_parameter_text 
+[gw0] [ 83%] PASSED tests/test_continuous_backups.py::test_a_missing_table_name_member_is_the_required_parameter_text 
+tests/test_continuous_backups.py::test_an_empty_table_name_is_refused_before_the_table_is_looked_up 
+[gw0] [ 84%] PASSED tests/test_continuous_backups.py::test_an_empty_table_name_is_refused_before_the_table_is_looked_up 
+tests/test_continuous_backups.py::test_the_recovery_flag_as_the_string_false_disables 
+[gw0] [ 85%] PASSED tests/test_continuous_backups.py::test_the_recovery_flag_as_the_string_false_disables 
+tests/test_continuous_backups.py::test_every_restore_gets_the_refusal 
+[gw0] [ 86%] PASSED tests/test_continuous_backups.py::test_every_restore_gets_the_refusal 
+tests/test_mongodb_backup_restore.py::test_restore_pay_per_request_preserves_on_demand_billing 
+[gw0] [ 87%] SKIPPED tests/test_mongodb_backup_restore.py::test_restore_pay_per_request_preserves_on_demand_billing 
+tests/test_mongodb_backup_restore.py::test_restore_preserves_provisioned_throughput_and_secondary_indexes 
+[gw0] [ 88%] SKIPPED tests/test_mongodb_backup_restore.py::test_restore_preserves_provisioned_throughput_and_secondary_indexes 
+tests/test_mongodb_backup_restore.py::test_restore_legacy_backup_falls_back_and_populates_lsi 
+[gw0] [ 89%] SKIPPED tests/test_mongodb_backup_restore.py::test_restore_legacy_backup_falls_back_and_populates_lsi 
+tests/test_mongodb_backup_restore.py::test_a_vector_manifest_is_refused_before_any_table 
+[gw0] [ 90%] SKIPPED tests/test_mongodb_backup_restore.py::test_a_vector_manifest_is_refused_before_any_table 
+tests/test_mongodb_backup_restore.py::test_a_sort_key_beyond_decimal128_fails_the_restore 
+[gw0] [ 91%] SKIPPED tests/test_mongodb_backup_restore.py::test_a_sort_key_beyond_decimal128_fails_the_restore 
+tests/test_mongodb_backup_restore.py::test_a_non_key_number_of_38_digits_restores_intact 
+[gw0] [ 92%] SKIPPED tests/test_mongodb_backup_restore.py::test_a_non_key_number_of_38_digits_restores_intact 
+tests/test_auth_permissions.py::TestCrossAccountIsolation::test_cross_account_table_invisible 
+[gw0] [ 93%] PASSED tests/test_auth_permissions.py::TestCrossAccountIsolation::test_cross_account_table_invisible 
+tests/test_auth_permissions.py::TestBackupAuthorization::test_list_backups_is_authorized_on_the_backup_wildcard 
+[gw0] [ 94%] PASSED tests/test_auth_permissions.py::TestBackupAuthorization::test_list_backups_is_authorized_on_the_backup_wildcard 
+tests/test_auth_permissions.py::TestBackupAuthorization::test_restore_needs_the_item_actions_on_the_target 
+[gw0] [ 95%] PASSED tests/test_auth_permissions.py::TestBackupAuthorization::test_restore_needs_the_item_actions_on_the_target 
+tests/test_auth_permissions.py::TestBackupAuthorization::test_an_existing_target_is_evaluated_with_its_tags 
+[gw0] [ 96%] PASSED tests/test_auth_permissions.py::TestBackupAuthorization::test_an_existing_target_is_evaluated_with_its_tags 
+tests/test_idempotency_account_scope.py::test_cross_account_same_token_same_payload_not_deduped 
+[gw0] [ 97%] PASSED tests/test_idempotency_account_scope.py::test_cross_account_same_token_same_payload_not_deduped 
+tests/test_idempotency_account_scope.py::test_cross_account_same_token_different_payload_not_rejected 
+[gw0] [ 98%] PASSED tests/test_idempotency_account_scope.py::test_cross_account_same_token_different_payload_not_rejected 
+tests/test_abac.py::TestBackupResourceTags::test_tagging_a_backup_is_refused_and_grants_nothing 
+[gw0] [ 99%] PASSED tests/test_abac.py::TestBackupResourceTags::test_tagging_a_backup_is_refused_and_grants_nothing 
+tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description 
+[gw0] [100%] FAILED tests/test_table_operations.py::TestDeleteTable::test_delete_of_a_deleting_table_returns_its_description 
+
+=================================== FAILURES ===================================
+_______ TestAccountLifecycle.test_delete_account_rejects_existing_table ________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestAccountLifecycle object at 0x7f15a3e6bbf0>
+alice_env = (<botocore.client.DynamoDB object at 0x7f15a165a9f0>, '142849582919')
+mgmt = <management_helpers.ManagementClient object at 0x7f15a38739e0>
+
+    def test_delete_account_rejects_existing_table(self, alice_env, mgmt):
+        client, account_id = alice_env
+        table_name = f"account-delete-{uuid.uuid4().hex[:8]}"
+        client.create_table(
+            TableName=table_name,
+            KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+            AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+            BillingMode="PAY_PER_REQUEST",
+        )
+        wait_for_active(client, table_name)
+    
+        try:
+            response = mgmt.delete_account(account_id)
+>           assert response.status_code == 409, response.text
+E           AssertionError: 
+E           assert 204 == 409
+E            +  where 204 = <Response [204]>.status_code
+
+tests/test_cross_account_isolation.py:89: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_cross_account_isolation.TestAccountLifecycle object at 0x7f15a3e6bbf0>
+alice_env = (<botocore.client.DynamoDB object at 0x7f15a165a9f0>, '142849582919')
+mgmt = <management_helpers.ManagementClient object at 0x7f15a38739e0>
+
+    def test_delete_account_rejects_existing_table(self, alice_env, mgmt):
+        client, account_id = alice_env
+        table_name = f"account-delete-{uuid.uuid4().hex[:8]}"
+        client.create_table(
+            TableName=table_name,
+            KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+            AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+            BillingMode="PAY_PER_REQUEST",
+        )
+        wait_for_active(client, table_name)
+    
+        try:
+            response = mgmt.delete_account(account_id)
+            assert response.status_code == 409, response.text
+            assert "existing tables" in response.text.lower()
+        finally:
+>           client.delete_table(TableName=table_name)
+
+tests/test_cross_account_isolation.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <botocore.client.DynamoDB object at 0x7f15a165a9f0>
+operation_name = 'DeleteTable'
+api_params = {'TableName': 'account-delete-bfe46f19'}
+
+    @with_current_context()
+    def _make_api_call(self, operation_name, api_params):
+        operation_model = self._service_model.operation_model(operation_name)
+        service_name = self._service_model.service_name
+        history_recorder.record(
+            'API_CALL',
+            {
+                'service': service_name,
+                'operation': operation_name,
+                'params': api_params,
+            },
+        )
+        if operation_model.deprecated:
+            logger.debug(
+                'Warning: %s.%s() is deprecated', service_name, operation_name
+            )
+        # If the operation has the `auth` property and the client has a
+        # configured auth scheme preference, use both to compute the
+        # auth type. Otherwise, fallback to auth/auth_type resolution.
+        if operation_model.auth and self.meta.config.auth_scheme_preference:
+            preferred_schemes = self.meta.config.auth_scheme_preference.split(
+                ','
+            )
+            auth_type = resolve_auth_scheme_preference(
+                preferred_schemes, operation_model.auth
+            )
+        else:
+            auth_type = operation_model.resolved_auth_type
+        request_context = {
+            'client_region': self.meta.region_name,
+            'client_config': self.meta.config,
+            'has_streaming_input': operation_model.has_streaming_input,
+            'auth_type': auth_type,
+            'unsigned_payload': operation_model.unsigned_payload,
+            'auth_options': self._service_model.metadata.get('auth'),
+        }
+    
+        api_params = self._emit_api_params(
+            api_params=api_params,
+            operation_model=operation_model,
+            context=request_context,
+        )
+        (
+            endpoint_url,
+            additional_headers,
+            properties,
+        ) = self._resolve_endpoint_ruleset(
+            operation_model, api_params, request_context
+        )
+        if properties:
+            # Pass arbitrary endpoint info with the Request
+            # for use during construction.
+            request_context['endpoint_properties'] = properties
+        request_dict = self._convert_to_request_dict(
+            api_params=api_params,
+            operation_model=operation_model,
+            endpoint_url=endpoint_url,
+            context=request_context,
+            headers=additional_headers,
+        )
+        resolve_checksum_context(request_dict, operation_model, api_params)
+    
+        service_id = self._service_model.service_id.hyphenize()
+        handler, event_response = self.meta.events.emit_until_response(
+            f'before-call.{service_id}.{operation_name}',
+            model=operation_model,
+            params=request_dict,
+            request_signer=self._request_signer,
+            context=request_context,
+        )
+    
+        if event_response is not None:
+            http, parsed_response = event_response
+        else:
+            maybe_compress_request(
+                self.meta.config, request_dict, operation_model
+            )
+            apply_request_checksum(request_dict)
+            http, parsed_response = self._make_request(
+                operation_model, request_dict, request_context
+            )
+    
+        self.meta.events.emit(
+            f'after-call.{service_id}.{operation_name}',
+            http_response=http,
+            parsed=parsed_response,
+            model=operation_model,
+            context=request_context,
+        )
+    
+        if http.status_code >= 300:
+            error_info = parsed_response.get("Error", {})
+            error_code = request_context.get(
+                'error_code_override'
+            ) or error_info.get("Code")
+            error_class = self.exceptions.from_code(error_code)
+>           raise error_class(parsed_response, operation_name)
+E           botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the DeleteTable operation: The security token included in the request is invalid.
+
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:1094: ClientError
+__________ TestDataPlaneIsolation.test_alice_tables_invisible_to_bob ___________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestDataPlaneIsolation object at 0x7f15a3e6b710>
+
+    def test_alice_tables_invisible_to_bob(self):
+        """Tables created by alice do not appear in bob's ListTables."""
+        table = f"iso-{uuid.uuid4().hex[:8]}"
+        try:
+>           self.alice.create_table(
+                TableName=table,
+                AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+                KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                BillingMode="PAY_PER_REQUEST",
+            )
+
+tests/test_cross_account_isolation.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <botocore.client.DynamoDB object at 0x7f15a165a9f0>
+operation_name = 'CreateTable'
+api_params = {'AttributeDefinitions': [{'AttributeName': 'pk', 'AttributeType': 'S'}], 'BillingMode': 'PAY_PER_REQUEST', 'KeySchema': [{'AttributeName': 'pk', 'KeyType': 'HASH'}], 'TableName': 'iso-590455d5'}
+
+    @with_current_context()
+    def _make_api_call(self, operation_name, api_params):
+        operation_model = self._service_model.operation_model(operation_name)
+        service_name = self._service_model.service_name
+        history_recorder.record(
+            'API_CALL',
+            {
+                'service': service_name,
+                'operation': operation_name,
+                'params': api_params,
+            },
+        )
+        if operation_model.deprecated:
+            logger.debug(
+                'Warning: %s.%s() is deprecated', service_name, operation_name
+            )
+        # If the operation has the `auth` property and the client has a
+        # configured auth scheme preference, use both to compute the
+        # auth type. Otherwise, fallback to auth/auth_type resolution.
+        if operation_model.auth and self.meta.config.auth_scheme_preference:
+            preferred_schemes = self.meta.config.auth_scheme_preference.split(
+                ','
+            )
+            auth_type = resolve_auth_scheme_preference(
+                preferred_schemes, operation_model.auth
+            )
+        else:
+            auth_type = operation_model.resolved_auth_type
+        request_context = {
+            'client_region': self.meta.region_name,
+            'client_config': self.meta.config,
+            'has_streaming_input': operation_model.has_streaming_input,
+            'auth_type': auth_type,
+            'unsigned_payload': operation_model.unsigned_payload,
+            'auth_options': self._service_model.metadata.get('auth'),
+        }
+    
+        api_params = self._emit_api_params(
+            api_params=api_params,
+            operation_model=operation_model,
+            context=request_context,
+        )
+        (
+            endpoint_url,
+            additional_headers,
+            properties,
+        ) = self._resolve_endpoint_ruleset(
+            operation_model, api_params, request_context
+        )
+        if properties:
+            # Pass arbitrary endpoint info with the Request
+            # for use during construction.
+            request_context['endpoint_properties'] = properties
+        request_dict = self._convert_to_request_dict(
+            api_params=api_params,
+            operation_model=operation_model,
+            endpoint_url=endpoint_url,
+            context=request_context,
+            headers=additional_headers,
+        )
+        resolve_checksum_context(request_dict, operation_model, api_params)
+    
+        service_id = self._service_model.service_id.hyphenize()
+        handler, event_response = self.meta.events.emit_until_response(
+            f'before-call.{service_id}.{operation_name}',
+            model=operation_model,
+            params=request_dict,
+            request_signer=self._request_signer,
+            context=request_context,
+        )
+    
+        if event_response is not None:
+            http, parsed_response = event_response
+        else:
+            maybe_compress_request(
+                self.meta.config, request_dict, operation_model
+            )
+            apply_request_checksum(request_dict)
+            http, parsed_response = self._make_request(
+                operation_model, request_dict, request_context
+            )
+    
+        self.meta.events.emit(
+            f'after-call.{service_id}.{operation_name}',
+            http_response=http,
+            parsed=parsed_response,
+            model=operation_model,
+            context=request_context,
+        )
+    
+        if http.status_code >= 300:
+            error_info = parsed_response.get("Error", {})
+            error_code = request_context.get(
+                'error_code_override'
+            ) or error_info.get("Code")
+            error_class = self.exceptions.from_code(error_code)
+>           raise error_class(parsed_response, operation_name)
+E           botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the CreateTable operation: The security token included in the request is invalid.
+
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:1094: ClientError
+______ TestDataPlaneIsolation.test_same_name_tables_coexist_independently ______
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestDataPlaneIsolation object at 0x7f15a3e6b110>
+
+    def test_same_name_tables_coexist_independently(self):
+        """Alice and bob can both create a table with the same name."""
+        table = f"shared-{uuid.uuid4().hex[:8]}"
+        try:
+>           self.alice.create_table(
+                TableName=table,
+                AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+                KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                BillingMode="PAY_PER_REQUEST",
+            )
+
+tests/test_cross_account_isolation.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <botocore.client.DynamoDB object at 0x7f15a165a9f0>
+operation_name = 'CreateTable'
+api_params = {'AttributeDefinitions': [{'AttributeName': 'pk', 'AttributeType': 'S'}], 'BillingMode': 'PAY_PER_REQUEST', 'KeySchema': [{'AttributeName': 'pk', 'KeyType': 'HASH'}], 'TableName': 'shared-6938215b'}
+
+    @with_current_context()
+    def _make_api_call(self, operation_name, api_params):
+        operation_model = self._service_model.operation_model(operation_name)
+        service_name = self._service_model.service_name
+        history_recorder.record(
+            'API_CALL',
+            {
+                'service': service_name,
+                'operation': operation_name,
+                'params': api_params,
+            },
+        )
+        if operation_model.deprecated:
+            logger.debug(
+                'Warning: %s.%s() is deprecated', service_name, operation_name
+            )
+        # If the operation has the `auth` property and the client has a
+        # configured auth scheme preference, use both to compute the
+        # auth type. Otherwise, fallback to auth/auth_type resolution.
+        if operation_model.auth and self.meta.config.auth_scheme_preference:
+            preferred_schemes = self.meta.config.auth_scheme_preference.split(
+                ','
+            )
+            auth_type = resolve_auth_scheme_preference(
+                preferred_schemes, operation_model.auth
+            )
+        else:
+            auth_type = operation_model.resolved_auth_type
+        request_context = {
+            'client_region': self.meta.region_name,
+            'client_config': self.meta.config,
+            'has_streaming_input': operation_model.has_streaming_input,
+            'auth_type': auth_type,
+            'unsigned_payload': operation_model.unsigned_payload,
+            'auth_options': self._service_model.metadata.get('auth'),
+        }
+    
+        api_params = self._emit_api_params(
+            api_params=api_params,
+            operation_model=operation_model,
+            context=request_context,
+        )
+        (
+            endpoint_url,
+            additional_headers,
+            properties,
+        ) = self._resolve_endpoint_ruleset(
+            operation_model, api_params, request_context
+        )
+        if properties:
+            # Pass arbitrary endpoint info with the Request
+            # for use during construction.
+            request_context['endpoint_properties'] = properties
+        request_dict = self._convert_to_request_dict(
+            api_params=api_params,
+            operation_model=operation_model,
+            endpoint_url=endpoint_url,
+            context=request_context,
+            headers=additional_headers,
+        )
+        resolve_checksum_context(request_dict, operation_model, api_params)
+    
+        service_id = self._service_model.service_id.hyphenize()
+        handler, event_response = self.meta.events.emit_until_response(
+            f'before-call.{service_id}.{operation_name}',
+            model=operation_model,
+            params=request_dict,
+            request_signer=self._request_signer,
+            context=request_context,
+        )
+    
+        if event_response is not None:
+            http, parsed_response = event_response
+        else:
+            maybe_compress_request(
+                self.meta.config, request_dict, operation_model
+            )
+            apply_request_checksum(request_dict)
+            http, parsed_response = self._make_request(
+                operation_model, request_dict, request_context
+            )
+    
+        self.meta.events.emit(
+            f'after-call.{service_id}.{operation_name}',
+            http_response=http,
+            parsed=parsed_response,
+            model=operation_model,
+            context=request_context,
+        )
+    
+        if http.status_code >= 300:
+            error_info = parsed_response.get("Error", {})
+            error_code = request_context.get(
+                'error_code_override'
+            ) or error_info.get("Code")
+            error_class = self.exceptions.from_code(error_code)
+>           raise error_class(parsed_response, operation_name)
+E           botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the CreateTable operation: The security token included in the request is invalid.
+
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:1094: ClientError
+___________ TestDataPlaneIsolation.test_alice_cannot_read_bob_items ____________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestDataPlaneIsolation object at 0x7f15a3e6a9f0>
+
+    def test_alice_cannot_read_bob_items(self):
+        """Alice cannot read items from bob's table (table doesn't exist in her namespace)."""
+        table = f"bob-only-{uuid.uuid4().hex[:8]}"
+        try:
+            self.bob.create_table(
+                TableName=table,
+                AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+                KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                BillingMode="PAY_PER_REQUEST",
+            )
+            wait_for_active(self.bob, table)
+            self.bob.put_item(
+                TableName=table,
+                Item={"pk": {"S": "secret"}, "data": {"S": "bob-private"}},
+            )
+    
+            # Alice tries to read from the same table name — should fail
+            # because the table doesn't exist in her account.
+            with pytest.raises(ClientError) as exc_info:
+                self.alice.get_item(
+                    TableName=table, Key={"pk": {"S": "secret"}}
+                )
+>           assert exc_info.value.response["Error"]["Code"] == "ResourceNotFoundException"
+E           AssertionError: assert 'UnrecognizedClientException' == 'ResourceNotFoundException'
+E             
+E             - ResourceNotFoundException
+E             + UnrecognizedClientException
+
+tests/test_cross_account_isolation.py:259: AssertionError
+_________ TestDataPlaneIsolation.test_alice_cannot_write_to_bob_table __________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestDataPlaneIsolation object at 0x7f15a3e6a330>
+
+    def test_alice_cannot_write_to_bob_table(self):
+        """Alice cannot write to a table that only exists in bob's account."""
+        table = f"bob-write-{uuid.uuid4().hex[:8]}"
+        try:
+            self.bob.create_table(
+                TableName=table,
+                AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+                KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                BillingMode="PAY_PER_REQUEST",
+            )
+            wait_for_active(self.bob, table)
+    
+            with pytest.raises(ClientError) as exc_info:
+                self.alice.put_item(
+                    TableName=table,
+                    Item={"pk": {"S": "intruder"}, "data": {"S": "hacked"}},
+                )
+>           assert exc_info.value.response["Error"]["Code"] == "ResourceNotFoundException"
+E           AssertionError: assert 'UnrecognizedClientException' == 'ResourceNotFoundException'
+E             
+E             - ResourceNotFoundException
+E             + UnrecognizedClientException
+
+tests/test_cross_account_isolation.py:285: AssertionError
+___ TestDataPlaneIsolation.test_delete_in_one_account_does_not_affect_other ____
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestDataPlaneIsolation object at 0x7f15a3e683b0>
+
+    def test_delete_in_one_account_does_not_affect_other(self):
+        """Deleting a same-name table in alice's account doesn't affect bob's."""
+        table = f"del-iso-{uuid.uuid4().hex[:8]}"
+        try:
+            for client in (self.alice, self.bob):
+>               client.create_table(
+                    TableName=table,
+                    AttributeDefinitions=[{"AttributeName": "pk", "AttributeType": "S"}],
+                    KeySchema=[{"AttributeName": "pk", "KeyType": "HASH"}],
+                    BillingMode="PAY_PER_REQUEST",
+                )
+
+tests/test_cross_account_isolation.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:606: in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/context.py:123: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <botocore.client.DynamoDB object at 0x7f15a165a9f0>
+operation_name = 'CreateTable'
+api_params = {'AttributeDefinitions': [{'AttributeName': 'pk', 'AttributeType': 'S'}], 'BillingMode': 'PAY_PER_REQUEST', 'KeySchema': [{'AttributeName': 'pk', 'KeyType': 'HASH'}], 'TableName': 'del-iso-6dac2d92'}
+
+    @with_current_context()
+    def _make_api_call(self, operation_name, api_params):
+        operation_model = self._service_model.operation_model(operation_name)
+        service_name = self._service_model.service_name
+        history_recorder.record(
+            'API_CALL',
+            {
+                'service': service_name,
+                'operation': operation_name,
+                'params': api_params,
+            },
+        )
+        if operation_model.deprecated:
+            logger.debug(
+                'Warning: %s.%s() is deprecated', service_name, operation_name
+            )
+        # If the operation has the `auth` property and the client has a
+        # configured auth scheme preference, use both to compute the
+        # auth type. Otherwise, fallback to auth/auth_type resolution.
+        if operation_model.auth and self.meta.config.auth_scheme_preference:
+            preferred_schemes = self.meta.config.auth_scheme_preference.split(
+                ','
+            )
+            auth_type = resolve_auth_scheme_preference(
+                preferred_schemes, operation_model.auth
+            )
+        else:
+            auth_type = operation_model.resolved_auth_type
+        request_context = {
+            'client_region': self.meta.region_name,
+            'client_config': self.meta.config,
+            'has_streaming_input': operation_model.has_streaming_input,
+            'auth_type': auth_type,
+            'unsigned_payload': operation_model.unsigned_payload,
+            'auth_options': self._service_model.metadata.get('auth'),
+        }
+    
+        api_params = self._emit_api_params(
+            api_params=api_params,
+            operation_model=operation_model,
+            context=request_context,
+        )
+        (
+            endpoint_url,
+            additional_headers,
+            properties,
+        ) = self._resolve_endpoint_ruleset(
+            operation_model, api_params, request_context
+        )
+        if properties:
+            # Pass arbitrary endpoint info with the Request
+            # for use during construction.
+            request_context['endpoint_properties'] = properties
+        request_dict = self._convert_to_request_dict(
+            api_params=api_params,
+            operation_model=operation_model,
+            endpoint_url=endpoint_url,
+            context=request_context,
+            headers=additional_headers,
+        )
+        resolve_checksum_context(request_dict, operation_model, api_params)
+    
+        service_id = self._service_model.service_id.hyphenize()
+        handler, event_response = self.meta.events.emit_until_response(
+            f'before-call.{service_id}.{operation_name}',
+            model=operation_model,
+            params=request_dict,
+            request_signer=self._request_signer,
+            context=request_context,
+        )
+    
+        if event_response is not None:
+            http, parsed_response = event_response
+        else:
+            maybe_compress_request(
+                self.meta.config, request_dict, operation_model
+            )
+            apply_request_checksum(request_dict)
+            http, parsed_response = self._make_request(
+                operation_model, request_dict, request_context
+            )
+    
+        self.meta.events.emit(
+            f'after-call.{service_id}.{operation_name}',
+            http_response=http,
+            parsed=parsed_response,
+            model=operation_model,
+            context=request_context,
+        )
+    
+        if http.status_code >= 300:
+            error_info = parsed_response.get("Error", {})
+            error_code = request_context.get(
+                'error_code_override'
+            ) or error_info.get("Code")
+            error_class = self.exceptions.from_code(error_code)
+>           raise error_class(parsed_response, operation_name)
+E           botocore.exceptions.ClientError: An error occurred (UnrecognizedClientException) when calling the CreateTable operation: The security token included in the request is invalid.
+
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/botocore/client.py:1094: ClientError
+______ TestConsoleIsolation.test_alice_console_does_not_show_bob_account _______
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_cross_account_isolation.TestConsoleIsolation object at 0x7f15a3e68c20>
+
+    def test_alice_console_does_not_show_bob_account(self):
+        """Alice's console session does not list bob's account: the account
+        list is for admins and redirects her to the dashboard."""
+>       session = self._console_login(self.alice_acct, "alice", "AlicePass123!")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_cross_account_isolation.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_cross_account_isolation.TestConsoleIsolation object at 0x7f15a3e68c20>
+account_id = '142849582919', user_name = 'alice', password = 'AlicePass123!'
+
+    def _console_login(self, account_id: str, user_name: str,
+                       password: str) -> requests.Session:
+        """Login to console as IAM user, return session with cookie."""
+        session = requests.Session()
+        # D4: Self-signed certs from ``extenddb init`` — disable SSL verification.
+        if self.endpoint.startswith("https://"):
+            session.verify = False
+        resp = session.post(
+            f"{self.endpoint}/console/login",
+            data={"username": f"{account_id}/{user_name}", "password": password},
+            allow_redirects=False,
+            timeout=30,
+        )
+>       assert resp.status_code == 303, f"Console login failed: {resp.status_code}"
+E       AssertionError: Console login failed: 200
+E       assert 200 == 303
+E        +  where 200 = <Response [200]>.status_code
+
+tests/test_cross_account_isolation.py:355: AssertionError
+___ TestDeleteTable.test_delete_of_a_deleting_table_returns_its_description ____
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+
+self = <test_table_operations.TestDeleteTable object at 0x7f15a2149e20>
+create_and_cleanup_table = <function create_and_cleanup_table.<locals>._create at 0x7f15a0706ca0>
+dynamodb_client = <botocore.client.DynamoDB object at 0x7f15a87a3530>
+unique_table_name = 'extenddb-test-76d27e687a58'
+
+    def test_delete_of_a_deleting_table_returns_its_description(
+        self, create_and_cleanup_table, dynamodb_client, unique_table_name
+    ):
+        """DeleteTable of a table that is already DELETING returns the table's
+        description with TableStatus DELETING and no error, as the service does,
+        and leaves the table as it was.
+    
+        On ExtendDB the DELETING state is written into the catalog directly: on
+        PostgreSQL a reader or writer holding the table leaves it there, and on
+        SQLite a control_plane_delay_seconds of 1 or more, neither of which a
+        test sharing the server can arrange without affecting other tests.
+        MongoDB and Cassandra remove a table in the request and never leave it
+        DELETING, so there the test does not apply.
+        """
+        create_and_cleanup_table(unique_table_name)
+        if _is_real_dynamodb():
+            dynamodb_client.delete_table(TableName=unique_table_name)
+            second = dynamodb_client.delete_table(TableName=unique_table_name)
+            assert second["TableDescription"]["TableStatus"] == "DELETING"
+            return
+        backend = configured_backend() or (
+            "postgres" if config_value("storage.postgres", "connection_string") else None
+        )
+        print(f"backend under test: {backend}")
+        if backend not in ("postgres", "sqlite"):
+            pytest.skip(f"backend {backend!r} never leaves a table DELETING")
+>       with _catalog_connection(backend) as catalog:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_table_operations.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../tools/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+backend = 'sqlite'
+
+    @contextlib.contextmanager
+    def _catalog_connection(backend: str):
+        """A DB-API connection on the running server's catalog, from its config."""
+        if backend == "postgres":
+            import psycopg2
+    
+            url = config_value("storage.postgres", "connection_string")
+            assert url, "no [storage.postgres] connection_string in the server's config"
+            conn = psycopg2.connect(url)
+            conn.autocommit = True
+        else:
+            import sqlite3
+    
+            path = config_value("storage.sqlite", "path")
+>           assert path and ":memory:" not in path, (
+                f"the SQLite catalog must be a file the test can open: {path!r}"
+            )
+E           AssertionError: the SQLite catalog must be a file the test can open: None
+E           assert (None)
+
+tests/test_table_operations.py:240: AssertionError
+----------------------------- Captured stdout call -----------------------------
+backend under test: sqlite
+=============================== warnings summary ===============================
+tests/test_backup_restore_fidelity.py: 37 warnings
+tests/test_authz_cross_account.py: 19 warnings
+tests/test_authz_resource_arn.py: 14 warnings
+tests/test_cross_account_isolation.py: 11 warnings
+tests/test_continuous_backups.py: 9 warnings
+tests/test_auth_permissions.py: 4 warnings
+tests/test_idempotency_account_scope.py: 2 warnings
+tests/test_abac.py: 1 warning
+tests/test_table_operations.py: 2 warnings
+  /home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____________ test_restore_response_arrives_before_its_copy_finishes ____________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+restore of 60000 items: response 0.004s, ACTIVE 0.33s
+_____ test_restore_survives_a_client_that_disconnects_before_the_response ______
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+disconnected restore: registered and finished
+____________________ test_first_read_after_active_succeeds _____________________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+first GetItem after ACTIVE: 0.001s after 11 not-found probes while CREATING
+_____________ test_target_and_backup_are_held_while_the_copy_runs ______________
+[gw0] linux -- Python 3.12.16 /home/matolson/ext-valkey/venv/bin/python3
+----------------------------- Captured stdout call -----------------------------
+probes refused in the CREATING window: ['DeleteBackup', 'DeleteTable']
+======= 8 failed, 89 passed, 7 skipped, 99 warnings in 110.69s (0:01:50) =======
+  ✗ Pytest failed (check output for details)
+
+=== Post-test table cleanup ===
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+  cleanup: no orphaned test tables found
+
+=== Some test suites FAILED ===

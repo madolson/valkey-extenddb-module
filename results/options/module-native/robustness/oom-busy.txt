@@ -1,0 +1,7 @@
+PASS OOM PutItem refused as a client error: after 534 puts: 400 LimitExceededException: Valkey is out of memory (maxmemory); writes are refused until memory is freed: "OOM": command not allowed when used memo
+PASS OOM GetItem still served: GetItem
+PASS OOM DeleteItem works: ok
+PASS OOM delete-access-key (revocation) works: 
+PASS OOM DeleteTable works: ok
+PASS BUSY GetItem answers a retryable 503: 503 ServiceUnavailable: Service is temporarily unavailable
+0 failures

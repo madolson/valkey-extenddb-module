@@ -1,0 +1,503 @@
+# WAITAOF barrier measurements, 2026-11-30T08:27:00Z, host jobs-host
+# stock   = ~/ext-valkey/deps/valkey/src/valkey-server (6c11c7fb22d207f685ed992d9959cb648e125046)
+# patched = ~/ext-valkey/deps-module-native-r4/valkey-patched/src/valkey-server (6c11c7f + valkey-patched.patch)
+# Scripts: /tmp/vfscratch/measure_b.sh, waitaof_check.py, run_inflight.sh, slowsync.c, analyze.py (copied below)
+
+## B: primary + replica, both appendonly yes appendfsync always, loopback, 50 x (SET k v ; WAITAOF 1 1 1000)
+## PIPE=1 sends SET and WAITAOF in one write; PIPE=0 waits for the SET reply first.
+
+$ PIPE=1 ./measure_b.sh ./valkey-server-stock stock-p1 21170 21171 50
+n=50 replica_acked=50 p50=1003.4ms p90=1003.8ms p99=1004.0ms max=1004.0ms mean=1001.2ms
+-- raw (lat ms, reply [numlocal, numreplicas]):
+ITER 0 write=1796027225494 reply=1796027226388 lat=894.6 r=[b':1', b':1']
+ITER 1 write=1796027226388 reply=1796027227392 lat=1003.1 r=[b':1', b':1']
+ITER 2 write=1796027227392 reply=1796027228395 lat=1003.3 r=[b':1', b':1']
+ITER 3 write=1796027228395 reply=1796027229398 lat=1003.0 r=[b':1', b':1']
+ITER 4 write=1796027229398 reply=1796027230401 lat=1003.5 r=[b':1', b':1']
+ITER 5 write=1796027230401 reply=1796027231405 lat=1003.4 r=[b':1', b':1']
+ITER 6 write=1796027231405 reply=1796027232408 lat=1003.2 r=[b':1', b':1']
+ITER 7 write=1796027232408 reply=1796027233411 lat=1003.2 r=[b':1', b':1']
+ITER 8 write=1796027233411 reply=1796027234415 lat=1003.5 r=[b':1', b':1']
+ITER 9 write=1796027234415 reply=1796027235418 lat=1003.6 r=[b':1', b':1']
+ITER 10 write=1796027235418 reply=1796027236422 lat=1003.4 r=[b':1', b':1']
+ITER 11 write=1796027236422 reply=1796027237425 lat=1003.3 r=[b':1', b':1']
+ITER 12 write=1796027237425 reply=1796027238429 lat=1003.5 r=[b':1', b':1']
+ITER 13 write=1796027238429 reply=1796027239432 lat=1003.3 r=[b':1', b':1']
+ITER 14 write=1796027239432 reply=1796027240436 lat=1003.5 r=[b':1', b':1']
+ITER 15 write=1796027240436 reply=1796027241439 lat=1003.4 r=[b':1', b':1']
+ITER 16 write=1796027241439 reply=1796027242442 lat=1003.3 r=[b':1', b':1']
+ITER 17 write=1796027242442 reply=1796027243446 lat=1003.3 r=[b':1', b':1']
+ITER 18 write=1796027243446 reply=1796027244449 lat=1002.9 r=[b':1', b':1']
+ITER 19 write=1796027244449 reply=1796027245452 lat=1003.2 r=[b':1', b':1']
+ITER 20 write=1796027245452 reply=1796027246455 lat=1003.2 r=[b':1', b':1']
+ITER 21 write=1796027246455 reply=1796027247458 lat=1003.0 r=[b':1', b':1']
+ITER 22 write=1796027247458 reply=1796027248462 lat=1003.6 r=[b':1', b':1']
+ITER 23 write=1796027248462 reply=1796027249465 lat=1003.4 r=[b':1', b':1']
+ITER 24 write=1796027249465 reply=1796027250469 lat=1003.5 r=[b':1', b':1']
+ITER 25 write=1796027250469 reply=1796027251472 lat=1003.8 r=[b':1', b':1']
+ITER 26 write=1796027251473 reply=1796027252476 lat=1003.3 r=[b':1', b':1']
+ITER 27 write=1796027252476 reply=1796027253479 lat=1003.3 r=[b':1', b':1']
+ITER 28 write=1796027253479 reply=1796027254482 lat=1003.2 r=[b':1', b':1']
+ITER 29 write=1796027254482 reply=1796027255486 lat=1003.5 r=[b':1', b':1']
+ITER 30 write=1796027255486 reply=1796027256489 lat=1003.2 r=[b':1', b':1']
+ITER 31 write=1796027256489 reply=1796027257493 lat=1003.7 r=[b':1', b':1']
+ITER 32 write=1796027257493 reply=1796027258497 lat=1003.7 r=[b':1', b':1']
+ITER 33 write=1796027258497 reply=1796027259500 lat=1003.0 r=[b':1', b':1']
+ITER 34 write=1796027259500 reply=1796027260504 lat=1004.0 r=[b':1', b':1']
+ITER 35 write=1796027260504 reply=1796027261507 lat=1003.4 r=[b':1', b':1']
+ITER 36 write=1796027261507 reply=1796027262510 lat=1003.3 r=[b':1', b':1']
+ITER 37 write=1796027262510 reply=1796027263514 lat=1003.2 r=[b':1', b':1']
+ITER 38 write=1796027263514 reply=1796027264517 lat=1003.4 r=[b':1', b':1']
+ITER 39 write=1796027264517 reply=1796027265521 lat=1003.6 r=[b':1', b':1']
+ITER 40 write=1796027265521 reply=1796027266524 lat=1003.4 r=[b':1', b':1']
+ITER 41 write=1796027266524 reply=1796027267528 lat=1003.8 r=[b':1', b':1']
+ITER 42 write=1796027267528 reply=1796027268531 lat=1003.5 r=[b':1', b':1']
+ITER 43 write=1796027268532 reply=1796027269535 lat=1003.8 r=[b':1', b':1']
+ITER 44 write=1796027269535 reply=1796027270539 lat=1003.5 r=[b':1', b':1']
+ITER 45 write=1796027270539 reply=1796027271542 lat=1003.6 r=[b':1', b':1']
+ITER 46 write=1796027271543 reply=1796027272546 lat=1003.0 r=[b':1', b':1']
+ITER 47 write=1796027272546 reply=1796027273549 lat=1003.3 r=[b':1', b':1']
+ITER 48 write=1796027273549 reply=1796027274552 lat=1003.6 r=[b':1', b':1']
+ITER 49 write=1796027274553 reply=1796027275556 lat=1003.9 r=[b':1', b':1']
+
+$ PIPE=1 ./measure_b.sh ./valkey-server-patched-6c11 patched-p1 21170 21171 50
+n=50 replica_acked=50 p50=5.7ms p90=6.1ms p99=7.0ms max=7.0ms mean=5.8ms
+-- raw (lat ms, reply [numlocal, numreplicas]):
+ITER 0 write=1796027280891 reply=1796027280898 lat=7.0 r=[b':1', b':1']
+ITER 1 write=1796027280898 reply=1796027280903 lat=5.9 r=[b':1', b':1']
+ITER 2 write=1796027280903 reply=1796027280909 lat=5.8 r=[b':1', b':1']
+ITER 3 write=1796027280909 reply=1796027280915 lat=5.7 r=[b':1', b':1']
+ITER 4 write=1796027280915 reply=1796027280921 lat=5.8 r=[b':1', b':1']
+ITER 5 write=1796027280921 reply=1796027280927 lat=5.8 r=[b':1', b':1']
+ITER 6 write=1796027280927 reply=1796027280932 lat=5.7 r=[b':1', b':1']
+ITER 7 write=1796027280932 reply=1796027280938 lat=5.9 r=[b':1', b':1']
+ITER 8 write=1796027280938 reply=1796027280944 lat=5.8 r=[b':1', b':1']
+ITER 9 write=1796027280944 reply=1796027280949 lat=5.5 r=[b':1', b':1']
+ITER 10 write=1796027280949 reply=1796027280956 lat=6.0 r=[b':1', b':1']
+ITER 11 write=1796027280956 reply=1796027280961 lat=5.5 r=[b':1', b':1']
+ITER 12 write=1796027280961 reply=1796027280967 lat=5.5 r=[b':1', b':1']
+ITER 13 write=1796027280967 reply=1796027280972 lat=5.6 r=[b':1', b':1']
+ITER 14 write=1796027280972 reply=1796027280978 lat=6.1 r=[b':1', b':1']
+ITER 15 write=1796027280978 reply=1796027280985 lat=6.4 r=[b':1', b':1']
+ITER 16 write=1796027280985 reply=1796027280990 lat=5.6 r=[b':1', b':1']
+ITER 17 write=1796027280990 reply=1796027280996 lat=5.5 r=[b':1', b':1']
+ITER 18 write=1796027280996 reply=1796027281001 lat=5.6 r=[b':1', b':1']
+ITER 19 write=1796027281001 reply=1796027281007 lat=5.7 r=[b':1', b':1']
+ITER 20 write=1796027281007 reply=1796027281013 lat=5.7 r=[b':1', b':1']
+ITER 21 write=1796027281013 reply=1796027281018 lat=5.6 r=[b':1', b':1']
+ITER 22 write=1796027281018 reply=1796027281024 lat=5.7 r=[b':1', b':1']
+ITER 23 write=1796027281024 reply=1796027281030 lat=5.6 r=[b':1', b':1']
+ITER 24 write=1796027281030 reply=1796027281035 lat=5.8 r=[b':1', b':1']
+ITER 25 write=1796027281035 reply=1796027281041 lat=6.0 r=[b':1', b':1']
+ITER 26 write=1796027281041 reply=1796027281047 lat=5.7 r=[b':1', b':1']
+ITER 27 write=1796027281047 reply=1796027281053 lat=5.8 r=[b':1', b':1']
+ITER 28 write=1796027281053 reply=1796027281059 lat=5.6 r=[b':1', b':1']
+ITER 29 write=1796027281059 reply=1796027281064 lat=5.5 r=[b':1', b':1']
+ITER 30 write=1796027281064 reply=1796027281070 lat=5.6 r=[b':1', b':1']
+ITER 31 write=1796027281070 reply=1796027281075 lat=5.7 r=[b':1', b':1']
+ITER 32 write=1796027281075 reply=1796027281081 lat=6.1 r=[b':1', b':1']
+ITER 33 write=1796027281081 reply=1796027281088 lat=6.8 r=[b':1', b':1']
+ITER 34 write=1796027281088 reply=1796027281094 lat=6.0 r=[b':1', b':1']
+ITER 35 write=1796027281094 reply=1796027281100 lat=6.0 r=[b':1', b':1']
+ITER 36 write=1796027281100 reply=1796027281106 lat=5.6 r=[b':1', b':1']
+ITER 37 write=1796027281106 reply=1796027281112 lat=5.7 r=[b':1', b':1']
+ITER 38 write=1796027281112 reply=1796027281117 lat=5.6 r=[b':1', b':1']
+ITER 39 write=1796027281117 reply=1796027281123 lat=5.7 r=[b':1', b':1']
+ITER 40 write=1796027281123 reply=1796027281129 lat=5.6 r=[b':1', b':1']
+ITER 41 write=1796027281129 reply=1796027281134 lat=5.7 r=[b':1', b':1']
+ITER 42 write=1796027281134 reply=1796027281140 lat=5.5 r=[b':1', b':1']
+ITER 43 write=1796027281140 reply=1796027281145 lat=5.7 r=[b':1', b':1']
+ITER 44 write=1796027281145 reply=1796027281151 lat=5.6 r=[b':1', b':1']
+ITER 45 write=1796027281151 reply=1796027281157 lat=5.7 r=[b':1', b':1']
+ITER 46 write=1796027281157 reply=1796027281162 lat=5.6 r=[b':1', b':1']
+ITER 47 write=1796027281162 reply=1796027281168 lat=5.6 r=[b':1', b':1']
+ITER 48 write=1796027281168 reply=1796027281174 lat=5.8 r=[b':1', b':1']
+ITER 49 write=1796027281174 reply=1796027281179 lat=5.8 r=[b':1', b':1']
+
+$ PIPE=0 ./measure_b.sh ./valkey-server-stock stock-p0 21170 21171 50
+n=50 replica_acked=50 p50=5.6ms p90=6.3ms p99=7.5ms max=7.5ms mean=5.7ms
+-- raw (lat ms, reply [numlocal, numreplicas]):
+ITER 0 write=1796027286464 reply=1796027286471 lat=6.8 r=[b':1', b':1']
+ITER 1 write=1796027286471 reply=1796027286476 lat=5.7 r=[b':1', b':1']
+ITER 2 write=1796027286476 reply=1796027286482 lat=5.8 r=[b':1', b':1']
+ITER 3 write=1796027286482 reply=1796027286488 lat=5.7 r=[b':1', b':1']
+ITER 4 write=1796027286488 reply=1796027286493 lat=5.6 r=[b':1', b':1']
+ITER 5 write=1796027286493 reply=1796027286499 lat=5.7 r=[b':1', b':1']
+ITER 6 write=1796027286499 reply=1796027286505 lat=5.7 r=[b':1', b':1']
+ITER 7 write=1796027286505 reply=1796027286511 lat=6.1 r=[b':1', b':1']
+ITER 8 write=1796027286511 reply=1796027286516 lat=5.5 r=[b':1', b':1']
+ITER 9 write=1796027286516 reply=1796027286522 lat=5.5 r=[b':1', b':1']
+ITER 10 write=1796027286522 reply=1796027286528 lat=5.6 r=[b':1', b':1']
+ITER 11 write=1796027286528 reply=1796027286533 lat=5.6 r=[b':1', b':1']
+ITER 12 write=1796027286533 reply=1796027286539 lat=5.6 r=[b':1', b':1']
+ITER 13 write=1796027286539 reply=1796027286544 lat=5.6 r=[b':1', b':1']
+ITER 14 write=1796027286544 reply=1796027286550 lat=5.7 r=[b':1', b':1']
+ITER 15 write=1796027286550 reply=1796027286556 lat=6.3 r=[b':1', b':1']
+ITER 16 write=1796027286556 reply=1796027286563 lat=6.4 r=[b':1', b':1']
+ITER 17 write=1796027286563 reply=1796027286569 lat=5.9 r=[b':1', b':1']
+ITER 18 write=1796027286569 reply=1796027286574 lat=5.6 r=[b':1', b':1']
+ITER 19 write=1796027286574 reply=1796027286580 lat=5.6 r=[b':1', b':1']
+ITER 20 write=1796027286580 reply=1796027286585 lat=5.6 r=[b':1', b':1']
+ITER 21 write=1796027286585 reply=1796027286591 lat=5.6 r=[b':1', b':1']
+ITER 22 write=1796027286591 reply=1796027286597 lat=5.6 r=[b':1', b':1']
+ITER 23 write=1796027286597 reply=1796027286602 lat=5.6 r=[b':1', b':1']
+ITER 24 write=1796027286602 reply=1796027286608 lat=5.7 r=[b':1', b':1']
+ITER 25 write=1796027286608 reply=1796027286614 lat=5.7 r=[b':1', b':1']
+ITER 26 write=1796027286614 reply=1796027286619 lat=5.6 r=[b':1', b':1']
+ITER 27 write=1796027286619 reply=1796027286625 lat=5.7 r=[b':1', b':1']
+ITER 28 write=1796027286625 reply=1796027286631 lat=5.9 r=[b':1', b':1']
+ITER 29 write=1796027286631 reply=1796027286636 lat=5.4 r=[b':1', b':1']
+ITER 30 write=1796027286636 reply=1796027286642 lat=5.5 r=[b':1', b':1']
+ITER 31 write=1796027286642 reply=1796027286647 lat=5.6 r=[b':1', b':1']
+ITER 32 write=1796027286647 reply=1796027286653 lat=5.7 r=[b':1', b':1']
+ITER 33 write=1796027286653 reply=1796027286661 lat=7.5 r=[b':1', b':1']
+ITER 34 write=1796027286661 reply=1796027286667 lat=6.3 r=[b':1', b':1']
+ITER 35 write=1796027286667 reply=1796027286673 lat=5.6 r=[b':1', b':1']
+ITER 36 write=1796027286673 reply=1796027286678 lat=5.6 r=[b':1', b':1']
+ITER 37 write=1796027286678 reply=1796027286684 lat=5.6 r=[b':1', b':1']
+ITER 38 write=1796027286684 reply=1796027286689 lat=5.7 r=[b':1', b':1']
+ITER 39 write=1796027286689 reply=1796027286695 lat=5.6 r=[b':1', b':1']
+ITER 40 write=1796027286695 reply=1796027286701 lat=5.6 r=[b':1', b':1']
+ITER 41 write=1796027286701 reply=1796027286706 lat=5.6 r=[b':1', b':1']
+ITER 42 write=1796027286706 reply=1796027286712 lat=5.6 r=[b':1', b':1']
+ITER 43 write=1796027286712 reply=1796027286718 lat=5.7 r=[b':1', b':1']
+ITER 44 write=1796027286718 reply=1796027286723 lat=5.5 r=[b':1', b':1']
+ITER 45 write=1796027286723 reply=1796027286729 lat=5.6 r=[b':1', b':1']
+ITER 46 write=1796027286729 reply=1796027286734 lat=5.7 r=[b':1', b':1']
+ITER 47 write=1796027286734 reply=1796027286740 lat=5.6 r=[b':1', b':1']
+ITER 48 write=1796027286740 reply=1796027286746 lat=5.6 r=[b':1', b':1']
+ITER 49 write=1796027286746 reply=1796027286751 lat=5.6 r=[b':1', b':1']
+
+$ PIPE=0 ./measure_b.sh ./valkey-server-patched-6c11 patched-p0 21170 21171 50
+n=50 replica_acked=50 p50=5.7ms p90=6.4ms p99=7.3ms max=7.3ms mean=5.8ms
+-- raw (lat ms, reply [numlocal, numreplicas]):
+ITER 0 write=1796027292056 reply=1796027292062 lat=6.3 r=[b':1', b':1']
+ITER 1 write=1796027292062 reply=1796027292068 lat=5.8 r=[b':1', b':1']
+ITER 2 write=1796027292068 reply=1796027292073 lat=5.6 r=[b':1', b':1']
+ITER 3 write=1796027292073 reply=1796027292079 lat=5.6 r=[b':1', b':1']
+ITER 4 write=1796027292079 reply=1796027292085 lat=5.7 r=[b':1', b':1']
+ITER 5 write=1796027292085 reply=1796027292090 lat=5.7 r=[b':1', b':1']
+ITER 6 write=1796027292090 reply=1796027292096 lat=5.8 r=[b':1', b':1']
+ITER 7 write=1796027292096 reply=1796027292102 lat=5.7 r=[b':1', b':1']
+ITER 8 write=1796027292102 reply=1796027292107 lat=5.6 r=[b':1', b':1']
+ITER 9 write=1796027292107 reply=1796027292113 lat=5.7 r=[b':1', b':1']
+ITER 10 write=1796027292113 reply=1796027292119 lat=5.5 r=[b':1', b':1']
+ITER 11 write=1796027292119 reply=1796027292124 lat=5.7 r=[b':1', b':1']
+ITER 12 write=1796027292124 reply=1796027292131 lat=6.5 r=[b':1', b':1']
+ITER 13 write=1796027292131 reply=1796027292137 lat=6.2 r=[b':1', b':1']
+ITER 14 write=1796027292137 reply=1796027292143 lat=5.8 r=[b':1', b':1']
+ITER 15 write=1796027292143 reply=1796027292149 lat=5.6 r=[b':1', b':1']
+ITER 16 write=1796027292149 reply=1796027292154 lat=5.6 r=[b':1', b':1']
+ITER 17 write=1796027292154 reply=1796027292160 lat=5.7 r=[b':1', b':1']
+ITER 18 write=1796027292160 reply=1796027292165 lat=5.6 r=[b':1', b':1']
+ITER 19 write=1796027292165 reply=1796027292171 lat=5.5 r=[b':1', b':1']
+ITER 20 write=1796027292171 reply=1796027292177 lat=5.6 r=[b':1', b':1']
+ITER 21 write=1796027292177 reply=1796027292182 lat=5.6 r=[b':1', b':1']
+ITER 22 write=1796027292182 reply=1796027292188 lat=5.6 r=[b':1', b':1']
+ITER 23 write=1796027292188 reply=1796027292193 lat=5.6 r=[b':1', b':1']
+ITER 24 write=1796027292193 reply=1796027292199 lat=5.7 r=[b':1', b':1']
+ITER 25 write=1796027292199 reply=1796027292205 lat=5.6 r=[b':1', b':1']
+ITER 26 write=1796027292205 reply=1796027292210 lat=5.5 r=[b':1', b':1']
+ITER 27 write=1796027292210 reply=1796027292216 lat=5.8 r=[b':1', b':1']
+ITER 28 write=1796027292216 reply=1796027292221 lat=4.9 r=[b':1', b':1']
+ITER 29 write=1796027292221 reply=1796027292227 lat=5.9 r=[b':1', b':1']
+ITER 30 write=1796027292227 reply=1796027292233 lat=6.4 r=[b':1', b':1']
+ITER 31 write=1796027292233 reply=1796027292241 lat=7.3 r=[b':1', b':1']
+ITER 32 write=1796027292241 reply=1796027292247 lat=6.0 r=[b':1', b':1']
+ITER 33 write=1796027292247 reply=1796027292252 lat=5.7 r=[b':1', b':1']
+ITER 34 write=1796027292252 reply=1796027292258 lat=5.9 r=[b':1', b':1']
+ITER 35 write=1796027292258 reply=1796027292264 lat=5.6 r=[b':1', b':1']
+ITER 36 write=1796027292264 reply=1796027292269 lat=5.6 r=[b':1', b':1']
+ITER 37 write=1796027292269 reply=1796027292275 lat=5.5 r=[b':1', b':1']
+ITER 38 write=1796027292275 reply=1796027292281 lat=5.7 r=[b':1', b':1']
+ITER 39 write=1796027292281 reply=1796027292287 lat=6.1 r=[b':1', b':1']
+ITER 40 write=1796027292287 reply=1796027292293 lat=5.7 r=[b':1', b':1']
+ITER 41 write=1796027292293 reply=1796027292298 lat=5.6 r=[b':1', b':1']
+ITER 42 write=1796027292298 reply=1796027292304 lat=5.6 r=[b':1', b':1']
+ITER 43 write=1796027292304 reply=1796027292309 lat=5.7 r=[b':1', b':1']
+ITER 44 write=1796027292309 reply=1796027292315 lat=5.6 r=[b':1', b':1']
+ITER 45 write=1796027292315 reply=1796027292321 lat=5.6 r=[b':1', b':1']
+ITER 46 write=1796027292321 reply=1796027292326 lat=5.5 r=[b':1', b':1']
+ITER 47 write=1796027292326 reply=1796027292332 lat=5.7 r=[b':1', b':1']
+ITER 48 write=1796027292332 reply=1796027292338 lat=6.5 r=[b':1', b':1']
+ITER 49 write=1796027292338 reply=1796027292345 lat=6.4 r=[b':1', b':1']
+
+## A: single server, appendfsync everysec, fdatasync slowed by 300 ms with LD_PRELOAD=slowsync.so, 30 x (SET ; WAITAOF 1 0 5000)
+## acked_without_covering_fsync = WAITAOF replies with no fdatasync that started after the SET and ended before the reply
+
+$ ./run_inflight.sh ./valkey-server-stock 21163 inflight-stock
+inflight-stock: iterations=30 fdatasyncs=4 acked_without_covering_fsync=29
+-- raw iterations:
+ITER 0 write=1796027293168 reply=1796027293168 lat=0.2 r=[b':1', b':0']
+ITER 1 write=1796027293168 reply=1796027293550 lat=381.8 r=[b':1', b':0']
+ITER 2 write=1796027293550 reply=1796027293550 lat=0.2 r=[b':1', b':0']
+ITER 3 write=1796027293550 reply=1796027293550 lat=0.1 r=[b':1', b':0']
+ITER 4 write=1796027293550 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 5 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 6 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 7 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 8 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 9 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 10 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 11 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 12 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 13 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 14 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 15 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 16 write=1796027293551 reply=1796027293551 lat=0.1 r=[b':1', b':0']
+ITER 17 write=1796027293551 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 18 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 19 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 20 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 21 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 22 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 23 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 24 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 25 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 26 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 27 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 28 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+ITER 29 write=1796027293552 reply=1796027293552 lat=0.1 r=[b':1', b':0']
+-- fdatasync log:
+FDATASYNC fd=12 start=1796027292540 end=1796027292844
+FDATASYNC fd=13 start=1796027292844 end=1796027293147
+FDATASYNC fd=11 start=1796027293168 end=1796027293472
+FDATASYNC fd=11 start=1796027293651 end=1796027293952
+
+$ ./run_inflight.sh ./valkey-server-patched-6c11 21163 inflight-patched
+inflight-patched: iterations=30 fdatasyncs=33 acked_without_covering_fsync=0
+-- raw iterations:
+ITER 0 write=1796027294678 reply=1796027295060 lat=381.4 r=[b':1', b':0']
+ITER 1 write=1796027295060 reply=1796027296162 lat=1102.8 r=[b':1', b':0']
+ITER 2 write=1796027296162 reply=1796027297165 lat=1002.4 r=[b':1', b':0']
+ITER 3 write=1796027297165 reply=1796027298167 lat=1002.5 r=[b':1', b':0']
+ITER 4 write=1796027298167 reply=1796027299170 lat=1002.6 r=[b':1', b':0']
+ITER 5 write=1796027299170 reply=1796027300172 lat=1002.4 r=[b':1', b':0']
+ITER 6 write=1796027300173 reply=1796027301175 lat=1002.5 r=[b':1', b':0']
+ITER 7 write=1796027301175 reply=1796027302177 lat=1002.4 r=[b':1', b':0']
+ITER 8 write=1796027302177 reply=1796027303180 lat=1002.4 r=[b':1', b':0']
+ITER 9 write=1796027303180 reply=1796027304182 lat=1002.3 r=[b':1', b':0']
+ITER 10 write=1796027304182 reply=1796027305185 lat=1002.4 r=[b':1', b':0']
+ITER 11 write=1796027305185 reply=1796027306187 lat=1002.4 r=[b':1', b':0']
+ITER 12 write=1796027306187 reply=1796027307190 lat=1003.3 r=[b':1', b':0']
+ITER 13 write=1796027307190 reply=1796027308193 lat=1002.5 r=[b':1', b':0']
+ITER 14 write=1796027308193 reply=1796027309195 lat=1002.5 r=[b':1', b':0']
+ITER 15 write=1796027309195 reply=1796027310200 lat=1004.3 r=[b':1', b':0']
+ITER 16 write=1796027310200 reply=1796027311105 lat=905.1 r=[b':1', b':0']
+ITER 17 write=1796027311105 reply=1796027312208 lat=1102.8 r=[b':1', b':0']
+ITER 18 write=1796027312208 reply=1796027313210 lat=1002.6 r=[b':1', b':0']
+ITER 19 write=1796027313210 reply=1796027314213 lat=1002.6 r=[b':1', b':0']
+ITER 20 write=1796027314213 reply=1796027315115 lat=902.2 r=[b':1', b':0']
+ITER 21 write=1796027315115 reply=1796027316218 lat=1102.7 r=[b':1', b':0']
+ITER 22 write=1796027316218 reply=1796027317220 lat=1002.4 r=[b':1', b':0']
+ITER 23 write=1796027317220 reply=1796027318223 lat=1002.4 r=[b':1', b':0']
+ITER 24 write=1796027318223 reply=1796027319225 lat=1002.4 r=[b':1', b':0']
+ITER 25 write=1796027319225 reply=1796027320227 lat=1002.4 r=[b':1', b':0']
+ITER 26 write=1796027320228 reply=1796027321230 lat=1002.4 r=[b':1', b':0']
+ITER 27 write=1796027321230 reply=1796027322232 lat=1002.3 r=[b':1', b':0']
+ITER 28 write=1796027322232 reply=1796027323235 lat=1002.5 r=[b':1', b':0']
+ITER 29 write=1796027323235 reply=1796027324237 lat=1002.4 r=[b':1', b':0']
+-- fdatasync log:
+FDATASYNC fd=12 start=1796027294050 end=1796027294354
+FDATASYNC fd=13 start=1796027294354 end=1796027294657
+FDATASYNC fd=11 start=1796027294678 end=1796027294981
+FDATASYNC fd=11 start=1796027295761 end=1796027296062
+FDATASYNC fd=11 start=1796027296763 end=1796027297064
+FDATASYNC fd=11 start=1796027297766 end=1796027298067
+FDATASYNC fd=11 start=1796027298768 end=1796027299069
+FDATASYNC fd=11 start=1796027299771 end=1796027300072
+FDATASYNC fd=11 start=1796027300773 end=1796027301074
+FDATASYNC fd=11 start=1796027301776 end=1796027302077
+FDATASYNC fd=11 start=1796027302778 end=1796027303079
+FDATASYNC fd=11 start=1796027303781 end=1796027304082
+FDATASYNC fd=11 start=1796027304783 end=1796027305084
+FDATASYNC fd=11 start=1796027305785 end=1796027306086
+FDATASYNC fd=11 start=1796027306789 end=1796027307090
+FDATASYNC fd=11 start=1796027307791 end=1796027308092
+FDATASYNC fd=11 start=1796027308794 end=1796027309095
+FDATASYNC fd=11 start=1796027309798 end=1796027310099
+FDATASYNC fd=11 start=1796027310801 end=1796027311102
+FDATASYNC fd=11 start=1796027311806 end=1796027312107
+FDATASYNC fd=11 start=1796027312809 end=1796027313110
+FDATASYNC fd=11 start=1796027313811 end=1796027314112
+FDATASYNC fd=11 start=1796027314814 end=1796027315114
+FDATASYNC fd=11 start=1796027315816 end=1796027316117
+FDATASYNC fd=11 start=1796027316819 end=1796027317120
+FDATASYNC fd=11 start=1796027317821 end=1796027318122
+FDATASYNC fd=11 start=1796027318823 end=1796027319124
+FDATASYNC fd=11 start=1796027319826 end=1796027320127
+FDATASYNC fd=11 start=1796027320828 end=1796027321129
+FDATASYNC fd=11 start=1796027321831 end=1796027322132
+FDATASYNC fd=11 start=1796027322833 end=1796027323134
+FDATASYNC fd=11 start=1796027323836 end=1796027324137
+FDATASYNC fd=11 start=1796027324338 end=1796027324638
+
+## scripts
+--- measure_b.sh
+#!/bin/bash
+# usage: measure_b.sh <valkey-server binary> <tag> <primary port> <replica port> <iterations>
+bin=$1; tag=$2; pp=$3; rp=$4; n=$5
+cli=/tmp/vfscratch/valkey-cli
+d=/tmp/vfscratch/mb-$tag; rm -rf $d; mkdir -p $d/p $d/r
+common="--bind 127.0.0.1 -::1 --protected-mode yes --appendonly yes --appendfsync always --save '' --unixsocket ''"
+$bin --port $pp --bind "127.0.0.1 -::1" --protected-mode yes --dir $d/p --appendonly yes --appendfsync always --save "" > $d/p/log 2>&1 & ppid=$!
+$bin --port $rp --bind "127.0.0.1 -::1" --protected-mode yes --dir $d/r --appendonly yes --appendfsync always --save "" --replicaof "127.0.0.1 $pp" > $d/r/log 2>&1 & rpid=$!
+sleep 0.3; for i in $(seq 100); do [ "$($cli -p $rp info replication | tr -d '\r' | grep master_link_status)" = "master_link_status:up" ] && break; sleep 0.1; done
+$cli -p $pp set warm v >/dev/null; $cli -p $pp waitaof 1 1 5000 >/dev/null
+python3 -I /tmp/vfscratch/waitaof_check.py $pp $n "WAITAOF 1 1 1000" > $d/iters.txt
+kill $ppid $rpid; wait $ppid $rpid 2>/dev/null
+python3 -I - $d/iters.txt <<'PY'
+import sys,re
+lat=[];acked=0
+for l in open(sys.argv[1]):
+    m=re.search(r"lat=([\d.]+) r=\[b':(\d)', b':(\d)'\]",l)
+    if m: lat.append(float(m[1])); acked+= m[3]=='1'
+lat.sort(); n=len(lat)
+pct=lambda p: lat[min(n-1,int(p*n))]
+print("n=%d replica_acked=%d p50=%.1fms p90=%.1fms p99=%.1fms max=%.1fms mean=%.1fms"%(n,acked,pct(.5),pct(.9),pct(.99),lat[-1],sum(lat)/n))
+PY
+--- waitaof_check.py
+import socket, sys, time
+port=int(sys.argv[1]); n=int(sys.argv[2]); cmd2=sys.argv[3] if len(sys.argv)>3 else "WAITAOF 1 0 5000"
+import os
+PIPE=os.environ.get("PIPE")=="1"
+s=socket.create_connection(("127.0.0.1",port)); f=s.makefile('rb')
+def enc(args): return b"*%d\r\n"%len(args)+b"".join(b"$%d\r\n%s\r\n"%(len(a),a) for a in args)
+def rd():
+    l=f.readline()
+    if l[:1]==b'*': return [rd() for _ in range(int(l[1:]))]
+    if l[:1]==b'$': d=f.read(int(l[1:])+2); return d[:-2]
+    return l.strip()
+def call(*a): s.sendall(enc([x.encode() for x in a])); return rd()
+for i in range(n):
+    t0=time.time()*1000
+    if PIPE:
+        s.sendall(enc([b"SET",b"k%d"%i,b"v"])+enc([x.encode() for x in cmd2.split()])); rd(); r=rd()
+    else:
+        call("SET","k%d"%i,"v")
+        r=call(*cmd2.split())
+    t1=time.time()*1000
+    print("ITER %d write=%.0f reply=%.0f lat=%.1f r=%s"%(i,t0,t1,t1-t0,r))
+--- run_inflight.sh
+#!/bin/bash
+# usage: run_inflight.sh <binary> <port> <tag>
+bin=$1; port=$2; tag=$3; d=/tmp/vfscratch/srv-$tag; rm -rf $d; mkdir -p $d
+LD_PRELOAD=/tmp/vfscratch/slowsync.so $bin --port $port --bind "127.0.0.1 -::1" --protected-mode yes --dir $d --appendonly yes --appendfsync everysec --save "" --unixsocket "" > $d/stdout 2> $d/stderr &
+pid=$!
+for i in $(seq 50); do ~/ext-valkey/valkey-fix-wt/fix-waitaof-everysec-unfsynced/src/valkey-cli -p $port ping >/dev/null 2>&1 && break; sleep 0.1; done
+python3 -I /tmp/vfscratch/waitaof_check.py $port 30 > $d/iters.txt
+kill $pid; wait $pid 2>/dev/null
+echo "$tag: $(python3 -I /tmp/vfscratch/analyze.py $d/iters.txt $d/stderr)"
+--- slowsync.c
+#define _GNU_SOURCE
+#include <dlfcn.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <time.h>
+#include <sys/time.h>
+static long long ms(void){struct timeval tv;gettimeofday(&tv,NULL);return tv.tv_sec*1000LL+tv.tv_usec/1000;}
+int fdatasync(int fd){
+    static int (*real)(int)=0; if(!real) real=dlsym(RTLD_NEXT,"fdatasync");
+    long long t0=ms(); usleep(300000); int r=real(fd);
+    fprintf(stderr,"FDATASYNC fd=%d start=%lld end=%lld\n",fd,t0,ms()); return r;
+}
+--- analyze.py
+import sys,re
+its=[];fs=[]
+for l in open(sys.argv[1]):
+    m=re.match(r"ITER (\d+) write=(\d+) reply=(\d+)",l)
+    if m: its.append((int(m[2]),int(m[3])))
+for l in open(sys.argv[2]):
+    m=re.search(r"FDATASYNC fd=\d+ start=(\d+) end=(\d+)",l)
+    if m: fs.append((int(m[1]),int(m[2])))
+bad=0
+for w,r in its:
+    # a fsync that started after the write and ended before the reply
+    if not any(st>=w-1 and en<=r+1 for st,en in fs): bad+=1
+print("iterations=%d fdatasyncs=%d acked_without_covering_fsync=%d"%(len(its),len(fs),bad))
+
+## Re-run with the final patched binary (after review nits: comment wording, server.h field placement; no logic change)
+$ PIPE=1 ./measure_b.sh ./valkey-server-patched-6c11 final 21170 21171 50
+n=50 p50=5.5ms p90=6.0ms p99=6.4ms max=6.4ms
+ITER 0 write=1796028683208 reply=1796028683214 lat=6.2 r=[b':1', b':1']
+ITER 1 write=1796028683214 reply=1796028683220 lat=5.8 r=[b':1', b':1']
+ITER 2 write=1796028683220 reply=1796028683226 lat=5.8 r=[b':1', b':1']
+ITER 3 write=1796028683226 reply=1796028683232 lat=5.5 r=[b':1', b':1']
+ITER 4 write=1796028683232 reply=1796028683237 lat=5.5 r=[b':1', b':1']
+ITER 5 write=1796028683237 reply=1796028683243 lat=5.5 r=[b':1', b':1']
+ITER 6 write=1796028683243 reply=1796028683248 lat=5.5 r=[b':1', b':1']
+ITER 7 write=1796028683248 reply=1796028683254 lat=5.7 r=[b':1', b':1']
+ITER 8 write=1796028683254 reply=1796028683259 lat=5.6 r=[b':1', b':1']
+ITER 9 write=1796028683259 reply=1796028683265 lat=5.6 r=[b':1', b':1']
+ITER 10 write=1796028683265 reply=1796028683271 lat=5.5 r=[b':1', b':1']
+ITER 11 write=1796028683271 reply=1796028683276 lat=5.4 r=[b':1', b':1']
+ITER 12 write=1796028683276 reply=1796028683282 lat=5.5 r=[b':1', b':1']
+ITER 13 write=1796028683282 reply=1796028683288 lat=6.2 r=[b':1', b':1']
+ITER 14 write=1796028683288 reply=1796028683294 lat=6.0 r=[b':1', b':1']
+ITER 15 write=1796028683294 reply=1796028683299 lat=5.7 r=[b':1', b':1']
+ITER 16 write=1796028683299 reply=1796028683305 lat=5.6 r=[b':1', b':1']
+ITER 17 write=1796028683305 reply=1796028683311 lat=5.5 r=[b':1', b':1']
+ITER 18 write=1796028683311 reply=1796028683316 lat=5.6 r=[b':1', b':1']
+ITER 19 write=1796028683316 reply=1796028683322 lat=5.5 r=[b':1', b':1']
+ITER 20 write=1796028683322 reply=1796028683327 lat=5.5 r=[b':1', b':1']
+ITER 21 write=1796028683327 reply=1796028683332 lat=5.3 r=[b':1', b':1']
+ITER 22 write=1796028683332 reply=1796028683338 lat=5.5 r=[b':1', b':1']
+ITER 23 write=1796028683338 reply=1796028683343 lat=5.5 r=[b':1', b':1']
+ITER 24 write=1796028683343 reply=1796028683349 lat=5.7 r=[b':1', b':1']
+ITER 25 write=1796028683349 reply=1796028683355 lat=5.6 r=[b':1', b':1']
+ITER 26 write=1796028683355 reply=1796028683360 lat=5.6 r=[b':1', b':1']
+ITER 27 write=1796028683360 reply=1796028683366 lat=5.5 r=[b':1', b':1']
+ITER 28 write=1796028683366 reply=1796028683371 lat=5.5 r=[b':1', b':1']
+ITER 29 write=1796028683371 reply=1796028683377 lat=5.8 r=[b':1', b':1']
+ITER 30 write=1796028683377 reply=1796028683383 lat=5.4 r=[b':1', b':1']
+ITER 31 write=1796028683383 reply=1796028683389 lat=6.2 r=[b':1', b':1']
+ITER 32 write=1796028683389 reply=1796028683395 lat=6.4 r=[b':1', b':1']
+ITER 33 write=1796028683395 reply=1796028683401 lat=5.7 r=[b':1', b':1']
+ITER 34 write=1796028683401 reply=1796028683406 lat=5.5 r=[b':1', b':1']
+ITER 35 write=1796028683406 reply=1796028683412 lat=5.5 r=[b':1', b':1']
+ITER 36 write=1796028683412 reply=1796028683417 lat=5.5 r=[b':1', b':1']
+ITER 37 write=1796028683417 reply=1796028683423 lat=5.3 r=[b':1', b':1']
+ITER 38 write=1796028683423 reply=1796028683428 lat=5.4 r=[b':1', b':1']
+ITER 39 write=1796028683428 reply=1796028683434 lat=5.6 r=[b':1', b':1']
+ITER 40 write=1796028683434 reply=1796028683439 lat=5.3 r=[b':1', b':1']
+ITER 41 write=1796028683439 reply=1796028683444 lat=5.4 r=[b':1', b':1']
+ITER 42 write=1796028683444 reply=1796028683450 lat=5.5 r=[b':1', b':1']
+ITER 43 write=1796028683450 reply=1796028683455 lat=5.5 r=[b':1', b':1']
+ITER 44 write=1796028683455 reply=1796028683461 lat=5.5 r=[b':1', b':1']
+ITER 45 write=1796028683461 reply=1796028683466 lat=5.5 r=[b':1', b':1']
+ITER 46 write=1796028683466 reply=1796028683472 lat=5.5 r=[b':1', b':1']
+ITER 47 write=1796028683472 reply=1796028683477 lat=5.5 r=[b':1', b':1']
+ITER 48 write=1796028683477 reply=1796028683483 lat=5.5 r=[b':1', b':1']
+ITER 49 write=1796028683483 reply=1796028683488 lat=5.5 r=[b':1', b':1']
+$ ./run_inflight.sh ./valkey-server-patched-6c11 21163 final-a
+final-a: iterations=30 fdatasyncs=33 acked_without_covering_fsync=0
+ITER 0 write=1796028684268 reply=1796028684650 lat=382.2 r=[b':1', b':0']
+ITER 1 write=1796028684650 reply=1796028685754 lat=1103.5 r=[b':1', b':0']
+ITER 2 write=1796028685754 reply=1796028686756 lat=1002.4 r=[b':1', b':0']
+ITER 3 write=1796028686756 reply=1796028687758 lat=1002.4 r=[b':1', b':0']
+ITER 4 write=1796028687758 reply=1796028688762 lat=1003.2 r=[b':1', b':0']
+ITER 5 write=1796028688762 reply=1796028689764 lat=1002.3 r=[b':1', b':0']
+ITER 6 write=1796028689764 reply=1796028690766 lat=1002.3 r=[b':1', b':0']
+ITER 7 write=1796028690766 reply=1796028691770 lat=1003.2 r=[b':1', b':0']
+ITER 8 write=1796028691770 reply=1796028692772 lat=1002.4 r=[b':1', b':0']
+ITER 9 write=1796028692772 reply=1796028693774 lat=1002.4 r=[b':1', b':0']
+ITER 10 write=1796028693774 reply=1796028694777 lat=1002.4 r=[b':1', b':0']
+ITER 11 write=1796028694777 reply=1796028695780 lat=1003.3 r=[b':1', b':0']
+ITER 12 write=1796028695780 reply=1796028696685 lat=904.7 r=[b':1', b':0']
+ITER 13 write=1796028696685 reply=1796028697788 lat=1103.6 r=[b':1', b':0']
+ITER 14 write=1796028697788 reply=1796028698691 lat=902.1 r=[b':1', b':0']
+ITER 15 write=1796028698691 reply=1796028699794 lat=1103.6 r=[b':1', b':0']
+ITER 16 write=1796028699794 reply=1796028700697 lat=902.8 r=[b':1', b':0']
+ITER 17 write=1796028700697 reply=1796028701800 lat=1103.1 r=[b':1', b':0']
+ITER 18 write=1796028701800 reply=1796028702803 lat=1002.4 r=[b':1', b':0']
+ITER 19 write=1796028702803 reply=1796028703805 lat=1002.2 r=[b':1', b':0']
+ITER 20 write=1796028703805 reply=1796028704807 lat=1002.3 r=[b':1', b':0']
+ITER 21 write=1796028704807 reply=1796028705809 lat=1002.2 r=[b':1', b':0']
+ITER 22 write=1796028705809 reply=1796028706812 lat=1002.8 r=[b':1', b':0']
+ITER 23 write=1796028706812 reply=1796028707815 lat=1002.3 r=[b':1', b':0']
+ITER 24 write=1796028707815 reply=1796028708818 lat=1003.3 r=[b':1', b':0']
+ITER 25 write=1796028708818 reply=1796028709823 lat=1004.9 r=[b':1', b':0']
+ITER 26 write=1796028709823 reply=1796028710826 lat=1002.7 r=[b':1', b':0']
+ITER 27 write=1796028710826 reply=1796028711828 lat=1002.6 r=[b':1', b':0']
+ITER 28 write=1796028711828 reply=1796028712831 lat=1003.2 r=[b':1', b':0']
+ITER 29 write=1796028712831 reply=1796028713837 lat=1005.9 r=[b':1', b':0']

@@ -1,0 +1,9 @@
+{
+  "label": "everysec-patched2",
+  "spec": "rust-module@option/rust-module",
+  "durability": "everysec",
+  "workloads": "kv/putitem-1kb",
+  "start": 1796052208,
+  "end": 1796052452,
+  "rc": 0
+}

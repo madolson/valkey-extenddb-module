@@ -1,0 +1,14 @@
+## json binary 8b1e59cb17cd extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ConditionalCheckFailedException': 300, 'ok': 20}
+PASS GSI read-after-update, no wait, 100 rounds: anomalies=0
+## keyspace
+db0:keys=345,expires=0,avg_ttl=0,keys_with_volatile_items=0
+$ valkey-cli JSON.SET spotn $ 12345678901234567890123456789012345678
+OK
+$ valkey-cli JSON.NUMINCRBY spotn $ 1
+[1.2345678901234568e+37]
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=19520,fd=3))
+127.0.0.1:20811 users:(("valkey-server",pid=19466,fd=9))
+[::1]:20811 users:(("valkey-server",pid=19466,fd=10))

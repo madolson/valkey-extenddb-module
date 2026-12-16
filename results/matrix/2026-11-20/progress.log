@@ -1,0 +1,43 @@
+sampler 10495
+2026-11-20T09:09:32Z start default postgres default all
+2026-11-20T09:34:26Z end default postgres rc=0 1494s
+2026-11-20T09:34:33Z start default sqlite default all
+2026-11-20T09:59:54Z end default sqlite rc=0 1521s
+2026-11-20T10:00:01Z start everysec json@option/json everysec all
+2026-11-20T10:00:02Z end everysec json@option/json rc=128 1s
+2026-11-20T10:00:09Z start everysec pathhash@option/pathhash everysec all
+2026-11-20T10:00:10Z end everysec pathhash@option/pathhash rc=128 1s
+2026-11-20T10:00:17Z start everysec search@option/search everysec all
+2026-11-20T10:00:17Z end everysec search@option/search rc=128 0s
+sampler 13132
+skip default postgres (done)
+skip default sqlite (done)
+2026-11-20T10:00:56Z start everysec json@option/json everysec all
+2026-11-20T10:25:18Z end everysec json@option/json rc=0 1462s
+2026-11-20T10:25:26Z start everysec pathhash@option/pathhash everysec all
+2026-11-20T10:49:48Z end everysec pathhash@option/pathhash rc=0 1462s
+2026-11-20T10:49:56Z start everysec search@option/search everysec all
+2026-11-20T11:15:12Z end everysec search@option/search rc=0 1515s
+2026-11-20T11:15:19Z start everysec rust-module@option/rust-module everysec all
+2026-11-20T11:39:39Z end everysec rust-module@option/rust-module rc=0 1460s
+2026-11-20T11:39:46Z start everysec hash-functions@option/hash-functions everysec all
+2026-11-20T12:04:08Z end everysec hash-functions@option/hash-functions rc=0 1462s
+2026-11-20T12:04:15Z start everysec wasm@option/wasm everysec kv/putitem-1kb,kv/getitem-1kb,kv/updateitem-1kb,kv/mixed-rw,cond/put-contention
+2026-11-20T12:17:48Z end everysec wasm@option/wasm rc=0 813s
+2026-11-20T12:17:56Z start always json@option/json always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T12:26:51Z end always json@option/json rc=0 535s
+2026-11-20T12:26:58Z start always pathhash@option/pathhash always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T12:35:49Z end always pathhash@option/pathhash rc=0 531s
+2026-11-20T12:35:57Z start always search@option/search always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T12:45:17Z end always search@option/search rc=0 560s
+2026-11-20T12:45:25Z start always rust-module@option/rust-module always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T12:54:09Z end always rust-module@option/rust-module rc=0 524s
+2026-11-20T12:54:17Z start always hash-functions@option/hash-functions always kv/putitem-1kb,kv/updateitem-1kb,txn/twi-hotset
+2026-11-20T13:03:15Z end always hash-functions@option/hash-functions rc=0 538s
+2026-11-20T13:03:22Z start always wasm@option/wasm always kv/putitem-1kb,kv/updateitem-1kb
+2026-11-20T13:09:22Z end always wasm@option/wasm rc=0 360s
+2026-11-20T13:09:29Z start drift-last postgres default kv/putitem-1kb,kv/getitem-1kb,query/pk-range,txn/twi-hotset
+2026-11-20T13:19:49Z end drift-last postgres rc=0 620s
+sampler 32754
+2026-11-20T13:28:04Z start drift-last-rerun postgres default txn/twi-hotset
+2026-11-20T13:31:23Z end drift-last-rerun postgres rc=0 199s

@@ -1,0 +1,348 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 10000,
+    "item_bytes": 1000,
+    "kv_items": 100000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 50,
+    "seed": 42,
+    "txn_items": 10000
+  },
+  "fixed_secs": 60,
+  "knee_is_lower_bound": false,
+  "knee_max_steps": 0,
+  "knee_ref_rps": 400.0,
+  "knee_rps": 400.0,
+  "knee_secs": 30,
+  "knee_upper_bound_rps": 425.0,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 400.0,
+      "completed": 12000,
+      "cpu_secs": 69.11634504699941,
+      "cpu_secs_per_1k_ops": 5.759695420583284,
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 12800,
+          "max": 43.999,
+          "p50": 14.039,
+          "p99": 15.823
+        },
+        "visible_on_first_query": 0
+      },
+      "fail_reasons": [],
+      "max_ms": 48.607,
+      "measure_secs": 30.0,
+      "offered_rps": 400.0,
+      "ok": 12000,
+      "p50_ms": 17.999,
+      "p999_ms": 40.063,
+      "p99_ms": 20.687,
+      "pass": true,
+      "phase": "knee",
+      "sent": 12000
+    },
+    {
+      "achieved_rps": 91.8,
+      "completed": 24000,
+      "cpu_secs": 146.33672110800035,
+      "cpu_secs_per_1k_ops": 53.136064309368315,
+      "error_ratio": 0.88525,
+      "errors": {
+        "gsi_not_visible": 21246
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 4354,
+          "max": 2217.983,
+          "p50": 15.935,
+          "p99": 1988.607
+        },
+        "visible_on_first_query": 8
+      },
+      "fail_reasons": [
+        "p99 2494.5ms > 100ms",
+        "p50 22.5ms > 20ms",
+        "error ratio 0.8852 > 0.005",
+        "achieved 91.8/s < 95% of 800.0/s"
+      ],
+      "max_ms": 2641.919,
+      "measure_secs": 30.0,
+      "offered_rps": 800.0,
+      "ok": 2754,
+      "p50_ms": 22.495,
+      "p999_ms": 2641.919,
+      "p99_ms": 2494.463,
+      "pass": false,
+      "phase": "knee",
+      "sent": 24000
+    },
+    {
+      "achieved_rps": 2.8333333333333335,
+      "completed": 18000,
+      "cpu_secs": 160.42573789900052,
+      "cpu_secs_per_1k_ops": 1887.3616223411827,
+      "error_ratio": 0.9952777777777778,
+      "errors": {
+        "gsi_not_visible": 17915
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 85,
+          "max": 2267.135,
+          "p50": 1082.367,
+          "p99": 2267.135
+        },
+        "visible_on_first_query": 9
+      },
+      "fail_reasons": [
+        "p99 2762.8ms > 100ms",
+        "p50 1505.3ms > 20ms",
+        "error ratio 0.9953 > 0.005",
+        "achieved 2.8/s < 95% of 600.0/s"
+      ],
+      "max_ms": 2762.751,
+      "measure_secs": 30.0,
+      "offered_rps": 600.0,
+      "ok": 85,
+      "p50_ms": 1505.279,
+      "p999_ms": 2762.751,
+      "p99_ms": 2762.751,
+      "pass": false,
+      "phase": "knee",
+      "sent": 18000
+    },
+    {
+      "achieved_rps": 2.566666666666667,
+      "completed": 15000,
+      "cpu_secs": 143.81202880899946,
+      "cpu_secs_per_1k_ops": 1867.6886858311618,
+      "error_ratio": 0.9948666666666667,
+      "errors": {
+        "gsi_not_visible": 14923
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 77,
+          "max": 2091.007,
+          "p50": 1055.743,
+          "p99": 2091.007
+        },
+        "visible_on_first_query": 6
+      },
+      "fail_reasons": [
+        "p99 2363.4ms > 100ms",
+        "p50 1314.8ms > 20ms",
+        "error ratio 0.9949 > 0.005",
+        "achieved 2.6/s < 95% of 500.0/s"
+      ],
+      "max_ms": 2363.391,
+      "measure_secs": 30.0,
+      "offered_rps": 500.0,
+      "ok": 77,
+      "p50_ms": 1314.815,
+      "p999_ms": 2363.391,
+      "p99_ms": 2363.391,
+      "pass": false,
+      "phase": "knee",
+      "sent": 15000
+    },
+    {
+      "achieved_rps": 2.966666666666667,
+      "completed": 13500,
+      "cpu_secs": 142.64526376600043,
+      "cpu_secs_per_1k_ops": 1602.7557726516902,
+      "error_ratio": 0.9934074074074074,
+      "errors": {
+        "gsi_not_visible": 13411
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 89,
+          "max": 2113.535,
+          "p50": 1086.463,
+          "p99": 2113.535
+        },
+        "visible_on_first_query": 6
+      },
+      "fail_reasons": [
+        "p99 2357.2ms > 100ms",
+        "p50 1312.8ms > 20ms",
+        "error ratio 0.9934 > 0.005",
+        "achieved 3.0/s < 95% of 450.0/s"
+      ],
+      "max_ms": 2357.247,
+      "measure_secs": 30.0,
+      "offered_rps": 450.0,
+      "ok": 89,
+      "p50_ms": 1312.767,
+      "p999_ms": 2357.247,
+      "p99_ms": 2357.247,
+      "pass": false,
+      "phase": "knee",
+      "sent": 13500
+    },
+    {
+      "achieved_rps": 16.9,
+      "completed": 12750,
+      "cpu_secs": 141.3586484080006,
+      "cpu_secs_per_1k_ops": 278.8139021854055,
+      "error_ratio": 0.9602352941176471,
+      "errors": {
+        "gsi_not_visible": 12243
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 507,
+          "max": 2083.839,
+          "p50": 872.447,
+          "p99": 2077.695
+        },
+        "visible_on_first_query": 10
+      },
+      "fail_reasons": [
+        "p99 2287.6ms > 100ms",
+        "p50 1045.0ms > 20ms",
+        "error ratio 0.9602 > 0.005",
+        "achieved 16.9/s < 95% of 425.0/s"
+      ],
+      "max_ms": 2303.999,
+      "measure_secs": 30.0,
+      "offered_rps": 425.0,
+      "ok": 507,
+      "p50_ms": 1044.991,
+      "p999_ms": 2303.999,
+      "p99_ms": 2287.615,
+      "pass": false,
+      "phase": "knee",
+      "sent": 12750
+    },
+    {
+      "achieved_rps": 12.25,
+      "completed": 6000,
+      "cpu_secs": 269.83411432899993,
+      "cpu_secs_per_1k_ops": 367.1212439850339,
+      "error_ratio": 0.8775,
+      "errors": {
+        "gsi_not_visible": 5265
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 735,
+          "max": 2028.543,
+          "p50": 1032.191,
+          "p99": 2008.063
+        },
+        "visible_on_first_query": 0
+      },
+      "fail_reasons": [
+        "p99 2055.2ms > 100ms",
+        "p50 1063.9ms > 20ms",
+        "error ratio 0.8775 > 0.005",
+        "achieved 12.2/s < 95% of 100.0/s"
+      ],
+      "max_ms": 2074.623,
+      "measure_secs": 60.0,
+      "offered_rps": 100.0,
+      "ok": 735,
+      "p50_ms": 1063.935,
+      "p999_ms": 2074.623,
+      "p99_ms": 2055.167,
+      "pass": false,
+      "phase": "fixed",
+      "sent": 6000
+    },
+    {
+      "achieved_rps": 5.1,
+      "completed": 12000,
+      "cpu_secs": 275.4277027119988,
+      "cpu_secs_per_1k_ops": 900.0905317385581,
+      "error_ratio": 0.9745,
+      "errors": {
+        "gsi_not_visible": 11694
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 306,
+          "max": 2031.615,
+          "p50": 1545.215,
+          "p99": 2015.231
+        },
+        "visible_on_first_query": 0
+      },
+      "fail_reasons": [
+        "p99 2099.2ms > 100ms",
+        "p50 1609.7ms > 20ms",
+        "error ratio 0.9745 > 0.005",
+        "achieved 5.1/s < 95% of 200.0/s"
+      ],
+      "max_ms": 2117.631,
+      "measure_secs": 60.0,
+      "offered_rps": 200.0,
+      "ok": 306,
+      "p50_ms": 1609.727,
+      "p999_ms": 2117.631,
+      "p99_ms": 2099.199,
+      "pass": false,
+      "phase": "fixed",
+      "sent": 12000
+    },
+    {
+      "achieved_rps": 11.383333333333333,
+      "completed": 18000,
+      "cpu_secs": 276.0517187740006,
+      "cpu_secs_per_1k_ops": 404.17528371010343,
+      "error_ratio": 0.9620555555555556,
+      "errors": {
+        "gsi_not_visible": 17317
+      },
+      "expected": {},
+      "extra": {
+        "visibility_lag_ms": {
+          "count": 683,
+          "max": 2085.887,
+          "p50": 1398.783,
+          "p99": 2034.687
+        },
+        "visible_on_first_query": 14
+      },
+      "fail_reasons": [
+        "p99 2166.8ms > 100ms",
+        "p50 1524.7ms > 20ms",
+        "error ratio 0.9621 > 0.005",
+        "achieved 11.4/s < 95% of 300.0/s"
+      ],
+      "max_ms": 2234.367,
+      "measure_secs": 60.0,
+      "offered_rps": 300.0,
+      "ok": 683,
+      "p50_ms": 1524.735,
+      "p999_ms": 2234.367,
+      "p99_ms": 2166.783,
+      "pass": false,
+      "phase": "fixed",
+      "sent": 18000
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "gsi/query"
+}

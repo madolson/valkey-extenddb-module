@@ -1,0 +1,21 @@
+{
+  "backend": "sqlite",
+  "binary": "/home/matolson/ext-valkey/deps-module-native/bin/extenddb-sqlite",
+  "binary_sha256": "c74726d0be00386e2f23cc86bf9f9ae1431e4147a5418cbdd1eee8f53fdd262d",
+  "run_tests_backend": "sqlite",
+  "backup_store": "filesystem",
+  "finished_utc": "2026-11-25T23:42:59Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "pytest",
+      "exit": 1,
+      "wall_secs": 2172,
+      "passed": 1038,
+      "failed": 0,
+      "skipped": 11,
+      "errors": 0,
+      "raw": "=== 1038 passed, 11 skipped, 1 xfailed, 1015 warnings in 2169.12s (0:36:09) ==== "
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+>>> [13:03:22] wasm: worktree of origin/option/wasm at /home/matolson/ext-valkey/wt/matrix-wasm
+>>> [13:03:23] wasm: building valkey-extenddb at 24e206f9458392d6cfd4cc8ce0758d17f7cb2ef1
+>>> [13:09:21] wasm: done
+# Matrix (full, durability always)
+
+| Workload | wasm |
+|---|---|
+| kv/putitem-1kb | 7000 |
+| kv/updateitem-1kb | >= 8500 |

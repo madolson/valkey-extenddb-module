@@ -1,0 +1,2 @@
+appendfsync=everysec: 6667 acknowledged increments over 32 keys (3844 before kill -9 of pid 31466); lost acknowledged: 0 on 0 keys []
+appendfsync=always: 6493 acknowledged increments over 32 keys (3638 before kill -9 of pid 32386); lost acknowledged: 0 on 0 keys []

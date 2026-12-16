@@ -1,0 +1,29 @@
+{
+  "backend": "module-native",
+  "binary": "/home/matolson/ext-valkey/wt/module-native/bench/backends/lib/valkey-extenddb-native",
+  "binary_sha256": "dce53bff69e25eef14948dea2d5b2ee98d1dee95764f0b515a2570006fa5d044",
+  "run_tests_backend": "sqlite",
+  "backup_store": "filesystem",
+  "finished_utc": "2026-11-26T02:32:27Z",
+  "deps_lock": "extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f\nextenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae\ndynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4\nvalkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046\nvalkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435",
+  "suites": [
+    {
+      "suite": "parity",
+      "exit": 1,
+      "wall_secs": 102,
+      "passed": 1672,
+      "failed": 241,
+      "skipped": 7,
+      "total": 1920
+    },
+    {
+      "suite": "rust-integration",
+      "exit": 0,
+      "wall_secs": 361,
+      "passed": 570,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  ]
+}

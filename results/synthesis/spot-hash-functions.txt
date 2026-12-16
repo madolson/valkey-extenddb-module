@@ -1,0 +1,23 @@
+## hash-functions binary aade21027765 extenddb 0.1.0
+PASS ADD counter 32x25: final=800 outcomes={'ok': 800}
+PASS conditional put race 16x20: keys without exactly one winner=0 outcomes={'ConditionalCheckFailedException': 300, 'ok': 20}
+INFO probe streams: ValidationException (HTTP 400): Streams (StreamSpecification StreamEnabled=true) is not supported by the Valkey layout 'hash-functions'
+## keyspace
+db0:keys=61,expires=0,avg_ttl=0,keys_with_volatile_items=0
+$ valkey-cli FUNCTION LIST LIBRARYNAME xvhf
+library_name
+xvhf
+engine
+LUA
+functions
+name
+xv_write
+description
+
+flags
+
+name
+## listeners
+127.0.0.1:20810 users:(("valkey-extenddb",pid=18658,fd=3))
+127.0.0.1:20811 users:(("valkey-server",pid=18621,fd=9))
+[::1]:20811 users:(("valkey-server",pid=18621,fd=10))

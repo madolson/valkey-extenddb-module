@@ -1,0 +1,39 @@
+=== extenddb init (backend: valkey) ===
+--- Generating self-signed TLS certificate...
+    Certificate: /home/matolson/ext-valkey/state/bench-followup-matrix/run-7oYHRc/.extenddb/tls/cert.pem
+    Private key: /home/matolson/ext-valkey/state/bench-followup-matrix/run-7oYHRc/.extenddb/tls/key.pem
+    SANs: localhost, 127.0.0.1
+[2m2026-11-20T20:57:26.528184Z[0m [32m INFO[0m [2mextenddb_storage::bootstrapper[0m[2m:[0m Using compiled-in backend: valkey
+--- Creating the catalog through its migrations...
+    Applied migration 1 baseline
+    Applied migration 2 resource_tag_condition_keys
+    Applied migration 3 sort_key_definitions
+    Applied migration 4 index_table_base_key
+    Applied migration 5 drop_continuous_backups
+    Applied migration 6 backup_catalog_index
+      added table_restores.status
+      added table_restores.kind
+      added table_restores.store_kind
+      added table_restores.store_root
+      added table_restores.store_id
+      added table_restores.owner_generation
+      added table_restores.heartbeat_at
+      added table_restores.spool_host
+      added table_restores.file_index
+      added table_restores.items_applied
+      added table_restores.failure_reason
+      added table_restores.completed_at
+      wrote settings.catalog_id
+    Recorded migration 7 stream_pending as not applicable
+    Recorded migration 8 restore_progress as not applicable
+    Applied migration 9 warm_throughput
+    Applied migration 10 account_metrics
+    Recorded migration 11 attribute_name_escape as not applicable
+    Recorded migration 12 unique_access_key_ids as not applicable
+    Admin user 'admin' created (credentials from environment).
+--- Documentation not found. Set docs_dir in the config file to enable /console/docs. Run `python3 docs/build-docs.py` to render documentation.
+--- Generating /home/matolson/ext-valkey/state/bench-followup-matrix/run-7oYHRc/extenddb.toml...
+    Created /home/matolson/ext-valkey/state/bench-followup-matrix/run-7oYHRc/extenddb.toml
+
+=== extenddb init complete ===
+Start the server with: extenddb serve --config /home/matolson/ext-valkey/state/bench-followup-matrix/run-7oYHRc/extenddb.toml

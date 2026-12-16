@@ -1,0 +1,16 @@
+>>> [12:05:15] hash-functions-eval: worktree of origin/option/hash-functions-eval at /home/matolson/ext-valkey/wt/matrix-hash-functions-eval
+>>> [12:05:15] hash-functions-eval: building valkey-extenddb at f845063bd2206908a8d9a2b3257064e4e45a541c
+>>> [12:36:34] hash-functions-eval: done
+# Matrix (full, durability everysec)
+
+| Workload | hash-functions-eval |
+|---|---|
+| cond/put-contention | 22500 |
+| gsi/query | 2400 |
+| kv/getitem-1kb | 44000 |
+| kv/mixed-rw | 10500 |
+| kv/putitem-1kb | 28000 |
+| kv/updateitem-1kb | 11687.5 |
+| query/pk-range | 1500 |
+| scan/full | 9.5 |
+| txn/twi-hotset | 900 |

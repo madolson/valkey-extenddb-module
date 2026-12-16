@@ -1,0 +1,36 @@
+{
+  "kv": {
+    "group": "kv",
+    "items": 100000,
+    "secs": 21.077152085
+  },
+  "others": [
+    {
+      "group": "cond",
+      "items": 0,
+      "secs": 1.01888716
+    },
+    {
+      "group": "range",
+      "items": 50000,
+      "secs": 10.303451741
+    },
+    {
+      "group": "gsi",
+      "items": 10000,
+      "secs": 4.409402918
+    },
+    {
+      "group": "txn",
+      "items": 10000,
+      "secs": 3.959919104
+    }
+  ],
+  "storage_bytes": {
+    "before": 426352,
+    "after_kv": 143203952,
+    "after_all": 163712912
+  },
+  "storage_bytes_per_kv_item": 1427.776,
+  "storage_note": "kv items are 1000-byte val + pk + cnt; postgres: pg_database_size(data db); sqlite: file + wal; valkey: used_memory"
+}

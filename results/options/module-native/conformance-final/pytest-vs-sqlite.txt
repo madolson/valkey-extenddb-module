@@ -1,0 +1,8 @@
+# per-test outcome changes, storage-sqlite 5252eda -> module-native final head (pytest.log of each run)
+PASSED -> SKIPPED: 9
+    5 tests/test_gsi_async_queue_sqlite.py
+    2 tests/test_resource_tag_migration.py
+    1 tests/test_allow_credential_import_sqlite.py
+    1 tests/test_cli_settings_redaction.py
+PASSED -> FAILED: 1
+    1 tests/test_table_operations.py

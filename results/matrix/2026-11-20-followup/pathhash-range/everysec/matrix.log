@@ -1,0 +1,16 @@
+>>> [21:31:48] pathhash-range: worktree of origin/option/pathhash-range at /home/matolson/ext-valkey/wt/matrix-pathhash-range
+>>> [21:31:48] pathhash-range: building valkey-extenddb at 26d0dd238ee46cb1d62904c8ad85369a6b6f3567
+>>> [22:06:02] pathhash-range: done
+# Matrix (full, durability everysec)
+
+| Workload | pathhash-range |
+|---|---|
+| cond/put-contention | 24000 |
+| gsi/query | 6400 |
+| kv/getitem-1kb | 56000 |
+| kv/mixed-rw | 36000 |
+| kv/putitem-1kb | 35000 |
+| kv/updateitem-1kb | 29750 |
+| query/pk-range | 1600 |
+| scan/full | 3 |
+| txn/twi-hotset | 3900 |

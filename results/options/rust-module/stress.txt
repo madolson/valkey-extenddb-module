@@ -1,0 +1,9 @@
+PASS 1 two concurrent PutItem on one key both succeed (20 trials)
+PASS 2 conditional PutItem race: exactly 1 winner + 1 CCF (50 trials)
+PASS 3 ADD counter: 64 clients x 50 = 3200, read 3200, 0 errors, 2.9s
+PASS 4 TWI vs PutItem on a shared key (200 races): {'txn:ok': 200, 'put:ok': 200}
+PASS 5 GSI key update: old never visible, new visible on first query (100 trials)
+PASS 6 BETWEEN 100..349, Limit 37: 7 pages, 250 items, in order, in bounds
+PASS 7 stream consumer during 32 concurrent writers: 640 records, every key complete and in order, one shard per key, no leakage  ([], [], 0)
+
+0 failures

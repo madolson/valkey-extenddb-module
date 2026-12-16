@@ -1,0 +1,12 @@
+kv/putitem-1kb fixed 1750.0/s: p50 1.36 p99 17.45 err 0.0000 pass true
+kv/putitem-1kb fixed 3500.0/s: p50 1.39 p99 9.05 err 0.0000 pass true
+kv/putitem-1kb fixed 5250.0/s: p50 1.78 p99 46.34 err 0.0000 pass true
+kv/putitem-1kb knee 7000.0/s: p50 1.62 p99 3.09 err 0.0000 pass true
+kv/putitem-1kb knee 14000.0/s: p50 1.75 p99 6.46 err 0.0000 pass true
+kv/putitem-1kb knee 28000.0/s: p50 1.93 p99 12.24 err 0.0000 pass true
+kv/putitem-1kb knee 56000.0/s: p50 169.73 p99 361.98 err 0.1769 pass false
+kv/putitem-1kb knee 42000.0/s: p50 2.59 p99 19.39 err 0.0000 pass true
+kv/putitem-1kb knee 49000.0/s: p50 3.03 p99 17.04 err 0.0000 pass true
+txn/twi-hotset fixed 300.0/s: p50 1.44 p99 2.83 err 0.0000 pass true
+txn/twi-hotset fixed 600.0/s: p50 1.55 p99 217.09 err 0.0000 pass false
+txn/twi-hotset fixed 900.0/s: p50 1.55 p99 2.70 err 0.0000 pass true

@@ -1,0 +1,7 @@
+{
+  "backend": "module-native",
+  "rate": 3500,
+  "secs": 30,
+  "durability": "always",
+  "binary_sha256_prefix": "dce53bff69e25eef"
+}

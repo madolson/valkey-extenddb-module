@@ -1,0 +1,24 @@
+module args []: DDB.DEBUGPANIC -> DDBV DDB.DEBUGPANIC is disabled (load the module with debug-panic yes)
+module args []: DDB.DEBUGPANIC -> DDBV DDB.DEBUGPANIC is disabled (load the module with debug-panic yes)
+module args []: DDB.DEBUGPANIC -> DDBV DDB.DEBUGPANIC is disabled (load the module with debug-panic yes)
+  then PING -> PONG, same process_id 17480 -> True
+  DDB.HELLO 1 -> DDBWIRE module wire versions 2..=2, client sent 1
+  DDB.HELLO 2 -> [2, b'0.1.0', 0, b'primary', 2]
+  DDB.HELLO 3 -> DDBWIRE module wire versions 2..=2, client sent 3
+
+thread '<unnamed>' (17500) panicked at crates/xv-ddb-module/src/lib.rs:1450:5:
+injected by DDB.DEBUGPANIC
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+module args ['debug-panic', 'yes']: DDB.DEBUGPANIC -> DDBPANIC injected by DDB.DEBUGPANIC
+
+thread '<unnamed>' (17500) panicked at crates/xv-ddb-module/src/lib.rs:1450:5:
+injected by DDB.DEBUGPANIC
+module args ['debug-panic', 'yes']: DDB.DEBUGPANIC -> DDBPANIC injected by DDB.DEBUGPANIC
+
+thread '<unnamed>' (17500) panicked at crates/xv-ddb-module/src/lib.rs:1450:5:
+injected by DDB.DEBUGPANIC
+module args ['debug-panic', 'yes']: DDB.DEBUGPANIC -> DDBPANIC injected by DDB.DEBUGPANIC
+  then PING -> PONG, same process_id 17500 -> True
+  DDB.HELLO 1 -> DDBWIRE module wire versions 2..=2, client sent 1
+  DDB.HELLO 2 -> [2, b'0.1.0', 0, b'primary', 2]
+  DDB.HELLO 3 -> DDBWIRE module wire versions 2..=2, client sent 3

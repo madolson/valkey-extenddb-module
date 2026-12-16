@@ -1,0 +1,41 @@
+=== Test target: extenddb ===
+  commit:              5252eda3
+  backend            = sqlite
+  EXTENDDB_TEST_ENDPOINT = https://localhost:21090
+  AWS_ACCESS_KEY_ID  = (will be provisioned)
+
+=== Health check: https://localhost:21090/health ===
+  ✓ Server and its backup store are healthy (0s)
+=== Provisioning test credentials ===
+# account 123456789012: exists
+# user test-user: exists
+# access key created: AKIAEXTENDDBVHM2N4DV
+# policy full-access: attached
+# user java-test-user: exists
+# java access key created: AKIAEXTENDDBHDJPLPNL
+  ✓ Credentials provisioned: AWS_ACCESS_KEY_ID=AKIAEXTENDDBVHM2N4DV
+  ✓ Java truststore created: /tmp/tmp.ld09PivkDh.jks
+[2m2026-11-26T00:12:35.002679Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=control_plane_delay_seconds, value=0.05
+control_plane_delay_seconds = 0.05
+  ✓ control_plane_delay_seconds set to 0.05
+[2m2026-11-26T00:12:35.007568Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=index_propagation_delay_ms, value=0
+index_propagation_delay_ms = 0
+  ✓ index_propagation_delay_ms set to 0
+[2m2026-11-26T00:12:35.012284Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=throttling_enabled, value=true
+throttling_enabled = true
+  ✓ throttling_enabled set to true
+[2m2026-11-26T00:12:35.016989Z[0m [33m WARN[0m [2mextenddb::audit::settings[0m[2m:[0m settings-set: key=allow_credential_import, value=true
+allow_credential_import = true
+  ✓ allow_credential_import set to true
+
+=== External tests → discussions/test-external-5252eda3.txt ===
+  endpoint: https://localhost:21090
+error: config file not found: external-suites.toml
+  ✗ External tests had failures (check output for details)
+
+=== Post-test table cleanup ===
+/home/matolson/ext-valkey/venv/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'localhost'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(
+  cleanup: no orphaned test tables found
+
+=== Some test suites FAILED ===

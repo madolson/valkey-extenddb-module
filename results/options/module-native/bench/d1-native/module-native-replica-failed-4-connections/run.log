@@ -1,0 +1,6 @@
+>>> [05:10:33] backend module-native-replica: starting stores
+>>> [05:10:38] extenddb init (module-native-replica) in /home/matolson/ext-valkey/state/bench-module-native/run-oAuE81
+>>> [05:10:39] serving on 127.0.0.1:21070 (cpus 16-23)
+Account ID: 200000000001
+>>> [05:10:40] loading dataset
+>>> [05:15:53] kv/putitem-1kb: fixed [1750,3500,5250] x 60s, knee 5 x 30s (ref 7000.0)

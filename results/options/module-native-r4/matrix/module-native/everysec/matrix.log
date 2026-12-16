@@ -1,0 +1,16 @@
+>>> [10:57:35] module-native: worktree of origin/option/module-native-r4 at /home/matolson/ext-valkey/wt/matrix-module-native
+>>> [10:57:36] module-native: building valkey-extenddb at b80500afdb0743ad41c589a49e20205beeaf819b
+>>> [11:32:45] module-native: done
+# Matrix (full, durability everysec)
+
+| Workload | module-native |
+|---|---|
+| cond/put-contention | 48000 |
+| gsi/query | >= 12800 |
+| kv/getitem-1kb | 26000 |
+| kv/mixed-rw | 48000 |
+| kv/putitem-1kb | 42000 |
+| kv/updateitem-1kb | 34000 |
+| query/pk-range | 4800 |
+| scan/full | 23.8 |
+| txn/twi-hotset | 19200 |

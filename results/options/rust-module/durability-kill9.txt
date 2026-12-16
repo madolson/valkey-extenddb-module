@@ -1,0 +1,4 @@
+appendfsync=everysec: 7448 acknowledged increments over 32 keys (4317 before kill -9 of pid 11650); lost acknowledged: 0 on 0 keys []
+tests/stress/rust-module/demo.sh: line 13: 11650 Killed                  taskset -c "$XV_SERVER_CPUS" "$XV_VALKEY_SERVER" "$conf"
+appendfsync=always: 6540 acknowledged increments over 32 keys (3747 before kill -9 of pid 12576); lost acknowledged: 0 on 0 keys []
+tests/stress/rust-module/demo.sh: line 13: 12576 Killed                  taskset -c "$XV_SERVER_CPUS" "$XV_VALKEY_SERVER" "$conf"

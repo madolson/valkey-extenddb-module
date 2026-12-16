@@ -1,0 +1,5 @@
+>>> [02:59:46] backend postgres: starting stores
+>>> [02:59:48] extenddb init (postgres) in /home/matolson/ext-valkey/state/bench-module-native/run-h6fEhV
+>>> [02:59:49] serving on 127.0.0.1:21070 (cpus 16-23)
+Account ID: 200000000001
+>>> [02:59:52] loadgen kv/putitem-1kb 3500/s x 30s

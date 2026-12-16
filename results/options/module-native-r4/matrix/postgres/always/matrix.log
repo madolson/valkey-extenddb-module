@@ -1,0 +1,14 @@
+>>> [14:36:52] postgres: done
+# Matrix (full, durability always)
+
+| Workload | postgres |
+|---|---|
+| cond/put-contention | 6000 |
+| gsi/query | 400 |
+| kv/getitem-1kb | 11000 |
+| kv/mixed-rw | 12000 |
+| kv/putitem-1kb | 4812.5 |
+| kv/updateitem-1kb | 3187.5 |
+| query/pk-range | 2600 |
+| scan/full | 13.1 |
+| txn/twi-hotset | 1275 |

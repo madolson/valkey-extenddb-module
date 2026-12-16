@@ -1,0 +1,35 @@
+# deps/LOCK: every pinned input of the evaluation. Parsed by deps/build.sh
+# (lines `name|url|sha`), so keep the format. Pinned 2026-11-20 by stage core.
+#
+# name|url|sha
+extenddb|https://github.com/ExtendDB/extenddb.git|2ef56139ef68b1210e67130726e32e550005635f
+extenddb-bench|https://github.com/ExtendDB/extenddb-bench.git|55943d4376061e4b95202ef76b8936d5875e1fae
+dynamodb-conformance|https://github.com/paritysuite/dynamodb-conformance.git|d738a62b9527e0d228c7e9882bb1d9b1344784e4
+valkey|https://github.com/valkey-io/valkey.git|6c11c7fb22d207f685ed992d9959cb648e125046
+valkey-json|https://github.com/valkey-io/valkey-json.git|b0b6b63ececb8b8a32726241d0a563382838b435
+#
+# Pulled in by the builds above (recorded, not cloned by build.sh):
+#   rapidjson ebd87cb468fb4cb060b37e579718c4a4125416c1 (valkey-json CMake FetchContent)
+#   postgres image public.ecr.aws/docker/library/postgres:16.10-bookworm@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
+#     (the image extenddb-bench@55943d4 devtools/local-sut.sh:49 pins)
+#
+# Toolchain on the build host (Amazon Linux 2, glibc 2.26, gcc 7.3.1):
+#   rustc 1.95.0 (59807616e 2026-04-14), cargo 1.95.0
+#   cmake 4.4.5 (pip, inside ~/ext-valkey/venv; the system cmake 2.8 is too old for valkey-json)
+#   Python 3.12.16 (uv 0.13.9 python-build-standalone) at ~/ext-valkey/venv
+#   Node v24.22.3 linux-x64-glibc-217 (unofficial-builds.nodejs.org; official builds need glibc 2.28)
+#
+# Build commands (deps/build.sh runs exactly these):
+#   valkey:        make -j16 BUILD_TLS=no                       -> deps/valkey/src/valkey-server, valkey-cli
+#   valkey-json:   SERVER_VERSION=unstable VALKEY_SERVER_PATH=deps/valkey/src/valkey-server \
+#                  VALKEY_MODULE_H_PATH=deps/valkey/src/valkeymodule.h ./build.sh --release
+#                                                               -> deps/valkey-json/build/src/libjson.so
+#   extenddb:      CARGO_TARGET_DIR=deps/target-extenddb cargo build --release -p extenddb
+#                                                               -> deps/bin/extenddb-postgres
+#                  CARGO_TARGET_DIR=deps/target-extenddb cargo build --release -p extenddb --no-default-features --features sqlite
+#                                                               -> deps/bin/extenddb-sqlite
+#   extenddb-bench: CARGO_TARGET_DIR=deps/target-bench cargo build --release (in loadgen/)
+#                                                               -> deps/target-bench/release/extenddb-bench (pinned for reference; see bench/README.md)
+#   dynamodb-conformance: npm ci (Node 24)
+#   venv:          uv venv --python 3.12 ~/ext-valkey/venv; uv pip install boto3 psycopg2-binary pytest pytest-cov pytest-xdist requests
+#                  at the extenddb requirements.txt pins (the docs-only Markdown/WeasyPrint pins are skipped: pillow does not build here), plus cmake

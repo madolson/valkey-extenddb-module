@@ -1,0 +1,335 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 10000,
+    "item_bytes": 1000,
+    "kv_items": 100000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 50,
+    "seed": 42,
+    "txn_items": 10000
+  },
+  "fixed_secs": 60,
+  "knee_is_lower_bound": false,
+  "knee_max_steps": 2,
+  "knee_ref_rps": 9.5,
+  "knee_resolution": 1.1,
+  "knee_rps": 9.5,
+  "knee_secs": 30,
+  "knee_upper_bound_rps": 19.0,
+  "quiesce_max_secs": 0,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 1000.0,
+    "p99_ms": 2000.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 2.3833333333333333,
+      "completed": 143,
+      "cpu_secs": 45.01587157100039,
+      "cpu_secs_per_1k_ops": 314.7963046923104,
+      "driver": {
+        "cores_available": 8.0,
+        "cores_busy": 0.1943382633549827,
+        "cpu_secs": 11.66,
+        "max_inflight": 8192,
+        "measure_wall_secs": 59.998477905,
+        "peak_inflight": 1,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 2.055,
+          "p50": 0.732,
+          "p99": 1.997,
+          "p999": 2.055
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 0.5598475356855829,
+            "cpu_secs": 33.590000000000146,
+            "source": "pid:12792"
+          },
+          {
+            "cores_busy": 0.190436023878663,
+            "cpu_secs": 11.425871571000016,
+            "source": "cgroup:/sys/fs/cgroup/cpuacct/docker/ed8507f4e7316571c0a1e6349bcef0b1e8fa152b0953d0f587482aa22397305f"
+          }
+        ],
+        "service_ms": {
+          "p50": 303.615,
+          "p99": 317.951,
+          "p999": 329.727
+        },
+        "utilization": 0.024292282919372837
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 329.983,
+      "measure_secs": 60.0,
+      "offered_rps": 2.375,
+      "ok": 143,
+      "p50_ms": 304.639,
+      "p999_ms": 329.983,
+      "p99_ms": 319.487,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 143
+    },
+    {
+      "achieved_rps": 4.75,
+      "completed": 285,
+      "cpu_secs": 94.981412095,
+      "cpu_secs_per_1k_ops": 333.26811261403503,
+      "driver": {
+        "cores_available": 8.0,
+        "cores_busy": 0.3685295298044192,
+        "cpu_secs": 22.110000000000003,
+        "max_inflight": 8192,
+        "measure_wall_secs": 59.995192276,
+        "peak_inflight": 2,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 6.651,
+          "p50": 0.772,
+          "p99": 5.739,
+          "p999": 6.651
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 1.2092635634242654,
+            "cpu_secs": 72.54999999999973,
+            "source": "pid:12792"
+          },
+          {
+            "cores_busy": 0.37388682732788453,
+            "cpu_secs": 22.43141209500004,
+            "source": "cgroup:/sys/fs/cgroup/cpuacct/docker/ed8507f4e7316571c0a1e6349bcef0b1e8fa152b0953d0f587482aa22397305f"
+          }
+        ],
+        "service_ms": {
+          "p50": 345.855,
+          "p99": 380.927,
+          "p999": 388.351
+        },
+        "utilization": 0.0460661912255524
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 393.215,
+      "measure_secs": 60.0,
+      "offered_rps": 4.75,
+      "ok": 285,
+      "p50_ms": 346.879,
+      "p999_ms": 393.215,
+      "p99_ms": 384.255,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 285
+    },
+    {
+      "achieved_rps": 7.116666666666666,
+      "completed": 427,
+      "cpu_secs": 158.20297160900054,
+      "cpu_secs_per_1k_ops": 370.4987625503526,
+      "driver": {
+        "cores_available": 8.0,
+        "cores_busy": 0.54198922345664,
+        "cpu_secs": 32.519999999999996,
+        "max_inflight": 8192,
+        "measure_wall_secs": 60.001192999,
+        "peak_inflight": 4,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 6.455,
+          "p50": 0.939,
+          "p99": 6.163,
+          "p999": 6.455
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 2.0764587131138645,
+            "cpu_secs": 124.59000000000015,
+            "source": "pid:12792"
+          },
+          {
+            "cores_busy": 0.5601805095535402,
+            "cpu_secs": 33.611498868000126,
+            "source": "cgroup:/sys/fs/cgroup/cpuacct/docker/ed8507f4e7316571c0a1e6349bcef0b1e8fa152b0953d0f587482aa22397305f"
+          }
+        ],
+        "service_ms": {
+          "p50": 398.847,
+          "p99": 436.735,
+          "p999": 444.927
+        },
+        "utilization": 0.06774865293208
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 445.951,
+      "measure_secs": 60.0,
+      "offered_rps": 7.125,
+      "ok": 427,
+      "p50_ms": 400.383,
+      "p999_ms": 445.951,
+      "p99_ms": 438.527,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 427
+    },
+    {
+      "achieved_rps": 9.5,
+      "completed": 285,
+      "cpu_secs": 118.24128856200014,
+      "cpu_secs_per_1k_ops": 414.88171425263204,
+      "driver": {
+        "cores_available": 8.0,
+        "cores_busy": 0.7186661320269756,
+        "cpu_secs": 21.560000000000002,
+        "max_inflight": 8192,
+        "measure_wall_secs": 30.000022318,
+        "peak_inflight": 11,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 17.711,
+          "p50": 1.03,
+          "p99": 9.087,
+          "p999": 17.711
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 3.186997629086235,
+            "cpu_secs": 95.61000000000013,
+            "source": "pid:12792"
+          },
+          {
+            "cores_busy": 0.7543757241947532,
+            "cpu_secs": 22.63128856200001,
+            "source": "cgroup:/sys/fs/cgroup/cpuacct/docker/ed8507f4e7316571c0a1e6349bcef0b1e8fa152b0953d0f587482aa22397305f"
+          }
+        ],
+        "service_ms": {
+          "p50": 449.023,
+          "p99": 980.479,
+          "p999": 1113.087
+        },
+        "utilization": 0.08983326650337195
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 1115.135,
+      "measure_secs": 30.0,
+      "offered_rps": 9.5,
+      "ok": 285,
+      "p50_ms": 451.583,
+      "p999_ms": 1115.135,
+      "p99_ms": 991.743,
+      "pass": true,
+      "phase": "knee",
+      "sent": 285
+    },
+    {
+      "achieved_rps": 12.8,
+      "completed": 570,
+      "cpu_secs": 210.84336488000008,
+      "cpu_secs_per_1k_ops": 549.0712627083335,
+      "driver": {
+        "cores_available": 8.0,
+        "cores_busy": 0.761296733637592,
+        "cpu_secs": 22.840000000000003,
+        "max_inflight": 8192,
+        "measure_wall_secs": 30.001442264,
+        "peak_inflight": 436,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 6.835,
+          "p50": 0.928,
+          "p99": 6.351,
+          "p999": 6.835
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 6.20836819646839,
+            "cpu_secs": 186.26000000000022,
+            "source": "pid:12792"
+          },
+          {
+            "cores_busy": 0.8194061026692201,
+            "cpu_secs": 24.583364879999863,
+            "source": "cgroup:/sys/fs/cgroup/cpuacct/docker/ed8507f4e7316571c0a1e6349bcef0b1e8fa152b0953d0f587482aa22397305f"
+          }
+        ],
+        "service_ms": {
+          "p50": 26132.479,
+          "p99": 32079.871,
+          "p999": 32145.407
+        },
+        "utilization": 0.095162091704699
+      },
+      "error_ratio": 0.3263157894736842,
+      "errors": {
+        "timeout": 186
+      },
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 32079.9ms > 2000ms",
+        "p50 26132.5ms > 1000ms",
+        "error ratio 0.3263 > 0.005",
+        "achieved 12.8/s < 95% of 19.0/s"
+      ],
+      "max_ms": 32145.407,
+      "measure_secs": 30.0,
+      "offered_rps": 19.0,
+      "ok": 384,
+      "p50_ms": 26132.479,
+      "p999_ms": 32145.407,
+      "p99_ms": 32079.871,
+      "pass": false,
+      "phase": "knee",
+      "sent": 570
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "scan/full"
+}

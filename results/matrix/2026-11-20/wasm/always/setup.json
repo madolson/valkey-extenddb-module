@@ -1,0 +1,34 @@
+{
+  "kv": {
+    "group": "kv",
+    "items": 100000,
+    "secs": 21.097264031
+  },
+  "others": [
+    {
+      "group": "cond",
+      "items": 0,
+      "secs": 1.018433398
+    },
+    {
+      "group": "range",
+      "items": 50000,
+      "secs": 10.673890097
+    },
+    {
+      "group": "gsi",
+      "setup_error": "Error: CreateTable xv_gsi: client_4xx:ValidationException"
+    },
+    {
+      "group": "txn",
+      "setup_error": "Error: CreateTable xv_txn: client_4xx:ValidationException"
+    }
+  ],
+  "storage_bytes": {
+    "before": 2391472,
+    "after_kv": 141333968,
+    "after_all": 159876752
+  },
+  "storage_bytes_per_kv_item": 1389.42496,
+  "storage_note": "kv items are 1000-byte val + pk + cnt; postgres: pg_database_size(data db); sqlite: file + wal; valkey: used_memory"
+}

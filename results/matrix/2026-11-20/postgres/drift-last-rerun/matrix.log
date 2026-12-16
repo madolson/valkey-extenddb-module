@@ -1,0 +1,6 @@
+>>> [13:31:23] postgres: done
+# Matrix (full, durability default)
+
+| Workload | postgres |
+|---|---|
+| txn/twi-hotset | 1200 |

@@ -1,0 +1,15 @@
+== module-native (always)
+  1000/s achieved 1000 p50 4.92 p99 7.06 max 11.2 ms failed 0 pass
+  3500/s achieved 3500 p50 6.46 p99 9.33 max 16.6 ms failed 0 pass
+  7000/s achieved 7000 p50 6.65 p99 10.88 max 25.1 ms failed 0 pass
+ 10500/s achieved 10500 p50 6.68 p99 11.26 max 22.9 ms failed 0 pass
+== module-native-replica (always)
+  1000/s achieved 1000 p50 0.00 p99 0.00 max 0.0 ms failed 10000 sla_breach
+  3500/s achieved 3500 p50 0.00 p99 0.00 max 0.0 ms failed 35000 sla_breach
+  7000/s achieved 4096 p50 0.00 p99 0.00 max 0.0 ms failed 40960 load_not_delivered
+ 10500/s achieved 4096 p50 0.00 p99 0.00 max 0.0 ms failed 40960 load_not_delivered
+== module-native-replica (always, 64 connections)
+  1000/s achieved 1000 p50 18.05 p99 21.63 max 63.9 ms failed 0 pass
+  3500/s achieved 3500 p50 18.89 p99 25.50 max 62.1 ms failed 0 pass
+  7000/s achieved 6074 p50 659.46 p99 908.29 max 928.8 ms failed 0 load_not_delivered
+ 10500/s achieved 6067 p50 663.55 p99 843.77 max 871.4 ms failed 0 load_not_delivered

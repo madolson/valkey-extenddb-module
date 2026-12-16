@@ -1,0 +1,397 @@
+{
+  "clients": 16,
+  "dataset": {
+    "cond_hot_keys": 100,
+    "gsi_items": 10000,
+    "item_bytes": 1000,
+    "kv_items": 100000,
+    "range_item_bytes": 200,
+    "range_items_per_partition": 1000,
+    "range_partitions": 50,
+    "seed": 42,
+    "txn_items": 10000
+  },
+  "fixed_secs": 30,
+  "knee_is_lower_bound": false,
+  "knee_max_steps": 6,
+  "knee_ref_rps": 16000.0,
+  "knee_resolution": 1.1,
+  "knee_rps": 14000.0,
+  "knee_secs": 20,
+  "knee_upper_bound_rps": 15000.0,
+  "quiesce_max_secs": 0,
+  "sla": {
+    "error_ratio": 0.005,
+    "min_achieved_fraction": 0.95,
+    "p50_ms": 20.0,
+    "p99_ms": 100.0
+  },
+  "steps": [
+    {
+      "achieved_rps": 3999.9333333333334,
+      "completed": 119998,
+      "cpu_secs": 22.689999999999998,
+      "cpu_secs_per_1k_ops": 0.1890864847747462,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 0.807332808997585,
+        "cpu_secs": 24.22,
+        "max_inflight": 8192,
+        "measure_wall_secs": 30.000019484,
+        "peak_inflight": 399,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 8.879,
+          "p50": 0.792,
+          "p99": 2.049,
+          "p999": 4.851
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 0.6833328895313994,
+            "cpu_secs": 20.5,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.07299995258896412,
+            "cpu_secs": 2.19,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 0.548,
+          "p99": 46.335,
+          "p999": 84.671
+        },
+        "utilization": 0.05045830056234906
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 131.967,
+      "measure_secs": 30.0,
+      "offered_rps": 4000.0,
+      "ok": 119998,
+      "p50_ms": 1.596,
+      "p999_ms": 85.311,
+      "p99_ms": 47.167,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 119998
+    },
+    {
+      "achieved_rps": 7999.933333333333,
+      "completed": 239998,
+      "cpu_secs": 43.620000000000005,
+      "cpu_secs_per_1k_ops": 0.181751514595955,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 1.6920762842699417,
+        "cpu_secs": 50.760000000000005,
+        "max_inflight": 8192,
+        "measure_wall_secs": 29.998647503,
+        "peak_inflight": 43,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 3.393,
+          "p50": 0.853,
+          "p99": 1.783,
+          "p999": 1.957
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 1.3320600535742095,
+            "cpu_secs": 39.96000000000001,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.12200550040244257,
+            "cpu_secs": 3.6599999999999993,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 0.598,
+          "p99": 0.856,
+          "p999": 1.624
+        },
+        "utilization": 0.10575476776687136
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 7.919,
+      "measure_secs": 30.0,
+      "offered_rps": 8000.0,
+      "ok": 239998,
+      "p50_ms": 1.477,
+      "p999_ms": 2.991,
+      "p99_ms": 2.505,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 239998
+    },
+    {
+      "achieved_rps": 11999.733333333334,
+      "completed": 359992,
+      "cpu_secs": 57.97000000000001,
+      "cpu_secs_per_1k_ops": 0.1610313562523612,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 2.4903813868194336,
+        "cpu_secs": 74.71,
+        "max_inflight": 8192,
+        "measure_wall_secs": 29.999421131,
+        "peak_inflight": 367,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 7.211,
+          "p50": 0.907,
+          "p99": 1.998,
+          "p999": 2.261
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 1.7890345205541294,
+            "cpu_secs": 53.67,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.14333609909414485,
+            "cpu_secs": 4.299999999999999,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 0.74,
+          "p99": 8.991,
+          "p999": 28.799
+        },
+        "utilization": 0.1556488366762146
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 53.791,
+      "measure_secs": 30.0,
+      "offered_rps": 12000.0,
+      "ok": 359992,
+      "p50_ms": 1.727,
+      "p999_ms": 29.551,
+      "p99_ms": 9.711,
+      "pass": true,
+      "phase": "fixed",
+      "sent": 359992
+    },
+    {
+      "achieved_rps": 15990.3,
+      "completed": 320000,
+      "cpu_secs": 49.370000000000005,
+      "cpu_secs_per_1k_ops": 0.1543748397465964,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 3.1236930146958115,
+        "cpu_secs": 62.48000000000002,
+        "max_inflight": 8192,
+        "measure_wall_secs": 20.001965528,
+        "peak_inflight": 3156,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 10.263,
+          "p50": 0.836,
+          "p99": 2.541,
+          "p999": 6.615
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 2.2777761483601333,
+            "cpu_secs": 45.56,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.1904812801855159,
+            "cpu_secs": 3.8099999999999987,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 0.939,
+          "p99": 147.583,
+          "p999": 243.711
+        },
+        "utilization": 0.19523081341848822
+      },
+      "error_ratio": 0.00060625,
+      "errors": {
+        "transport": 194
+      },
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 148.4ms > 100ms"
+      ],
+      "max_ms": 313.599,
+      "measure_secs": 20.0,
+      "offered_rps": 16000.0,
+      "ok": 319806,
+      "p50_ms": 2.041,
+      "p999_ms": 244.735,
+      "p99_ms": 148.351,
+      "pass": false,
+      "phase": "knee",
+      "sent": 320000
+    },
+    {
+      "achieved_rps": 13999.1,
+      "completed": 279982,
+      "cpu_secs": 43.869999999999976,
+      "cpu_secs_per_1k_ops": 0.1566886442699887,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 2.7800110947462775,
+        "cpu_secs": 55.599999999999994,
+        "max_inflight": 8192,
+        "measure_wall_secs": 19.999920182,
+        "peak_inflight": 1027,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 5.779,
+          "p50": 0.902,
+          "p99": 2.109,
+          "p999": 2.675
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 2.02550808360021,
+            "cpu_secs": 40.50999999999999,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.16800067047387576,
+            "cpu_secs": 3.3599999999999994,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 0.824,
+          "p99": 30.479,
+          "p999": 80.575
+        },
+        "utilization": 0.17375069342164234
+      },
+      "error_ratio": 0.0,
+      "errors": {},
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [],
+      "max_ms": 126.783,
+      "measure_secs": 20.0,
+      "offered_rps": 14000.0,
+      "ok": 279982,
+      "p50_ms": 1.878,
+      "p999_ms": 81.407,
+      "p99_ms": 31.055,
+      "pass": true,
+      "phase": "knee",
+      "sent": 279982
+    },
+    {
+      "achieved_rps": 14848.4,
+      "completed": 297670,
+      "cpu_secs": 44.40999999999997,
+      "cpu_secs_per_1k_ops": 0.14954473209234656,
+      "driver": {
+        "cores_available": 16.0,
+        "cores_busy": 3.0271214729358915,
+        "cpu_secs": 60.54000000000002,
+        "max_inflight": 8192,
+        "measure_wall_secs": 19.999197436,
+        "peak_inflight": 8192,
+        "quiesce": {
+          "cores": 0.5,
+          "last_busy_cores": null,
+          "max_secs": 0,
+          "waited_secs": 0.0
+        },
+        "send_lag_ms": {
+          "max": 8.887,
+          "p50": 0.817,
+          "p99": 2.149,
+          "p999": 3.317
+        },
+        "server_cpu_by_source": [
+          {
+            "cores_busy": 2.066082908188156,
+            "cpu_secs": 41.31999999999999,
+            "source": "pid:31853"
+          },
+          {
+            "cores_busy": 0.15450620005569707,
+            "cpu_secs": 3.09,
+            "source": "pid:31790"
+          }
+        ],
+        "service_ms": {
+          "p50": 1.022,
+          "p99": 744.959,
+          "p999": 911.359
+        },
+        "utilization": 0.18919509205849322
+      },
+      "error_ratio": 0.01009016816946949,
+      "errors": {
+        "lg_overload": 2325,
+        "transport": 702
+      },
+      "expected": {},
+      "extra": null,
+      "fail_reasons": [
+        "p99 745.5ms > 100ms",
+        "error ratio 0.0101 > 0.005"
+      ],
+      "max_ms": 1042.943,
+      "measure_secs": 20.0,
+      "offered_rps": 15000.0,
+      "ok": 296968,
+      "p50_ms": 2.401,
+      "p999_ms": 911.871,
+      "p99_ms": 745.471,
+      "pass": false,
+      "phase": "knee",
+      "sent": 297670
+    }
+  ],
+  "warmup_secs": 2,
+  "workload": "kv/getitem-1kb"
+}

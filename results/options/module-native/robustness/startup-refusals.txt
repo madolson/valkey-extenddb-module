@@ -1,0 +1,10 @@
+== valkey.conf += 'maxmemory-policy allkeys-lru'; extenddb init
+Error: Valkey maxmemory-policy is allkeys-lru; this backend needs noeviction (an evicted key is lost data)
+xv: init failed
+== valkey.conf += 'appendonly no'; extenddb init
+Error: Valkey AOF is off (aof_enabled:0); profile Latency needs appendonly yes (set profile = "ephemeral" to run without persistence)
+xv: init failed
+== serve after CONFIG SET appendonly no on a running instance
+[2m2026-11-26T00:17:06.525477Z[0m [31mERROR[0m [2mextenddb_server::serve[0m[2m:[0m extenddb fatal: Failed to connect to valkey: Valkey AOF is off (aof_enabled:0); profile Latency needs appendonly yes (set profile = "ephemeral" to run without persistence)
+extenddb fatal: Failed to connect to valkey: Valkey AOF is off (aof_enabled:0); profile Latency needs appendonly yes (set profile = "ephemeral" to run without persistence)
+Error: Failed to connect to valkey: Valkey AOF is off (aof_enabled:0); profile Latency needs appendonly yes (set profile = "ephemeral" to run without persistence)

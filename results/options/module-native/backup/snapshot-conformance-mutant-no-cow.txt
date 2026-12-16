@@ -1,0 +1,9 @@
+# mutant: no copy-on-write (snap::before_write removed from apply)
+thread 'snapshot_conformance_native' (6092) panicked at /home/matolson/.cargo/git/checkouts/extenddb-afcc0f7d71e33b8a/5252eda/crates/storage/src/snapshot_conformance.rs:862:5:
+assertion `left == right` failed: snapshot item count (base + doomed, no late)
+  left: 740
+ right: 700
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+error: test failed, to rerun pass `-p extenddb-storage-valkey --test snapshot_conformance`

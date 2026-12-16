@@ -1,0 +1,9 @@
+{
+  "label": "recheck-quiesce",
+  "spec": "rust-module@option/rust-module",
+  "durability": "everysec",
+  "workloads": "query/pk-range,kv/getitem-1kb",
+  "start": 1795220652,
+  "end": 1795221146,
+  "rc": 0
+}

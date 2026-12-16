@@ -1,0 +1,41 @@
+$ aws dynamodb create-table ...
+"CREATING"
+$ aws dynamodb put-item ...
+$ aws dynamodb put-item ...
+$ aws dynamodb put-item ...
+$ aws dynamodb put-item ...
+$ aws dynamodb put-item ...
+$ aws dynamodb query ...
+5
+$ aws dynamodb describe-table ...
+5	55
+$ aws dynamodb update-time-to-live ...
+TIMETOLIVESPECIFICATION	ttl	True
+stream records: 10
+$ aws dynamodb transact-write-items ...
+twi ok
+scan after TTL sweep: 2 (5 expired items, 2 TWI items)
+## keys per node (catalog keys {c} omitted)
+21111 catalog keys: 0
+21112 xv:d:{b666a6ab-3597-470d-9556-111701829eab}
+21112 xv:d:{b666a6ab-3597-470d-9556-111701829eab}:__streams
+21112 xv:p:{b666a6ab-3597-470d-9556-111701829eab}:a
+21112 xv:p:{b666a6ab-3597-470d-9556-111701829eab}:b
+21112 xv:s:{b666a6ab-3597-470d-9556-111701829eab}:shardId-b666a6ab-3597-470d-9556-111701829eab-1796052559222400
+21112 xv:s:{b666a6ab-3597-470d-9556-111701829eab}:shardId-b666a6ab-3597-470d-9556-111701829eab-1796052559222401
+21112 xv:s:{b666a6ab-3597-470d-9556-111701829eab}:shardId-b666a6ab-3597-470d-9556-111701829eab-1796052559222402
+21112 xv:s:{b666a6ab-3597-470d-9556-111701829eab}:shardId-b666a6ab-3597-470d-9556-111701829eab-1796052559222403
+21112 xv:t:{b666a6ab-3597-470d-9556-111701829eab}
+21112 xv:tok:{b666a6ab-3597-470d-9556-111701829eab}:200000000001:5b7dbd7f-3df8-4451-99d3-b8d6b11af78e
+21112 xvddb:{b666a6ab-3597-470d-9556-111701829eab}:epoch
+21112 xvddb:{b666a6ab-3597-470d-9556-111701829eab}:seq
+21112 xvddb:{c}:epoch
+21112 xvddb:{c}:seq
+21112 catalog keys: 24
+21113 catalog keys: 0
+$ aws dynamodb delete-table ...
+"DELETING"
+## keys after DeleteTable (catalog omitted)
+21112 xv:tok:{b666a6ab-3597-470d-9556-111701829eab}:200000000001:5b7dbd7f-3df8-4451-99d3-b8d6b11af78e
+21112 xvddb:{c}:epoch
+21112 xvddb:{c}:seq
